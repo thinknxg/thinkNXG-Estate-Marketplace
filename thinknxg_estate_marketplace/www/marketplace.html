@@ -1,0 +1,200 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import card, icon, profile_card, initials with context %}
+{% block mp_content %}
+<section class="mp-hero">
+  <div class="mp-wrap">
+    <span class="mp-eyebrow">{{ icon("sparkle") }} {{ _("Global property marketplace") }}</span>
+    <h1 style="margin-top:14px">{{ _("Find the place that fits your next chapter") }}</h1>
+    <p class="lead">{{ _(mp.tagline) if mp.tagline else _("Homes, offices, shops and land to buy, rent and lease — listed by verified owners, agents, agencies and developers.") }}</p>
+    <form class="mp-searchbox" action="/buy" method="get" data-mp-hero>
+      <div class="mp-tabs" role="tablist">
+        <button type="button" class="mp-tab is-active" role="tab" aria-selected="true" data-purpose="buy">{{ _("Buy") }}</button>
+        <button type="button" class="mp-tab" role="tab" aria-selected="false" data-purpose="rent">{{ _("Rent") }}</button>
+        <button type="button" class="mp-tab" role="tab" aria-selected="false" data-purpose="commercial">{{ _("Commercial") }}</button>
+        <button type="button" class="mp-tab" role="tab" aria-selected="false" data-purpose="new-projects">{{ _("New Projects") }}</button>
+      </div>
+      <div class="mp-searchrow">
+        <div class="mp-field mp-ac">
+          <label for="hero-q">{{ _("Location") }}</label>
+          <input class="mp-input" id="hero-q" name="q" placeholder="{{ _('City, area, community or project') }}" autocomplete="off" data-mp-ac>
+          <input type="hidden" name="location" data-mp-ac-value>
+          <div class="mp-ac-list" role="listbox"></div>
+        </div>
+        <div class="mp-field">
+          <label for="hero-cat">{{ _("Property type") }}</label>
+          <select class="mp-select" id="hero-cat" name="category">
+            <option value="">{{ _("All types") }}</option>
+            {% for c in categories %}<option value="{{ c.slug }}" data-segment="{{ c.segment }}">{{ category_label(c.name) }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="mp-field">
+          <label for="hero-beds">{{ _("Bedrooms") }}</label>
+          <select class="mp-select" id="hero-beds" name="bedrooms">
+            <option value="">{{ _("Any") }}</option><option value="studio">{{ _("Studio") }}</option>
+            {% for b in range(1, 6) %}<option value="{{ b }}{{ '+' if b == 5 else '' }}">{{ b }}{{ '+' if b == 5 else '' }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="mp-field">
+          <label for="hero-price">{{ _("Max price") }} ({{ mp.base_currency }})</label>
+          <input class="mp-input" id="hero-price" name="max_price" inputmode="numeric" placeholder="{{ _('Any') }}">
+        </div>
+        <button class="mp-btn mp-btn-primary" type="submit" style="align-self:end">{{ icon("search") }} {{ _("Search") }}</button>
+      </div>
+    </form>
+    <div class="mp-hero-stats">
+      <div><b>{{ "{:,}".format(stats.listings) }}</b><span>{{ _("properties live now") }}</span></div>
+      <div><b>{{ "{:,}".format(stats.publishers) }}</b><span>{{ _("owners, agents and developers") }}</span></div>
+      <div><b>{{ stats.cities }}</b><span>{{ _("cities") }}</span></div>
+      <div><b>{{ stats.countries }}</b><span>{{ _("countries") }}</span></div>
+    </div>
+  </div>
+</section>
+
+{% if ad %}<div class="mp-wrap" style="margin-top:28px"><a class="mp-ad" href="/api/method/thinknxg_estate_marketplace.api.public.ad_click?ad={{ ad.name }}" rel="sponsored noopener">
+  <picture>{% if ad.image_mobile %}<source media="(max-width:700px)" srcset="{{ ad.image_mobile }}">{% endif %}<img src="{{ ad.image }}" alt="{{ ad.alt_text or ad.ad_title }}" loading="lazy"></picture></a></div>{% endif %}
+
+{% if featured %}
+<section class="mp-section">
+  <div class="mp-wrap">
+    <div class="mp-section-head"><div><span class="mp-eyebrow">{{ _("Featured") }}</span><h2>{{ _("Featured properties") }}</h2>
+      <p>{{ _("Hand-picked homes and spaces promoted by their owners and agents.") }}</p></div>
+      <a class="mp-link" href="/search?featured=1">{{ _("See all featured") }} {{ icon("arrow", "mp-flip") }}</a></div>
+    <div class="mp-grid">{% for row in featured %}{{ card(row, saved) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="mp-section alt">
+  <div class="mp-wrap">
+    <div class="mp-section-head"><div><h2>{{ _("Browse by property type") }}</h2></div></div>
+    <div class="mp-grid-4">
+      {% for c in categories if c.n %}
+      <a class="mp-catcard" href="/{{ 'commercial' if c.segment in ('Commercial', 'Hospitality') else 'buy' }}?category={{ c.slug }}">
+        {{ icon(c.icon or "building") }}<b>{{ category_label(c.name) }}</b><span class="mp-muted">{{ _("{0} listings").format(c.n) }}</span></a>
+      {% else %}
+      {% for c in categories[:8] %}<a class="mp-catcard" href="/search?category={{ c.slug }}">{{ icon(c.icon or "building") }}<b>{{ category_label(c.name) }}</b></a>{% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if popular %}
+<section class="mp-section">
+  <div class="mp-wrap">
+    <div class="mp-section-head"><div><h2>{{ _("Popular locations") }}</h2><p>{{ _("Where people are searching right now.") }}</p></div></div>
+    <div class="mp-grid-4">
+      {% for p in popular[:8] %}
+      <a class="mp-tile" href="/buy/{{ p.path }}">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy">{% endif %}
+        <div><b>{{ p.location_name_ar if mp.lang == 'ar' and p.location_name_ar else p.location_name }}</b><span>{{ p.display_path }} · {{ _("{0} properties").format(p.count) }}</span></div></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if premium %}
+<section class="mp-section alt">
+  <div class="mp-wrap">
+    <div class="mp-section-head"><div><span class="mp-eyebrow" style="color:var(--mp-gold)">{{ _("Premium collection") }}</span><h2>{{ _("Signature residences") }}</h2></div></div>
+    <div class="mp-grid">{% for row in premium %}{{ card(row, saved) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if projects %}
+<section class="mp-section">
+  <div class="mp-wrap">
+    <div class="mp-section-head"><div><h2>{{ _("New developments") }}</h2><p>{{ _("Off-plan and newly completed projects from developers.") }}</p></div>
+      <a class="mp-link" href="/new-projects">{{ _("All projects") }} {{ icon("arrow", "mp-flip") }}</a></div>
+    <div class="mp-grid">
+      {% for p in projects %}
+      <a class="mp-card" href="/project/{{ p.route }}">
+        <div class="mp-card-media"><img src="{{ p.cover_image or '/assets/thinknxg_estate_marketplace/images/placeholder.svg' }}" alt="{{ p.project_name }}" loading="lazy">
+          <div class="mp-card-badges"><span class="mp-badge navy">{{ _(p.project_status) }}</span></div></div>
+        <div class="mp-card-body"><div class="mp-card-title">{{ p.project_name }}</div>
+          <div class="mp-card-loc">{{ icon("pin") }} {{ p.location_label }}</div>
+          {% if p.starting_price %}<div class="mp-price"><small>{{ _("From") }}</small> {{ format_price(p.starting_price, p.currency) }}</div>{% endif %}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if agencies or agents %}
+<section class="mp-section alt">
+  <div class="mp-wrap">
+    {% if agencies %}
+    <div class="mp-section-head"><div><h2>{{ _("Featured agencies and developers") }}</h2></div><a class="mp-link" href="/agencies">{{ _("All agencies") }} {{ icon("arrow", "mp-flip") }}</a></div>
+    <div class="mp-grid-4">{% for a in agencies %}{{ profile_card({"url": a.url, "name": a.name, "logo": a.logo, "verified": a.verified, "subtitle": _(a.type)}) }}{% endfor %}</div>
+    {% endif %}
+    {% if agents %}
+    <div class="mp-section-head" style="margin-top:42px"><div><h2>{{ _("Top agents") }}</h2></div><a class="mp-link" href="/agents">{{ _("Find an agent") }} {{ icon("arrow", "mp-flip") }}</a></div>
+    <div class="mp-grid-4">{% for a in agents %}{{ profile_card({"url": "/agent/" ~ a.slug, "name": a.full_name, "logo": a.photo, "verified": a.verification_status == "Verified", "subtitle": (a.account_name ~ " · " ~ _("{0} listings").format(a.listings))}) }}{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if recent %}
+<section class="mp-section">
+  <div class="mp-wrap">
+    <div class="mp-section-head"><div><h2>{{ _("Recently added") }}</h2></div><a class="mp-link" href="/search?sort=newest">{{ _("See the latest") }} {{ icon("arrow", "mp-flip") }}</a></div>
+    <div class="mp-grid">{% for row in recent %}{{ card(row, saved) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="mp-section" id="recently-viewed-section" hidden>
+  <div class="mp-wrap"><div class="mp-section-head"><div><h2>{{ _("Recently viewed") }}</h2></div></div>
+    <div class="mp-grid" data-mp-recent></div></div>
+</section>
+
+<section class="mp-section alt">
+  <div class="mp-wrap">
+    <div class="mp-section-head"><div><h2>{{ _("Why people trust the marketplace") }}</h2></div></div>
+    <div class="mp-trust">
+      <div>{{ icon("verified") }}<div><b>{{ _("Verified publishers") }}</b><p class="mp-muted">{{ _("Agencies, developers and agents show a badge only after our team checks their documents.") }}</p></div></div>
+      <div>{{ icon("shield") }}<div><b>{{ _("Listings reviewed") }}</b><p class="mp-muted">{{ _("New listings are moderated and duplicates or suspicious adverts are flagged before they go live.") }}</p></div></div>
+      <div>{{ icon("flag") }}<div><b>{{ _("Report in one click") }}</b><p class="mp-muted">{{ _("Anything wrong with a listing? Report it and our team reviews it quickly.") }}</p></div></div>
+      <div>{{ icon("eye") }}<div><b>{{ _("Your details stay private") }}</b><p class="mp-muted">{{ _("Your contact details go only to the publisher of the property you ask about.") }}</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="mp-section">
+  <div class="mp-wrap" style="display:grid;gap:22px">
+    <div class="mp-cta">
+      <div><span class="mp-eyebrow" style="color:#7fe7da">{{ _("Owners and agents") }}</span><h2 style="margin-top:8px">{{ _("List your property for free") }}</h2>
+        <p>{{ _("Publish in minutes, reach buyers and tenants, and manage every enquiry from one dashboard.") }}</p></div>
+      <div class="mp-row" style="justify-content:flex-end"><a class="mp-btn mp-btn-primary" href="/list-your-property">{{ _("List your property") }}</a>
+        <a class="mp-btn mp-btn-ghost" href="/pricing">{{ _("See plans") }}</a></div>
+    </div>
+    <div class="mp-cta gold">
+      <div><span class="mp-eyebrow" style="color:#f3d79b">{{ _("thinkNXG Estate ERP") }}</span><h2 style="margin-top:8px">{{ _("Already manage properties in thinkNXG Estate?") }}</h2>
+        <p>{{ _("Publish units straight from your ERP, keep prices, photos and availability in sync, and receive marketplace leads in your CRM.") }}</p></div>
+      <div class="mp-row" style="justify-content:flex-end"><a class="mp-btn mp-btn-gold" href="/pricing#erp">{{ _("Connect your ERP") }}</a></div>
+    </div>
+  </div>
+</section>
+
+{% if plans %}
+<section class="mp-section alt">
+  <div class="mp-wrap">
+    <div class="mp-section-head"><div><h2>{{ _("Plans for every publisher") }}</h2><p>{{ _("Start free. Upgrade when you need more listings, featured placement and team tools.") }}</p></div>
+      <a class="mp-link" href="/pricing">{{ _("Compare plans") }} {{ icon("arrow", "mp-flip") }}</a></div>
+    <div class="mp-plans">
+      {% for p in plans %}
+      <div class="mp-plan{{ ' is-highlight' if p.highlight_label }}">
+        {% if p.highlight_label %}<span class="mp-badge teal mp-plan-flag">{{ _(p.highlight_label) }}</span>{% endif %}
+        <h3>{{ _(p.plan_name) }}</h3>
+        <div class="mp-plan-price">{% if p.is_free %}{{ _("Free") }}{% else %}{{ format_price(p.price_monthly, p.currency) }} <small>/ {{ _("month") }}</small>{% endif %}</div>
+        <ul>{% for f in p.features[:4] %}<li>{{ icon("check") }} {{ f }}</li>{% endfor %}</ul>
+        <a class="mp-btn {{ 'mp-btn-primary' if p.highlight_label else 'mp-btn-ghost' }}" href="/register?plan={{ p.name }}">{{ _("Get started") }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

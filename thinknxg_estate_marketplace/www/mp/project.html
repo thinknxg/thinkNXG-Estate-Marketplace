@@ -1,0 +1,45 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import card, icon, enquiry_form with context %}
+{% block mp_content %}
+<div class="mp-wrap" style="padding-top:18px">
+  <div class="mp-gallery" data-count="{{ [images | length, 5] | min }}" data-mp-gallery='{{ {"images": images, "captions": []} | tojson }}'>
+    {% for img in images[:5] %}<a href="{{ img }}" data-index="{{ loop.index0 }}"><img src="{{ img }}" alt="{{ doc.project_name }}" {{ 'loading="lazy"' if not loop.first }}></a>
+    {% else %}<a><img src="/assets/thinknxg_estate_marketplace/images/placeholder.svg" alt=""></a>{% endfor %}
+  </div>
+  <div class="mp-detail">
+    <div>
+      <div class="mp-detail-head"><div>
+        <span class="mp-badge navy">{{ _(doc.project_status) }}</span>
+        <h1 style="margin-top:10px">{{ doc.project_name }}</h1>
+        <div class="mp-card-loc" style="margin-top:8px">{{ icon("pin") }} {{ doc.location_label }}</div></div>
+        {% if doc.starting_price %}<div><div class="mp-muted">{{ _("Starting from") }}</div><div class="mp-detail-price">{{ format_price(doc.starting_price, doc.currency) }}</div></div>{% endif %}
+      </div>
+      <div class="mp-keyfacts">
+        {% if doc.launch_date %}<div class="mp-keyfact"><span>{{ _("Launch") }}</span><b>{{ frappe.utils.formatdate(doc.launch_date, "MMM yyyy") }}</b></div>{% endif %}
+        {% if doc.handover_date %}<div class="mp-keyfact"><span>{{ _("Handover") }}</span><b>{{ frappe.utils.formatdate(doc.handover_date, "MMM yyyy") }}</b></div>{% endif %}
+        {% if doc.total_units %}<div class="mp-keyfact"><span>{{ _("Units") }}</span><b>{{ doc.total_units }}</b></div>{% endif %}
+        {% if doc.available_units %}<div class="mp-keyfact"><span>{{ _("Available") }}</span><b>{{ doc.available_units }}</b></div>{% endif %}
+      </div>
+      <div class="mp-block"><h2>{{ _("About the project") }}</h2><div class="mp-prose">{{ description_html }}</div></div>
+      {% if doc.payment_plan %}<div class="mp-block"><h2>{{ _("Payment plan") }}</h2><div class="mp-prose">{{ doc.payment_plan | e | replace("\n", "<br>") }}</div></div>{% endif %}
+      {% if doc.unit_types %}<div class="mp-block"><h2>{{ _("Unit types and prices") }}</h2>
+        <div class="mp-tablewrap"><table class="mp-table"><thead><tr><th>{{ _("Type") }}</th><th>{{ _("Bedrooms") }}</th><th>{{ _("Area (sqm)") }}</th><th class="num">{{ _("From") }}</th><th class="num">{{ _("Available") }}</th></tr></thead><tbody>
+        {% for u in doc.unit_types %}<tr><td>{{ category_label(u.category) if u.category else "—" }}</td><td>{{ u.bedrooms or _("Studio") }}</td>
+          <td>{{ u.area_from | int if u.area_from }}{% if u.area_to %} – {{ u.area_to | int }}{% endif %}</td>
+          <td class="num">{{ format_price(u.price_from, doc.currency) if u.price_from else "—" }}</td><td class="num">{{ u.available_units or "—" }}</td></tr>{% endfor %}
+        </tbody></table></div></div>{% endif %}
+      {% if doc.amenities %}<div class="mp-block"><h2>{{ _("Amenities") }}</h2><div class="mp-amen">{% for a in doc.amenities %}<span>{{ icon("check") }} {{ _(a.amenity) }}</span>{% endfor %}</div></div>{% endif %}
+      {% for v in videos %}<div class="mp-video" style="margin-top:18px"><iframe src="{{ v }}" title="{{ _('Project video') }}" loading="lazy" allowfullscreen></iframe></div>{% endfor %}
+      {% if doc.brochure %}<div class="mp-block"><a class="mp-btn mp-btn-ghost" href="{{ doc.brochure }}" target="_blank" rel="noopener">{{ icon("doc") }} {{ _("Download the brochure") }}</a></div>{% endif %}
+    </div>
+    <aside><div class="mp-contact">
+      <a class="mp-contact-agent" href="{{ developer.url }}">{% if developer.logo %}<img src="{{ developer.logo }}" alt="">{% endif %}
+        <div><b>{{ developer.name }}</b>{% if developer.verified %} <span class="mp-verified">{{ icon("verified") }}</span>{% endif %}<div class="mp-muted">{{ _("Developer") }}</div></div></a>
+      {{ enquiry_form(doc.name, "project", button=_("Register interest"), show_viewing=False) }}
+    </div></aside>
+  </div>
+  {% if units %}<section class="mp-section" style="padding-top:10px"><div class="mp-section-head"><h2>{{ _("Available units") }}</h2></div>
+    <div class="mp-grid">{% for row in units %}{{ card(row) }}{% endfor %}</div></section>{% endif %}
+</div>
+<div class="mp-lightbox" id="mp-lightbox"><button class="close" type="button">×</button><button class="prev" type="button">‹</button><img alt=""><span class="count"></span><button class="next" type="button">›</button></div>
+{% endblock %}

@@ -18,8 +18,12 @@ add_to_apps_screen = [
 		"logo": "/assets/thinknxg_estate_marketplace/images/marketplace_logo.svg",
 		"title": "Estate Marketplace",
 		"route": "/app/estate-marketplace",
+		"has_permission": "thinknxg_estate_marketplace.services.accounts.is_staff",
 	}
 ]
+
+# Website users (buyers, tenants, publishers) land in their portal after login, not the desk.
+role_home_page = {"Marketplace Member": "portal"}
 
 MARKETPLACE_ROLES = ["Marketplace Manager", "Marketplace Moderator", "Marketplace Finance", "Marketplace Support",
                      "Marketplace Member"]
@@ -75,6 +79,7 @@ jinja = {
 		"thinknxg_estate_marketplace.services.i18n.format_area",
 		"thinknxg_estate_marketplace.services.i18n.listing_url",
 		"thinknxg_estate_marketplace.services.i18n.thumb",
+		"thinknxg_estate_marketplace.services.i18n.category_label",
 	]
 }
 

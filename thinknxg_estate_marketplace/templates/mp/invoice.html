@@ -1,0 +1,21 @@
+<div style="font-family:Inter,system-ui,sans-serif;color:#172233;max-width:760px">
+  <div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:22px">
+    <div><b style="font-size:18px">{{ doc.seller_name or "" }}</b><div style="white-space:pre-line;color:#6b778a">{{ doc.seller_address or "" }}</div>
+      {% if doc.seller_tax_id %}<div style="color:#6b778a">{{ _("Tax ID") }}: {{ doc.seller_tax_id }}</div>{% endif %}</div>
+    <div style="text-align:end"><b style="font-size:20px">{{ _("Tax invoice") if doc.tax_amount else _("Invoice") }}</b><div>{{ doc.name }}</div>
+      <div style="color:#6b778a">{{ frappe.utils.formatdate(doc.invoice_date) }}</div><div><b>{{ _(doc.status) }}</b></div></div>
+  </div>
+  <div style="margin-bottom:18px"><div style="color:#6b778a">{{ _("Bill to") }}</div><b>{{ doc.billing_name }}</b>
+    <div style="white-space:pre-line">{{ doc.billing_address or "" }}</div>{% if doc.billing_tax_id %}<div>{{ _("Tax ID") }}: {{ doc.billing_tax_id }}</div>{% endif %}</div>
+  <table style="width:100%;border-collapse:collapse">
+    <thead><tr style="background:#f5f7fa"><th style="text-align:start;padding:8px">{{ _("Description") }}</th><th style="text-align:end;padding:8px">{{ _("Qty") }}</th><th style="text-align:end;padding:8px">{{ _("Rate") }}</th><th style="text-align:end;padding:8px">{{ _("Amount") }}</th></tr></thead>
+    <tbody>{% for i in doc.items %}<tr><td style="padding:8px;border-bottom:1px solid #e4e8ee">{{ i.description }}</td><td style="text-align:end;padding:8px;border-bottom:1px solid #e4e8ee">{{ i.qty }}</td>
+      <td style="text-align:end;padding:8px;border-bottom:1px solid #e4e8ee">{{ format_price(i.rate, doc.currency) }}</td><td style="text-align:end;padding:8px;border-bottom:1px solid #e4e8ee">{{ format_price(i.amount, doc.currency) }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <table style="margin-inline-start:auto;margin-top:12px;min-width:280px">
+    <tr><td style="padding:4px 8px">{{ _("Subtotal") }}</td><td style="text-align:end;padding:4px 8px">{{ format_price(doc.subtotal, doc.currency) }}</td></tr>
+    {% if doc.discount_amount %}<tr><td style="padding:4px 8px">{{ _("Discount") }}</td><td style="text-align:end;padding:4px 8px">− {{ format_price(doc.discount_amount, doc.currency) }}</td></tr>{% endif %}
+    {% if doc.tax_label %}<tr><td style="padding:4px 8px">{{ doc.tax_label }} {{ doc.tax_rate or "" }}{{ "%" if doc.tax_rate }}</td><td style="text-align:end;padding:4px 8px">{{ format_price(doc.tax_amount, doc.currency) }}</td></tr>{% endif %}
+    <tr><td style="padding:6px 8px"><b>{{ _("Total") }}</b></td><td style="text-align:end;padding:6px 8px"><b>{{ format_price(doc.grand_total, doc.currency) }}</b></td></tr>
+  </table>
+</div>

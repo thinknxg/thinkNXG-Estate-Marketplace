@@ -173,3 +173,42 @@ def set_language(lang=None):
 def plans(audience=None):
 	from thinknxg_estate_marketplace.api.billing import public_plans
 	return public_plans(audience)
+
+
+@frappe.whitelist(allow_guest=True, methods=["GET"])
+@rate_limit(limit=120, seconds=60)
+def ad_click(ad=None):
+	row = frappe.db.get_value("Marketplace Advertisement", {"name": ad, "status": ["in", ("Active", "Scheduled")]},
+	                          ["name", "link_url"], as_dict=True)
+	target = row.link_url if row and cstr(row.link_url).startswith(("https://", "http://", "/")) else "/"
+	if row:
+		frappe.db.sql("UPDATE `tabMarketplace Advertisement` SET clicks = clicks + 1 WHERE name = %s", row.name)
+	frappe.local.response["type"] = "redirect"
+	frappe.local.response["location"] = target
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@rate_limit(limit=20, seconds=600)
+def reveal_contact(listing=None, agent=None, channel="call"):
+	"""Phone / WhatsApp of the listing's contact, revealed on request (keeps numbers away from scrapers)."""
+	if listing:
+		row = frappe.db.get_value("Marketplace Property Listing", {"name": listing, "is_public": 1},
+		                          ["name", "agent", "account"], as_dict=True)
+		if not row:
+			frappe.throw(_("This property is no longer available."), frappe.DoesNotExistError)
+		agent_name, account = row.agent, row.account
+		analytics.track(listing, "whatsapp_clicks" if channel == "whatsapp" else "call_clicks")
+	elif agent:
+		agent_name = agent
+		account = frappe.db.get_value("Marketplace Agent", {"name": agent, "is_active": 1, "public_profile": 1},
+		                              "account")
+		if not account:
+			frappe.throw(_("This agent is not available."), frappe.DoesNotExistError)
+	else:
+		frappe.throw(_("Nothing to reveal."))
+	a = frappe.db.get_value("Marketplace Agent", agent_name, ["phone", "whatsapp"], as_dict=True) if agent_name else None
+	acc = frappe.db.get_value("Marketplace Account", account, ["phone", "whatsapp"], as_dict=True)
+	phone = (a.phone if a else None) or acc.phone
+	whatsapp = (a.whatsapp if a else None) or acc.whatsapp or phone
+	digits = "".join(ch for ch in cstr(whatsapp) if ch.isdigit())
+	return {"phone": phone, "whatsapp": whatsapp, "whatsapp_link": f"https://wa.me/{digits}" if digits else None}

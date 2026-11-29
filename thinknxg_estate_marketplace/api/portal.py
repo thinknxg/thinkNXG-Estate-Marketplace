@@ -5,7 +5,6 @@ and checks the member role. Records are always re-checked to belong to that acco
 are read or changed. Only whitelisted fields can be written from the portal.
 """
 
-import json
 
 import frappe
 from frappe import _

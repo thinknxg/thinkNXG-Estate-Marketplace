@@ -1,0 +1,55 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import icon with context %}
+{% macro plan_grid(plans) %}
+<div class="mp-plans">
+  {% for p in plans %}
+  <div class="mp-plan{{ ' is-highlight' if p.highlight_label }}" data-plan>
+    {% if p.highlight_label %}<span class="mp-badge teal mp-plan-flag">{{ _(p.highlight_label) }}</span>{% endif %}
+    <h3>{{ _(p.plan_name) }}</h3><p class="mp-muted" style="margin:0">{{ _(p.description) if p.description else _("For {0}").format(_(p.audience).lower() if p.audience != "Any" else _("everyone")) }}</p>
+    <div class="mp-plan-price">
+      {% if p.is_free %}{{ _("Free") }}{% else %}
+      <span data-cycle="Monthly">{{ format_price(p.price_monthly, p.currency) }} <small>/ {{ _("month") }}</small></span>
+      <span data-cycle="Annual" hidden>{{ format_price(p.price_annual, p.currency) }} <small>/ {{ _("year") }}</small></span>{% endif %}
+    </div>
+    {% if p.trial_days %}<span class="mp-badge ok">{{ _("{0}-day free trial").format(p.trial_days) }}</span>{% endif %}
+    <ul>{% for f in p.features %}<li>{{ icon("check") }} <span>{{ f }}</span></li>{% endfor %}</ul>
+    <a class="mp-btn {{ 'mp-btn-primary' if p.highlight_label else 'mp-btn-ghost' }}" href="{{ '/portal/billing?plan=' ~ p.name if mp.is_member else '/register?plan=' ~ p.name }}">{{ _("Start free") if p.is_free else _("Choose {0}").format(_(p.plan_name)) }}</a>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+{% block mp_content %}
+<section class="mp-pagehead"><div class="mp-wrap"><h1>{{ _("Plans that grow with you") }}</h1>
+  <p>{{ _("List for free, then upgrade for more listings, priority placement, featured credits, team tools and ERP publishing. Cancel any time.") }}</p>
+  <div class="mp-billing-toggle" style="margin-top:20px" data-mp-cycle>
+    <button type="button" class="is-on" data-v="Monthly">{{ _("Monthly") }}</button><button type="button" data-v="Annual">{{ _("Annual") }}</button></div>
+</div></section>
+<section class="mp-section"><div class="mp-wrap">{{ plan_grid(plans) }}</div></section>
+<section class="mp-section alt" id="erp"><div class="mp-wrap">
+  <div class="mp-section-head"><div><span class="mp-eyebrow" style="color:var(--mp-gold)">thinkNXG Estate ERP</span><h2>{{ _("Publish straight from your ERP") }}</h2>
+    <p>{{ _("Connect thinkNXG Estate to the marketplace in minutes. Choose the units to publish; prices, photos and availability stay in sync and every enquiry lands in your ERP CRM.") }}</p></div></div>
+  <div class="mp-steps" style="margin-bottom:28px">
+    <div class="mp-step"><b>{{ _("Choose a plan") }}</b><span class="mp-muted">{{ _("Register an ERP Customer account and pick an ERP Connect plan.") }}</span></div>
+    <div class="mp-step"><b>{{ _("Connect") }}</b><span class="mp-muted">{{ _("Create an installation in your portal and paste the keys into the connector on your ERP site.") }}</span></div>
+    <div class="mp-step"><b>{{ _("Publish") }}</b><span class="mp-muted">{{ _("Publish units one by one or in bulk, and feature your prime properties with credits.") }}</span></div>
+    <div class="mp-step"><b>{{ _("Receive leads") }}</b><span class="mp-muted">{{ _("Marketplace enquiries arrive as CRM leads in your ERP, linked to the property.") }}</span></div>
+  </div>
+  {{ plan_grid(erp_plans) }}
+</div></section>
+{% if packages %}
+<section class="mp-section"><div class="mp-wrap">
+  <div class="mp-section-head"><div><h2>{{ _("Featured placement") }}</h2><p>{{ _("Promote any listing, agent, agency or project. Pay per placement or use featured credits included in your plan.") }}</p></div></div>
+  <div class="mp-tablewrap"><table class="mp-table"><thead><tr><th>{{ _("Placement") }}</th><th>{{ _("Duration") }}</th><th class="num">{{ _("Price") }}</th><th class="num">{{ _("Or credits") }}</th></tr></thead>
+  <tbody>{% for p in packages %}<tr><td><b>{{ _(p.placement) }}</b></td><td>{{ _("{0} days").format(p.duration_days) }}</td><td class="num">{{ format_price(p.price, p.currency) }}</td><td class="num">{{ p.credits_cost or "—" }}</td></tr>{% endfor %}</tbody></table></div>
+</div></section>
+{% endif %}
+{% endblock %}
+{% block mp_script %}
+<script>
+document.querySelectorAll("[data-mp-cycle] button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-mp-cycle] button").forEach((x) => x.classList.toggle("is-on", x === b));
+  document.querySelectorAll("[data-cycle]").forEach((el) => { el.hidden = el.dataset.cycle !== b.dataset.v; });
+  document.querySelectorAll("[data-plan] a[href*='plan=']").forEach((a) => { const u = new URL(a.href); u.searchParams.set("cycle", b.dataset.v); a.href = u.pathname + u.search; });
+}));
+</script>
+{% endblock %}

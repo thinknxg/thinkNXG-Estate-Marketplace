@@ -1,0 +1,12 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import icon with context %}
+{% block mp_content %}
+<section class="mp-pagehead"><div class="mp-wrap"><h1>{{ _("Contact us") }}</h1><p>{{ _("Questions about listing, plans or the ERP integration? We are here to help.") }}</p></div></section>
+<section class="mp-section"><div class="mp-wrap mp-grid">
+  {% if mp.support_email %}<a class="mp-panel" href="mailto:{{ mp.support_email }}">{{ icon("mail") }} <b>{{ _("Support") }}</b><p class="mp-muted">{{ mp.support_email }}</p></a>{% endif %}
+  {% if mp.sales_email %}<a class="mp-panel" href="mailto:{{ mp.sales_email }}">{{ icon("briefcase") }} <b>{{ _("Sales and partnerships") }}</b><p class="mp-muted">{{ mp.sales_email }}</p></a>{% endif %}
+  {% if mp.phone %}<a class="mp-panel" href="tel:{{ mp.phone }}">{{ icon("phone") }} <b>{{ _("Phone") }}</b><p class="mp-muted">{{ mp.phone }}</p></a>{% endif %}
+  {% if mp.whatsapp %}<a class="mp-panel" href="https://wa.me/{{ mp.whatsapp | replace('+', '') | replace(' ', '') }}" rel="noopener">{{ icon("whatsapp") }} <b>WhatsApp</b><p class="mp-muted">{{ mp.whatsapp }}</p></a>{% endif %}
+  {% if not (mp.support_email or mp.sales_email or mp.phone or mp.whatsapp) %}<div class="mp-panel"><p class="mp-muted">{{ _("Contact details are being set up.") }}</p></div>{% endif %}
+</div></section>
+{% endblock %}

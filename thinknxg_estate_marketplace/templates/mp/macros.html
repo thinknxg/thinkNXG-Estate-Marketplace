@@ -1,0 +1,95 @@
+{% macro icon(name, cls="") -%}<svg class="mp-icon {{ cls }}" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{%- endmacro %}
+
+{% macro price(row, compact=False) -%}
+{{ format_price(row.price, row.currency, row.price_period, row.price_on_request, compact) }}
+{%- endmacro %}
+
+{% macro initials(name) -%}{{ ((name or "?").split() | map("first") | join(""))[:2] | upper }}{%- endmacro %}
+
+{% macro card(row, saved=None) -%}
+{% set url = "/listing/" ~ row.route %}
+<article class="mp-card{{ ' is-featured' if row.featured_level else '' }}{{ ' is-spotlight' if row.featured_level >= 3 else '' }}" data-listing="{{ row.name }}">
+  <div class="mp-card-media">
+    <img src="{{ row.cover_image or '/assets/thinknxg_estate_marketplace/images/placeholder.svg' }}" alt="{{ row.title }}" loading="lazy" width="480" height="360">
+    <div class="mp-card-badges">
+      {% if row.featured_level >= 3 %}<span class="mp-badge gold">{{ icon("star") }} {{ _("Spotlight") }}</span>
+      {% elif row.featured_level == 2 %}<span class="mp-badge gold">{{ _("Premium") }}</span>
+      {% elif row.featured_level == 1 %}<span class="mp-badge navy">{{ _("Featured") }}</span>{% endif %}
+      {% if row.is_verified %}<span class="mp-badge teal">{{ icon("verified") }} {{ _("Verified") }}</span>{% endif %}
+      {% if row.completion_status and row.completion_status != "Ready" %}<span class="mp-badge">{{ _(row.completion_status) }}</span>{% endif %}
+    </div>
+    <div class="mp-card-actions">
+      <button type="button" class="mp-iconbtn{{ ' is-on' if saved and row.name in saved }}" data-mp-save="{{ row.name }}" aria-label="{{ _('Save') }}">{{ icon("heart") }}</button>
+      <button type="button" class="mp-iconbtn" data-mp-compare="{{ row.name }}" data-img="{{ row.cover_image or '' }}" aria-label="{{ _('Compare') }}">{{ icon("compare") }}</button>
+    </div>
+    {% if row.photo_count %}<span class="mp-card-count">{{ icon("camera") }} {{ row.photo_count }}</span>{% endif %}
+  </div>
+  <div class="mp-card-body">
+    <div class="mp-price">{{ price(row) }}</div>
+    <a class="mp-card-title mp-card-link" href="{{ url }}">{{ row.title }}</a>
+    <div class="mp-card-loc">{{ icon("pin") }} {{ row.location_label }}</div>
+    <div class="mp-facts">
+      <span class="mp-badge soft">{{ category_label(row.category) }} · {{ _("For sale") if row.transaction_type == "Sale" else (_("To lease") if row.transaction_type == "Lease" else _("For rent")) }}</span>
+    </div>
+    <div class="mp-facts">
+      {% if row.bedrooms %}<span>{{ icon("bed") }} {{ row.bedrooms }} {{ _("bed") if row.bedrooms == 1 else _("beds") }}</span>{% elif row.bedrooms == 0 and row.segment == "Residential" %}<span>{{ icon("bed") }} {{ _("Studio") }}</span>{% endif %}
+      {% if row.bathrooms %}<span>{{ icon("bath") }} {{ row.bathrooms }} {{ _("bath") if row.bathrooms == 1 else _("baths") }}</span>{% endif %}
+      {% if row.area_sqm %}<span>{{ icon("area") }} {{ format_area(row.area_sqm) }}</span>{% elif row.plot_area_sqm %}<span>{{ icon("area") }} {{ format_area(row.plot_area_sqm) }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="mp-card-foot">
+    <div class="mp-publisher">
+      {% if row.publisher and row.publisher.logo %}<img src="{{ row.publisher.logo }}" alt="" loading="lazy">{% else %}<span class="mp-avatar">{{ initials(row.publisher.name if row.publisher else "") }}</span>{% endif %}
+      <span>{{ row.agent_info.name if row.agent_info and row.publisher and row.publisher.type in ("Individual", "Broker") else (row.publisher.name if row.publisher else "") }}</span>
+      {% if row.publisher and row.publisher.verified %}<span class="mp-verified" title="{{ _('Verified publisher') }}">{{ icon("verified") }}</span>{% endif %}
+    </div>
+    <span>{{ frappe.utils.pretty_date(row.published_on) if row.published_on else "" }}</span>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro enquiry_form(target, kind="listing", lead_type="Enquiry", button=None, show_viewing=True) -%}
+<form class="mp-form" data-mp-enquiry novalidate>
+  <input type="hidden" name="{{ kind }}" value="{{ target }}">
+  <input type="hidden" name="lead_type" value="{{ lead_type }}">
+  <input type="hidden" name="form_ts" value="">
+  <label class="mp-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+  <input class="mp-input" name="full_name" placeholder="{{ _('Full name') }}" required autocomplete="name" value="{{ mp.user.name if mp.user else '' }}">
+  <input class="mp-input" name="email" type="email" placeholder="{{ _('Email') }}" autocomplete="email" value="{{ mp.user.email if mp.user else '' }}">
+  <input class="mp-input" name="phone" type="tel" placeholder="{{ _('Phone (with country code)') }}" autocomplete="tel">
+  {% if show_viewing %}
+  <div class="mp-pair" data-mp-viewing hidden>
+    <input class="mp-input" type="date" name="preferred_date" aria-label="{{ _('Preferred date') }}" min="{{ frappe.utils.nowdate() }}">
+    <select class="mp-select" name="preferred_time" aria-label="{{ _('Preferred time') }}">
+      <option value="">{{ _("Any time") }}</option>
+      {% for s in ["09:00 - 11:00", "11:00 - 13:00", "13:00 - 15:00", "15:00 - 17:00", "17:00 - 19:00", "19:00 - 21:00"] %}<option>{{ s }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <textarea class="mp-textarea" name="message" rows="3" placeholder="{{ _('Hello, I am interested in this property. Please contact me.') }}"></textarea>
+  <label class="mp-consent"><input type="checkbox" name="consent" value="1" required> <span>{{ _("I agree to be contacted about this property and accept the privacy terms.") }}</span></label>
+  <button class="mp-btn mp-btn-primary mp-btn-block" type="submit">{{ button or _("Send enquiry") }}</button>
+  <div class="mp-alert" data-mp-result hidden></div>
+</form>
+{%- endmacro %}
+
+{% macro pager(page, pages, base) -%}
+{% if pages > 1 %}
+<nav class="mp-pager" aria-label="{{ _('Pages') }}">
+  {% set sep = "&" if "?" in base else "?" %}
+  {% if page > 1 %}<a href="{{ base }}{{ sep }}page={{ page - 1 }}" rel="prev" aria-label="{{ _('Previous') }}">‹</a>{% endif %}
+  {% for p in range([1, page - 2] | max, [pages, page + 2] | min + 1) %}
+    {% if p == page %}<span class="is-on" aria-current="page">{{ p }}</span>{% else %}<a href="{{ base }}{{ sep }}page={{ p }}">{{ p }}</a>{% endif %}
+  {% endfor %}
+  {% if page < pages %}<a href="{{ base }}{{ sep }}page={{ page + 1 }}" rel="next" aria-label="{{ _('Next') }}">›</a>{% endif %}
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{% macro profile_card(p) -%}
+<a class="mp-profilecard" href="{{ p.url }}">
+  {% if p.logo %}<img src="{{ p.logo }}" alt="" loading="lazy">{% else %}<span class="mp-avatar">{{ initials(p.name) }}</span>{% endif %}
+  <div><b>{{ p.name }} {% if p.verified %}<span class="mp-verified">{{ icon("verified") }}</span>{% endif %}</b>
+  <span class="mp-muted">{{ p.subtitle or "" }}</span></div>
+</a>
+{%- endmacro %}

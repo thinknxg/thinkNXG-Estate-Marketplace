@@ -2,7 +2,7 @@
 
 import frappe
 from frappe import _
-from frappe.utils import cint, cstr, flt, fmt_money
+from frappe.utils import cint, cstr, flt
 
 PERIOD_SUFFIX = {"Per Year": "yearly", "Per Month": "monthly", "Per Week": "weekly", "Per Night": "nightly"}
 RTL_LANGUAGES = {"ar", "he", "fa", "ur"}
@@ -41,8 +41,8 @@ def format_price(amount, currency=None, period=None, on_request=False, compact=F
 	elif compact and amount >= 100_000:
 		text = f"{currency or ''} {amount / 1000:.0f}K"
 	else:
-		precision = currency_precision(currency)
-		text = fmt_money(amount, precision=0 if amount == int(amount) else precision, currency=currency)
+		precision = 0 if amount == int(amount) else currency_precision(currency)
+		text = f"{currency or ''} {amount:,.{precision}f}"
 	suffix = PERIOD_SUFFIX.get(period)
 	return f"{text.strip()} / {_(suffix)}" if suffix else text.strip()
 

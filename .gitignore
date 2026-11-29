@@ -10,3 +10,4 @@ out/
 *.log
 site_config.json
 .env
+!docs/test-results/*.log

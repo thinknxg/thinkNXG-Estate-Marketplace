@@ -80,12 +80,27 @@ def portal_url(section=""):
 	return get_url(f"/portal/{section}".rstrip("/"))
 
 
+def email_configured():
+	"""True when the site can send mail (a default outgoing Email Account, or mail settings in site_config)."""
+	if frappe.flags.in_test:
+		return True
+	from thinknxg_estate_marketplace.utils.request_cache import store
+
+	memo = store("notifications")
+	if "email" not in memo:
+		memo["email"] = bool(frappe.conf.get("mail_server") or frappe.db.exists(
+			"Email Account", {"default_outgoing": 1, "enable_outgoing": 1}))
+	return memo["email"]
+
+
 def notify(event, recipients, context, users=None, reference=None, whatsapp=None, sms=None):
 	"""recipients: emails; users: Users for an in-app notification; whatsapp: (phone, template, params)."""
 	context = {"marketplace": frappe.db.get_single_value("Marketplace Settings", "marketplace_name"),
 	           "portal_url": portal_url(), **context}
 	recipients = sorted({cstr(r).strip() for r in recipients or [] if r and "@" in cstr(r)})
 	subject = None
+	if recipients and not email_configured():
+		recipients = []  # no outgoing account: keep the in-app notification, skip mail instead of logging an error per event
 	if recipients:
 		name = template_name(event)
 		if frappe.db.exists("Email Template", name):

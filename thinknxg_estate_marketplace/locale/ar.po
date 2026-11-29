@@ -1,0 +1,3558 @@
+# thinkNXG Estate Marketplace translations
+# Copyright (C) 2026 Kreatao
+msgid ""
+msgstr ""
+"Project-Id-Version: thinkNXG Estate Marketplace 1.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: thinknxg_estate_marketplace/services/quality.py
+msgid " from another publisher"
+msgstr " من ناشر آخر"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "09:00 - 11:00"
+msgstr "09:00 - 11:00"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "11:00 - 13:00"
+msgstr "11:00 - 13:00"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "13:00 - 15:00"
+msgstr "13:00 - 15:00"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "15:00 - 17:00"
+msgstr "15:00 - 17:00"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "17:00 - 19:00"
+msgstr "17:00 - 19:00"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "19:00 - 21:00"
+msgstr "19:00 - 21:00"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.py
+msgid "A country cannot sit under another location."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "A listing must belong to an account."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/about.html
+msgid "A property marketplace built on thinkNXG: one place to discover homes and commercial space, and one platform for the professionals who market them."
+msgstr "سوق عقاري مبني على thinkNXG: مكان واحد لاكتشاف المنازل والمساحات التجارية، ومنصة واحدة للمحترفين الذين يسوّقونها."
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "A revoked installation cannot be reactivated. Create a new one."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.py
+msgid "A user can be listed only once in the team."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/verification.py
+msgid "A verification request is already open for this record."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "A {0} listing cannot be submitted."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/profile.html
+msgid "About"
+msgstr "نبذة"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "About the project"
+msgstr "عن المشروع"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "About this property"
+msgstr "عن هذا العقار"
+
+#: thinknxg_estate_marketplace/www/mp/about.py
+msgid "About us"
+msgstr "من نحن"
+
+#: thinknxg_estate_marketplace/www/mp/about.html
+msgid "About {0}"
+msgstr "عن {0}"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Account"
+msgstr "الحساب"
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "Account name is required."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/entitlements.py
+msgid "Account {0} not found."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Action Taken"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
+msgid "Activate"
+msgstr "تفعيل"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Active"
+msgstr "نشط"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Add a description of at least 30 characters before publishing."
+msgstr "أضف وصفًا من 30 حرفًا على الأقل قبل النشر."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Add at least one photo before publishing."
+msgstr "أضف صورة واحدة على الأقل قبل النشر."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Add at most {0} video links."
+msgstr "أضف {0} روابط فيديو كحد أقصى."
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Add your property"
+msgstr "أضف عقارك"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account_member/marketplace_account_member.json
+msgid "Admin"
+msgstr "مسؤول"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_featured_credit_entry/marketplace_featured_credit_entry.json
+msgid "Admin Grant"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion/marketplace_promotion.json
+msgid "Administrator"
+msgstr "المسؤول"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription_plan/marketplace_subscription_plan.json
+msgid "Advanced"
+msgstr "متقدم"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Advertising Permit"
+msgstr "تصريح إعلان"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Agencies"
+msgstr "الوكالات"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Agencies, developers and agents show a badge only after our team checks their documents."
+msgstr "لا تظهر شارة التوثيق للوكالات والمطورين والوكلاء إلا بعد أن يراجع فريقنا مستنداتهم."
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Agency"
+msgstr "وكالة"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account_member/marketplace_account_member.json
+msgid "Agent"
+msgstr "وكيل"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.py
+msgid "Agent {0} belongs to another account."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/profile.html
+msgid "Agents"
+msgstr "الوكلاء"
+
+#: thinknxg_estate_marketplace/www/mp/projects.html
+msgid "All"
+msgstr "الكل"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "All agencies"
+msgstr "كل الوكالات"
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "All items in one order must be in the same currency ({0})."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "All projects"
+msgstr "كل المشاريع"
+
+#: thinknxg_estate_marketplace/services/saved_searches.py
+msgid "All properties"
+msgstr "جميع العقارات"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "All types"
+msgstr "كل الأنواع"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Already manage properties in thinkNXG Estate?"
+msgstr "هل تدير عقاراتك في thinkNXG Estate؟"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Already registered?"
+msgstr "لديك حساب؟"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Already Sold or Rented"
+msgstr "تم بيعه أو تأجيره"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Amenities"
+msgstr "المرافق"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Amount"
+msgstr "المبلغ"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.py
+msgid "An account needs at least one Admin."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Analytics"
+msgstr "التحليلات"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Annual"
+msgstr "سنوي"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Any"
+msgstr "أي"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "Any time"
+msgstr "أي وقت"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Anything wrong with a listing? Report it and our team reviews it quickly."
+msgstr "هل في الإعلان خطأ؟ أبلغ عنه وسيراجعه فريقنا بسرعة."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "API"
+msgstr "واجهة البرمجة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Apply to rent this property"
+msgstr "قدّم طلب استئجار هذا العقار"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.js
+msgid "Approve"
+msgstr "اعتماد"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.json
+msgid "Approved"
+msgstr "معتمد"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Archived"
+msgstr "مؤرشف"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.json
+msgid "Area"
+msgstr "المنطقة"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Area (sqm)"
+msgstr "المساحة (م²)"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Areas cannot be negative."
+msgstr ""
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "ARR ({0})"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.js
+msgid "Ask for more information"
+msgstr "طلب مزيد من المعلومات"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Assign plan"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Assign plan without payment"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/verification.py
+msgid "Attach at least one document."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Authorization Letter"
+msgstr "خطاب تفويض"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Available"
+msgstr "متاح"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Available by"
+msgstr "متاح بحلول"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Available from"
+msgstr "متاح من"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Available units"
+msgstr "الوحدات المتاحة"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Balcony"
+msgstr "شرفة"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.js
+msgid "Bank / payment reference"
+msgstr "مرجع البنك / الدفع"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Bank Statement"
+msgstr "كشف حساب بنكي"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription_plan/marketplace_subscription_plan.json
+msgid "Basic"
+msgstr "أساسي"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "bath"
+msgstr "حمام"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Bathrooms"
+msgstr "الحمامات"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "baths"
+msgstr "حمامات"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "bed"
+msgstr "غرفة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Bedrooms"
+msgstr "غرف النوم"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "beds"
+msgstr "غرف"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Bill to"
+msgstr "فاتورة إلى"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Billing cycle"
+msgstr "دورة الفوترة"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Blocked"
+msgstr "محظور"
+
+#: thinknxg_estate_marketplace/api/v1/erp.py
+msgid "Body is not valid JSON."
+msgstr ""
+
+#: thinknxg_estate_marketplace/api/v1/erp.py
+msgid "Body must be a JSON object."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Book a viewing"
+msgstr "احجز معاينة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_document/marketplace_listing_document.json
+msgid "Brochure"
+msgstr "كتيب"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Broker"
+msgstr "وسيط"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Brokerage Licence"
+msgstr "رخصة وساطة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Browse by property type"
+msgstr "تصفح حسب نوع العقار"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Browse properties"
+msgstr "تصفح العقارات"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_amenity/marketplace_amenity.json
+msgid "Building"
+msgstr "مبنى"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Built-up area"
+msgstr "المساحة المبنية"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Built-up area (sqm)"
+msgstr "المساحة المبنية (م²)"
+
+#: thinknxg_estate_marketplace/api/v1/erp.py
+msgid "Bulk publishing"
+msgstr "النشر المجمّع"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_amenity/marketplace_amenity.json
+msgid "Business"
+msgstr "أعمال"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Business or display name"
+msgstr "اسم النشاط أو الاسم المعروض"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Business profile"
+msgstr "ملف النشاط"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Buy"
+msgstr "شراء"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Buy or rent a property"
+msgstr "شراء أو استئجار عقار"
+
+#: thinknxg_estate_marketplace/www/marketplace.py
+msgid "Buy, rent and lease property"
+msgstr "شراء العقارات واستئجارها وتأجيرها"
+
+#: thinknxg_estate_marketplace/www/mp/profile.html
+msgid "Call"
+msgstr "اتصال"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Callback"
+msgstr "معاودة الاتصال"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.js
+msgid "Cancel order"
+msgstr "إلغاء الطلب"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.js
+msgid "Cancel this order?"
+msgstr "إلغاء هذا الطلب؟"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription/marketplace_subscription.json
+msgid "Cancelled"
+msgstr "ملغى"
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "Cancelled at period end"
+msgstr "يُلغى في نهاية الفترة"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "category is required"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Category Promotion"
+msgstr "ترويج حسب الفئة"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Change account status to {0}?"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Changed content needs review"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_attribute/marketplace_listing_attribute.json
+msgid "Check"
+msgstr "تحقق"
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "Choose a file."
+msgstr "اختر ملفًا."
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Choose a plan"
+msgstr "اختر باقة"
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "Choose a property, project, agent or publisher to contact."
+msgstr "اختر عقارًا أو مشروعًا أو وكيلًا أو ناشرًا للتواصل معه."
+
+#: thinknxg_estate_marketplace/api/public.py
+msgid "Choose a reason."
+msgstr "اختر سببًا."
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "Choose a valid account type."
+msgstr "اختر نوع حساب صالحًا."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Choose a valid location."
+msgstr "اختر موقعًا صالحًا."
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "Choose a valid team role."
+msgstr "اختر دورًا صالحًا في الفريق."
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "Choose a viewing date from today onwards."
+msgstr "اختر موعد معاينة من اليوم فصاعدًا."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Choose an active property category."
+msgstr "اختر فئة عقار نشطة."
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "Choose an image."
+msgstr "اختر صورة."
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "Choose monthly, quarterly or annual billing."
+msgstr "اختر الفوترة الشهرية أو الربع سنوية أو السنوية."
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "Choose the category to promote in."
+msgstr "اختر الفئة التي تريد الترويج فيها."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.py
+msgid "Choose the country."
+msgstr "اختر الدولة."
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "Choose the location to promote in."
+msgstr "اختر الموقع الذي تريد الترويج فيه."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.py
+msgid "Choose the parent location (every place sits under a country)."
+msgstr ""
+
+#: thinknxg_estate_marketplace/api/public.py
+msgid "Choose what to report."
+msgstr "اختر ما تريد الإبلاغ عنه."
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Choose {0}"
+msgstr "اختر {0}"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "cities"
+msgstr "مدن"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_listings_by_country/marketplace_listings_by_country.py
+msgid "City"
+msgstr "المدينة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "City, area, community or project"
+msgstr "مدينة أو منطقة أو مجمع أو مشروع"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Clear"
+msgstr "مسح"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Clear all filters"
+msgstr "مسح كل عوامل التصفية"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Clear comparison"
+msgstr "مسح المقارنة"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Clear filters"
+msgstr "مسح التصفية"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Close"
+msgstr "إغلاق"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Closed"
+msgstr "مغلق"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Co-Living"
+msgstr "سكن مشترك"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Commercial"
+msgstr "تجاري"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "commercial"
+msgstr "تجاري"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "Commercial properties"
+msgstr "عقارات تجارية"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.json
+msgid "Community"
+msgstr "المجمع"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Company"
+msgstr "الشركة"
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Compare"
+msgstr "مقارنة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Compare plans"
+msgstr "قارن الباقات"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Compare properties"
+msgstr "مقارنة العقارات"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_campaign/marketplace_campaign.json
+msgid "Completed"
+msgstr "مكتمل"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Completion"
+msgstr "حالة الإنجاز"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.js
+msgid "Confirm payment"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.js
+msgid "Confirm payment received"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_viewing/marketplace_viewing.json
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Connect"
+msgstr "اربط"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Connect my thinkNXG Estate ERP"
+msgstr "ربط نظام thinkNXG Estate ERP الخاص بي"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Connect thinkNXG Estate to the marketplace in minutes. Choose the units to publish; prices, photos and availability stay in sync and every enquiry lands in your ERP CRM."
+msgstr "اربط thinkNXG Estate بالسوق خلال دقائق. اختر الوحدات التي تريد نشرها، وتبقى الأسعار والصور والتوفر متزامنة، وتصل كل استفسارات العملاء إلى نظام إدارة العملاء لديك."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Connect your ERP"
+msgstr "اربط نظامك"
+
+#: thinknxg_estate_marketplace/www/mp/about.html
+msgid "Connected to the ERP"
+msgstr "مرتبط بنظام ERP"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Connector"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/profile.html
+msgid "Contact"
+msgstr "تواصل"
+
+#: thinknxg_estate_marketplace/www/mp/contact.html
+msgid "Contact details are being set up."
+msgstr "يجري إعداد بيانات التواصل."
+
+#: thinknxg_estate_marketplace/www/mp/contact.html
+msgid "Contact us"
+msgstr "اتصل بنا"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Contacted"
+msgstr "تم التواصل"
+
+#: thinknxg_estate_marketplace/services/quality.py
+msgid "Contains a phrase often used in scams: \"{0}\"."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "countries"
+msgstr "دول"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Country"
+msgstr "الدولة"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Country '{0}' is not offered on the marketplace."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "Create a business account to use this feature."
+msgstr "أنشئ حساب أعمال لاستخدام هذه الميزة."
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Create a free account, add photos and details, and publish. Enquiries, viewing requests and WhatsApp clicks come straight to your dashboard."
+msgstr "أنشئ حسابًا مجانيًا وأضف الصور والتفاصيل وانشر. تصلك الاستفسارات وطلبات المعاينة ونقرات واتساب مباشرة إلى لوحة التحكم."
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Create account"
+msgstr "إنشاء الحساب"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Create an installation in your portal and paste the keys into the connector on your ERP site."
+msgstr "أنشئ عملية ربط من بوابتك والصق المفاتيح في أداة الربط على موقع نظامك."
+
+#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.py
+msgid "Create ERP installations from the account's portal (or the integration API), so that credentials are generated securely."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/register.py
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Created location {0}"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order_item/marketplace_order_item.json
+msgid "Credit Pack"
+msgstr "باقة رصيد"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_coupon/marketplace_coupon.json
+msgid "Credit Packs"
+msgstr "باقات الرصيد"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Credits"
+msgstr "الرصيد"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Credits granted"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Currency"
+msgstr "العملة"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_saved_search/marketplace_saved_search.json
+msgid "Daily"
+msgstr "يومي"
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Daily API quota of {0} requests reached."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_attribute/marketplace_listing_attribute.json
+msgid "Data"
+msgstr ""
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_lead_volume/marketplace_lead_volume.py
+msgid "Date"
+msgstr "التاريخ"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Deal"
+msgstr "نوع الصفقة"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.js
+msgid "Decide"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "declined"
+msgstr "مرفوض"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Description"
+msgstr "الوصف"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Developer"
+msgstr "مطوّر"
+
+#: thinknxg_estate_marketplace/www/mp/projects.html
+msgid "Developers"
+msgstr "المطورون"
+
+#: thinknxg_estate_marketplace/www/mp/projects.html
+msgid "Developers can publish projects from their portal."
+msgstr "يمكن للمطورين نشر مشاريعهم من بوابتهم."
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Discount"
+msgstr "الخصم"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Discover"
+msgstr "اكتشف"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Dismissed"
+msgstr "مستبعد"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_image/marketplace_listing_image.json
+msgid "Done"
+msgstr "تم"
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "Downgraded to {0}"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Download the brochure"
+msgstr "تنزيل الكتيب"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.json
+msgid "Draft"
+msgstr "مسودة"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Duplicate Listing"
+msgstr "إعلان مكرر"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Duration"
+msgstr "المدة"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Email and WhatsApp"
+msgstr "البريد الإلكتروني وواتساب"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Email me daily"
+msgstr "راسلني يوميًا"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Email me weekly"
+msgstr "راسلني أسبوعيًا"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Employment Letter"
+msgstr "خطاب عمل"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_advertisement/marketplace_advertisement.json
+msgid "Ended"
+msgstr "منتهٍ"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Enquire"
+msgstr "استفسر"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Enquiries and viewings"
+msgstr "الاستفسارات والمعاينات"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Enquiry"
+msgstr "استفسار"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Enter a price, or tick Price on Request."
+msgstr "أدخل السعر أو اختر السعر عند الطلب."
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Enter the full address of the ERP site, starting with https://"
+msgstr "أدخل العنوان الكامل لموقع نظام ERP بدءًا بـ https://"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "ERP Customer"
+msgstr "عميل ERP"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_lead_volume/marketplace_lead_volume.py
+msgid "ERP delivery failed"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "ERP installation revoked"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "ERP integration"
+msgstr "الربط مع نظام ERP"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "ERP site"
+msgstr "موقع ERP"
+
+#: thinknxg_estate_marketplace/www/mp/profile.py
+msgid "Established"
+msgstr "سنة التأسيس"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Estate Marketplace"
+msgstr "سوق العقارات"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "everyone"
+msgstr "الجميع"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_coupon/marketplace_coupon.json
+msgid "Everything"
+msgstr "كل شيء"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_settings/marketplace_settings.py
+msgid "Exchange rate for {0} must be greater than zero."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/profile.py
+msgid "Experience"
+msgstr "الخبرة"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription/marketplace_subscription.json
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Expires on"
+msgstr "ينتهي في"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_featured_credit_entry/marketplace_featured_credit_entry.json
+msgid "Expiry"
+msgstr "الانتهاء"
+
+#: thinknxg_estate_marketplace/services/verification.py
+msgid "Explain what is missing or why it was rejected."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/projects.py
+msgid "Explore new developments, payment plans and handover dates from verified developers."
+msgstr "استكشف المشاريع الجديدة وخطط الدفع ومواعيد التسليم من مطورين موثقين."
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.json
+msgid "Failed"
+msgstr "فشل"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Failed deliveries"
+msgstr ""
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Failures in a row"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Featured"
+msgstr "مميز"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Featured agencies and developers"
+msgstr "وكالات ومطورون مميزون"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Featured Agency"
+msgstr "وكالة مميزة"
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "Featured Agency is for agency accounts."
+msgstr "الوكالة المميزة مخصصة لحسابات الوكالات."
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Featured Agent"
+msgstr "وكيل مميز"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Featured Developer"
+msgstr "مطوّر مميز"
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "Featured Developer is for developer accounts."
+msgstr "المطوّر المميز مخصص لحسابات المطورين."
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Featured Listing"
+msgstr "إعلان مميز"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Featured only"
+msgstr "المميز فقط"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Featured placement"
+msgstr "الظهور المميز"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Featured Project"
+msgstr "مشروع مميز"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Featured properties"
+msgstr "عقارات مميزة"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "Featured revenue, 30 days"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Features"
+msgstr "المزايا"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Features and amenities"
+msgstr "المزايا والمرافق"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Filters"
+msgstr "التصفية"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Find an agent"
+msgstr "ابحث عن وكيل"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Find the place that fits your next chapter"
+msgstr "اعثر على المكان المناسب لفصلك القادم"
+
+#: thinknxg_estate_marketplace/www/mp/directory.py
+msgid "Find verified real estate professionals and see their live listings."
+msgstr "اعثر على محترفي عقارات موثقين واطلع على إعلاناتهم الحالية."
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "Find your next property, anywhere."
+msgstr "اعثر على عقارك القادم، في أي مكان."
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_coupon/marketplace_coupon.json
+msgid "Fixed Amount"
+msgstr "مبلغ ثابت"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_attribute/marketplace_listing_attribute.json
+msgid "Float"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Floor"
+msgstr "الطابق"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Floor plan"
+msgstr "مخطط الطابق"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Floor plans"
+msgstr "مخططات الطوابق"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "For owners, agents, agencies and developers"
+msgstr "للملاك والوكلاء والوكالات والمطورين"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "For rent"
+msgstr "للإيجار"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "for rent"
+msgstr "للإيجار"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_listings_by_country/marketplace_listings_by_country.py
+msgid "For rent / lease"
+msgstr "للإيجار / التأجير"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "For sale"
+msgstr "للبيع"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "for sale"
+msgstr "للبيع"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "For thinkNXG Estate ERP customers"
+msgstr "لعملاء thinkNXG Estate ERP"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "For {0}"
+msgstr "لـ {0}"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Fraud or Scam"
+msgstr "احتيال"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.js
+msgid "Fraud signals"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Free"
+msgstr "مجاني"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "Free accounts"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/pricing.py
+msgid "Free and paid plans for owners, agents, agencies, developers and thinkNXG Estate ERP customers."
+msgstr "خطط مجانية ومدفوعة للملاك والوكلاء والوكالات والمطورين وعملاء thinkNXG Estate ERP."
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Free for individual owners. Agencies and developers can add their team."
+msgstr "مجاني للملاك الأفراد. ويمكن للوكالات والمطورين إضافة فريقهم."
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "Free to paid"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Freehold"
+msgstr "تملك حر"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "From"
+msgstr "من"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription_plan/marketplace_subscription_plan.json
+msgid "Full"
+msgstr "كامل"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Fully Furnished"
+msgstr "مفروش بالكامل"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Furnishing"
+msgstr "التأثيث"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Garden"
+msgstr "حديقة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Get started"
+msgstr "ابدأ الآن"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription_plan/marketplace_subscription_plan.py
+msgid "Give a paid plan at least one price, or tick Is Free."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Give a reason for suspending the listing."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Give a reason so the publisher can fix the listing."
+msgstr "اذكر سببًا ليتمكن الناشر من تصحيح الإعلان."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Give the listing a descriptive title (at least 10 characters)."
+msgstr "أعطِ الإعلان عنوانًا وصفيًا (10 أحرف على الأقل)."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Global property marketplace"
+msgstr "سوق عقاري عالمي"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Go live"
+msgstr "انشر"
+
+#: thinknxg_estate_marketplace/www/mp/checkout_return.html
+msgid "Go to billing"
+msgstr "الانتقال إلى الفوترة"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription/marketplace_subscription.json
+msgid "Grace"
+msgstr "مهلة"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Grant credits"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Grant featured credits"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Granted"
+msgstr "ممنوح"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Grid"
+msgstr "شبكة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Hand-picked homes and spaces promoted by their owners and agents."
+msgstr "منازل ومساحات مختارة يروّج لها ملاكها ووكلاؤها."
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Handover"
+msgstr "التسليم"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Health"
+msgstr "الحالة"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "Hello, I am interested in this property. Please contact me."
+msgstr "مرحبًا، أنا مهتم بهذا العقار. يرجى التواصل معي."
+
+#: thinknxg_estate_marketplace/www/mp/listing.py
+msgid "Home"
+msgstr "الرئيسية"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_advertisement/marketplace_advertisement.json
+msgid "Home Banner"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Homepage Featured"
+msgstr "مميز في الصفحة الرئيسية"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Homes, offices and land to buy, rent and lease — from verified owners, agents, agencies and developers."
+msgstr "منازل ومكاتب وأراضٍ للشراء والإيجار — من ملاك ووكلاء ووكالات ومطورين موثقين."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Homes, offices, shops and land to buy, rent and lease — listed by verified owners, agents, agencies and developers."
+msgstr "منازل ومكاتب ومحلات وأراضٍ للشراء والإيجار — يعرضها ملاك ووكلاء ووكالات ومطورون موثقون."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_category/marketplace_property_category.json
+msgid "Hospitality"
+msgstr "ضيافة"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "I accept the terms of use and the privacy policy."
+msgstr "أوافق على شروط الاستخدام وسياسة الخصوصية."
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "I agree to be contacted about this property and accept the privacy terms."
+msgstr "أوافق على التواصل معي بشأن هذا العقار وأقبل شروط الخصوصية."
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "I want to"
+msgstr "أريد أن"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "ID Document"
+msgstr "وثيقة هوية"
+
+#: thinknxg_estate_marketplace/api/visitor.py
+msgid "If this email is new, check your inbox to set your password. Already registered? Sign in or reset your password."
+msgstr "إذا كان هذا البريد جديدًا، تحقق من صندوق الوارد لتعيين كلمة المرور. مسجل بالفعل؟ سجّل الدخول أو أعد تعيين كلمة المرور."
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_promotion_performance/marketplace_promotion_performance.py
+msgid "Impressions"
+msgstr "مرات الظهور"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_viewing/marketplace_viewing.json
+msgid "In Person"
+msgstr "حضوريًا"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "In Sync"
+msgstr "متزامن"
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "Included with {0}"
+msgstr "مشمول مع {0}"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Incorrect Information"
+msgstr "معلومات غير صحيحة"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Individual"
+msgstr "فرد"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_payment/marketplace_payment.json
+msgid "Initiated"
+msgstr "بدأ"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Installation"
+msgstr "التثبيت"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_attribute/marketplace_listing_attribute.json
+msgid "Int"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Invalid signature or expired timestamp."
+msgstr ""
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Invoice"
+msgstr "فاتورة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "It may have been sold, rented or withdrawn by the publisher. Here are similar properties nearby."
+msgstr "ربما تم بيعه أو تأجيره أو سحبه من قبل المعلن. إليك عقارات مشابهة قريبة."
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Label"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_category/marketplace_property_category.json
+msgid "Land"
+msgstr "أرض"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Language"
+msgstr "اللغة"
+
+#: thinknxg_estate_marketplace/api/public.py
+msgid "Language not available."
+msgstr "اللغة غير متاحة."
+
+#: thinknxg_estate_marketplace/www/mp/profile.py
+msgid "Languages"
+msgstr "اللغات"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "Largest"
+msgstr "الأكبر مساحة"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Last seen"
+msgstr "آخر ظهور"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Latitude or longitude is out of range."
+msgstr "خط العرض أو الطول خارج النطاق."
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Launch"
+msgstr "الإطلاق"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_project/marketplace_project.json
+msgid "Launched"
+msgstr "تم الإطلاق"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_promotion_performance/marketplace_promotion_performance.py
+msgid "Lead rate %"
+msgstr "معدل العملاء %"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Leads"
+msgstr "العملاء المحتملون"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Leads waiting"
+msgstr "عملاء بانتظار المتابعة"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Lease"
+msgstr "تأجير"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Leasehold"
+msgstr "حق انتفاع مؤجر"
+
+#: thinknxg_estate_marketplace/www/mp/profile.py
+msgid "Licence"
+msgstr "الترخيص"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription_plan/marketplace_subscription_plan.json
+msgid "Limited"
+msgstr "محدود"
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Link copied"
+msgstr "تم نسخ الرابط"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "List"
+msgstr "قائمة"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "List a property"
+msgstr "أضف عقارًا"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "List for free, then upgrade for more listings, priority placement, featured credits, team tools and ERP publishing. Cancel any time."
+msgstr "انشر مجانًا، ثم رقِّ باقتك لمزيد من الإعلانات والظهور المتقدم ورصيد التمييز وأدوات الفريق والنشر من نظام ERP. يمكنك الإلغاء في أي وقت."
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "List my own property"
+msgstr "أعلن عن عقاري"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "List your property"
+msgstr "أعلن عن عقارك"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "List Your Property"
+msgstr "أعلن عن عقارك"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "List your property and reach serious buyers and tenants"
+msgstr "أعلن عن عقارك وصِل إلى مشترين ومستأجرين جادّين"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "List your property for free"
+msgstr "أعلن عن عقارك مجانًا"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Listed"
+msgstr "تاريخ النشر"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Listing"
+msgstr "الإعلان"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Listing period ended"
+msgstr "انتهت فترة الإعلان"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_advertisement/marketplace_advertisement.json
+msgid "Listing Sidebar"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Listing was rejected; change it before publishing again."
+msgstr "رُفض الإعلان؛ عدّله قبل إعادة النشر."
+
+#: thinknxg_estate_marketplace/www/mp/about.html
+msgid "Listings in local currencies and languages, searchable together."
+msgstr "إعلانات بالعملات واللغات المحلية، قابلة للبحث معًا."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Listings reviewed"
+msgstr "إعلانات مراجَعة"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_listings_by_country/marketplace_listings_by_country.py
+msgid "Live"
+msgstr "منشور"
+
+#: thinknxg_estate_marketplace/www/mp/profile.html
+msgid "Live listings"
+msgstr "الإعلانات الحالية"
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Location"
+msgstr "الموقع"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "location needs a path or a country"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Location Promotion"
+msgstr "ترويج حسب الموقع"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Long Term"
+msgstr "طويل الأجل"
+
+#: thinknxg_estate_marketplace/services/quality.py
+msgid "Looks like listing {0}{1}."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Lost"
+msgstr "خسارة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Maid's room"
+msgstr "غرفة خادمة"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Main"
+msgstr "الرئيسية"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Manage"
+msgstr "إدارة"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Manage leads"
+msgstr "أدر العملاء المحتملين"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_payment_gateway/marketplace_payment_gateway.json
+msgid "Manual"
+msgstr "يدوي"
+
+#: thinknxg_estate_marketplace/services/payments/manual.py
+msgid "Manual payments have no webhook."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/about.html
+msgid "Many countries, one search"
+msgstr "دول عديدة وبحث واحد"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Map"
+msgstr "خريطة"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Marketplace"
+msgstr "السوق"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.json
+msgid "Marketplace Account"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.json
+msgid "Marketplace Agent"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Marketplace enquiries arrive as CRM leads in your ERP, linked to the property."
+msgstr "تصل استفسارات السوق كعملاء محتملين في نظامك مرتبطين بالعقار."
+
+#: thinknxg_estate_marketplace/services/payments/stripe.py
+msgid "Marketplace order {0}"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion/marketplace_promotion.json
+msgid "Marketplace Project"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.json
+msgid "Marketplace Property Listing"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Max"
+msgstr "الأعلى"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Max price"
+msgstr "أعلى سعر"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Maximum price"
+msgstr "أعلى سعر"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Menu"
+msgstr "القائمة"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Min"
+msgstr "الأدنى"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Minimum price"
+msgstr "أدنى سعر"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_invoice/marketplace_invoice.json
+msgid "MINV-.YYYY.-.#####"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Missing required fields: {0}"
+msgstr "حقول مطلوبة ناقصة: {0}"
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Missing X-TNXG-Key header."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.js
+msgid "Moderate"
+msgstr "مراجعة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "month"
+msgstr "شهر"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "Month"
+msgstr "شهر"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Monthly"
+msgstr "شهري"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "monthly"
+msgstr "شهريًا"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "More Information"
+msgstr "مزيد من المعلومات"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.json
+msgid "More Information Required"
+msgstr "مطلوب مزيد من المعلومات"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "Most popular"
+msgstr "الأكثر طلبًا"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "Most viewed"
+msgstr "الأكثر مشاهدة"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "MRR ({0})"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "My account"
+msgstr "حسابي"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "My Account"
+msgstr "حسابي"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "My listings"
+msgstr "إعلاناتي"
+
+#: thinknxg_estate_marketplace/www/mp/portal.html
+msgid "My search"
+msgstr "بحثي"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Name"
+msgstr "الاسم"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Negotiable"
+msgstr "قابل للتفاوض"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Negotiation"
+msgstr "تفاوض"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.json
+msgid "Neighborhood"
+msgstr "الحي"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "Net"
+msgstr "الصافي"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "New"
+msgstr "جديد"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "New developments"
+msgstr "مشاريع جديدة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "New listings are moderated and duplicates or suspicious adverts are flagged before they go live."
+msgstr "تُراجَع الإعلانات الجديدة، ويتم رصد المكرر والمشبوه منها قبل نشرها."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "New Projects"
+msgstr "مشاريع جديدة"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "New projects"
+msgstr "مشاريع جديدة"
+
+#: thinknxg_estate_marketplace/www/mp/projects.py
+msgid "New projects and off-plan properties"
+msgstr "مشاريع جديدة وعقارات على الخارطة"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "Newest"
+msgstr "الأحدث"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Next"
+msgstr "التالي"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "nightly"
+msgstr "لليلة"
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "no end date"
+msgstr "بدون تاريخ انتهاء"
+
+#: thinknxg_estate_marketplace/www/mp/profile.html
+msgid "No live listings at the moment."
+msgstr "لا توجد إعلانات حالية في الوقت الراهن."
+
+#: thinknxg_estate_marketplace/www/mp/listing.py
+msgid "No longer available: {0}"
+msgstr "لم يعد متاحًا: {0}"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "No marketplace listing for {0} {1}."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "No matches"
+msgstr "لا توجد نتائج"
+
+#: thinknxg_estate_marketplace/api/billing.py
+msgid "No online payment method accepts {0} yet."
+msgstr "لا توجد وسيلة دفع إلكتروني تقبل {0} حاليًا."
+
+#: thinknxg_estate_marketplace/api/billing.py
+msgid "No online payment method accepts {0} yet. Our team will contact you."
+msgstr "لا توجد وسيلة دفع إلكتروني تقبل {0} حاليًا. سيتواصل معك فريقنا."
+
+#: thinknxg_estate_marketplace/www/mp/directory.html
+msgid "No profiles found"
+msgstr "لم يتم العثور على ملفات"
+
+#: thinknxg_estate_marketplace/www/mp/projects.html
+msgid "No projects listed here yet"
+msgstr "لا توجد مشاريع هنا بعد"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "No properties match these filters yet"
+msgstr "لا توجد عقارات تطابق هذه التصفية بعد"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_viewing/marketplace_viewing.json
+msgid "No Show"
+msgstr "لم يحضر"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Not Applicable"
+msgstr "غير منطبق"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Not available in the ERP"
+msgstr "غير متاح في نظام ERP"
+
+#: thinknxg_estate_marketplace/api/billing.py
+msgid "Not found"
+msgstr "غير موجود"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.py
+msgid "Not permitted"
+msgstr "غير مسموح"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.js
+msgid "Notes for the applicant"
+msgstr "ملاحظات لمقدم الطلب"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Nothing to compare yet"
+msgstr "لا يوجد ما تقارنه بعد"
+
+#: thinknxg_estate_marketplace/api/public.py
+msgid "Nothing to reveal."
+msgstr "لا يوجد ما يُعرض."
+
+#: thinknxg_estate_marketplace/services/entitlements.py
+msgid "Nothing to spend."
+msgstr "لا يوجد رصيد للإنفاق."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Off-Plan"
+msgstr "على الخارطة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Off-plan and newly completed projects from developers."
+msgstr "مشاريع على الخارطة ومشاريع منجزة حديثًا من المطورين."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Offensive Content"
+msgstr "محتوى مسيء"
+
+#: thinknxg_estate_marketplace/www/mp/profile.py
+msgid "Office"
+msgstr "المكتب"
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "Only drafts and rejected listings can be deleted."
+msgstr "يمكن حذف المسودات والإعلانات المرفوضة فقط."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Only listings waiting for review, rejected or suspended can be approved."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.py
+msgid "Only marketplace finance can confirm payments."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.py
+msgid "Only marketplace moderators can do this."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.py
+msgid "Only orders waiting for payment can be confirmed."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "Only published listings can be promoted."
+msgstr "يمكن ترويج الإعلانات المنشورة فقط."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Only published or expired listings can be renewed."
+msgstr "يمكن تجديد الإعلانات المنشورة أو المنتهية فقط."
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Only the first {0} photos were kept (plan limit)."
+msgstr "تم الاحتفاظ بأول {0} صور فقط (حد الخطة)."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Open"
+msgstr "مفتوح"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Open photo {0}"
+msgstr "افتح الصورة {0}"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Open the virtual tour"
+msgstr "افتح الجولة الافتراضية"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Or credits"
+msgstr "أو بالرصيد"
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "Order {0} is {1}."
+msgstr "الطلب {0} حالته {1}."
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "Orders"
+msgstr "الطلبات"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Other"
+msgstr "أخرى"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Our team reviews new listings quickly. Verified publishers go live instantly."
+msgstr "يراجع فريقنا الإعلانات الجديدة بسرعة، وتُنشر إعلانات المعلنين الموثقين فورًا."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_amenity/marketplace_amenity.json
+msgid "Outdoor"
+msgstr "خارجي"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Owners and agents"
+msgstr "الملاك والوكلاء"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "owners, agents and developers"
+msgstr "ملاك ووكلاء ومطورون"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Ownership"
+msgstr "نوع الملكية"
+
+#: thinknxg_estate_marketplace/api/v1/erp.py
+msgid "package is required"
+msgstr ""
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "Pages"
+msgstr "الصفحات"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_invoice/marketplace_invoice.json
+msgid "Paid"
+msgstr "مدفوع"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_promotion_performance/marketplace_promotion_performance.py
+msgid "Paid by"
+msgstr "مدفوع بواسطة"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.py
+msgid "Paid orders cannot be cancelled here."
+msgstr "لا يمكن إلغاء الطلبات المدفوعة من هنا."
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "Paid subscriptions"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Parking"
+msgstr "مواقف"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription/marketplace_subscription.json
+msgid "Past Due"
+msgstr "متأخر السداد"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_advertisement/marketplace_advertisement.json
+msgid "Paused"
+msgstr "متوقف مؤقتًا"
+
+#: thinknxg_estate_marketplace/www/mp/checkout_return.py
+msgid "Payment"
+msgstr "الدفع"
+
+#: thinknxg_estate_marketplace/www/mp/checkout_return.html
+msgid "Payment not completed"
+msgstr "لم يكتمل الدفع"
+
+#: thinknxg_estate_marketplace/api/billing.py
+msgid "Payment not found."
+msgstr "لم يتم العثور على الدفعة."
+
+#: thinknxg_estate_marketplace/www/mp/checkout_return.html
+msgid "Payment pending"
+msgstr "الدفع قيد الانتظار"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Payment plan"
+msgstr "خطة الدفع"
+
+#: thinknxg_estate_marketplace/www/mp/checkout_return.html
+msgid "Payment received"
+msgstr "تم استلام الدفعة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Payments"
+msgstr "الدفعات"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_listings_by_country/marketplace_listings_by_country.py
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.json
+msgid "Pending Payment"
+msgstr "بانتظار الدفع"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Pending Review"
+msgstr "بانتظار المراجعة"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Per Month"
+msgstr "شهريًا"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Per Night"
+msgstr "لليلة"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Per Week"
+msgstr "أسبوعيًا"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Per Year"
+msgstr "سنويًا"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_coupon/marketplace_coupon.json
+msgid "Percentage"
+msgstr "نسبة مئوية"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_document/marketplace_listing_document.json
+msgid "Permit"
+msgstr "تصريح"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Permit / licence"
+msgstr "التصريح / الترخيص"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Pet friendly"
+msgstr "يسمح بالحيوانات الأليفة"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Pets"
+msgstr "حيوانات أليفة"
+
+#: thinknxg_estate_marketplace/www/mp/contact.html
+msgid "Phone"
+msgstr "الهاتف"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Phone (with country code)"
+msgstr "الهاتف (مع رمز الدولة)"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "photos"
+msgstr "صور"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Photos"
+msgstr "الصور"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Photos, price, location on the map, amenities and a good description."
+msgstr "الصور والسعر والموقع على الخريطة والمرافق ووصف جيد."
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Placement"
+msgstr "نوع الظهور"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Plan"
+msgstr "الخطة"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Plan and billing"
+msgstr "الباقة والفوترة"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Plan Default"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_featured_credit_entry/marketplace_featured_credit_entry.json
+msgid "Plan Grant"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Plan limit of {0} active listings"
+msgstr "حد الخطة {0} إعلانات نشطة"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_campaign/marketplace_campaign.json
+msgid "Planned"
+msgstr "مخطط"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.py
+msgid "Plans and pricing"
+msgstr "الباقات والأسعار"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Plans for every publisher"
+msgstr "باقات لكل معلن"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Plans that grow with you"
+msgstr "باقات تنمو معك"
+
+#: thinknxg_estate_marketplace/api/visitor.py
+msgid "Please accept the terms to register."
+msgstr "يرجى قبول الشروط للتسجيل."
+
+#: thinknxg_estate_marketplace/api/public.py
+msgid "Please agree to be contacted about this property."
+msgstr "يرجى الموافقة على التواصل معك بشأن هذا العقار."
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "Please enter a valid email address."
+msgstr "يرجى إدخال بريد إلكتروني صحيح."
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "Please enter a valid phone number."
+msgstr "يرجى إدخال رقم هاتف صحيح."
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "Please enter your name."
+msgstr "يرجى إدخال اسمك."
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "Please give an email address or a phone number."
+msgstr "يرجى إدخال بريد إلكتروني أو رقم هاتف."
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Please sign in to save properties."
+msgstr "يرجى تسجيل الدخول لحفظ العقارات."
+
+#: thinknxg_estate_marketplace/api/visitor.py
+msgid "Please sign in."
+msgstr "يرجى تسجيل الدخول."
+
+#: thinknxg_estate_marketplace/services/payments/manual.py
+msgid "Please transfer the amount and quote reference {0}."
+msgstr "يرجى تحويل المبلغ مع ذكر المرجع {0}."
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Plot"
+msgstr "الأرض"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Pool"
+msgstr "مسبح"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Popular locations"
+msgstr "مواقع رائجة"
+
+#: thinknxg_estate_marketplace/www/mp/portal.html
+msgid "Portal"
+msgstr "البوابة"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Powered by"
+msgstr "بدعم من"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "Preferred date"
+msgstr "التاريخ المفضل"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "Preferred time"
+msgstr "الوقت المفضل"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "Premium"
+msgstr "بريميوم"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Premium collection"
+msgstr "مجموعة بريميوم"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Premium Listing"
+msgstr "إعلان بريميوم"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Preview — this listing is {0} and is not visible to the public."
+msgstr "معاينة — حالة هذا الإعلان {0} وهو غير ظاهر للعامة."
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Previous"
+msgstr "السابق"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Price"
+msgstr "السعر"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Price cannot be negative."
+msgstr "لا يمكن أن يكون السعر سالبًا."
+
+#: thinknxg_estate_marketplace/services/quality.py
+msgid "Price is far below similar listings in {0}."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "price is required unless price_on_request is set"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "Price on request"
+msgstr "السعر عند الطلب"
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Price per sqm"
+msgstr "سعر المتر المربع"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "Price: high to low"
+msgstr "السعر: من الأعلى إلى الأدنى"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "Price: low to high"
+msgstr "السعر: من الأدنى إلى الأعلى"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Professionals"
+msgstr "المحترفون"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Project"
+msgstr "المشروع"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Project video"
+msgstr "فيديو المشروع"
+
+#: thinknxg_estate_marketplace/www/mp/profile.html
+msgid "Projects"
+msgstr "المشاريع"
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "Projects are for developer accounts."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_project/marketplace_project.py
+msgid "Projects belong to developer accounts."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Promote"
+msgstr "ترويج"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Promote any listing, agent, agency or project. Pay per placement or use featured credits included in your plan."
+msgstr "روّج لأي إعلان أو وكيل أو وكالة أو مشروع. ادفع مقابل كل ظهور أو استخدم رصيد التمييز المضمّن في باقتك."
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_promotion_performance/marketplace_promotion_performance.py
+msgid "Promoted"
+msgstr "مُروَّج"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_promotion_performance/marketplace_promotion_performance.py
+msgid "Promotion"
+msgstr "الترويج"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order_item/marketplace_order_item.json
+msgid "Promotion Package"
+msgstr "باقة ترويج"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_coupon/marketplace_coupon.json
+msgid "Promotions"
+msgstr "الترويجات"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Proof of Address"
+msgstr "إثبات العنوان"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "Properties"
+msgstr "عقارات"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Properties for rent"
+msgstr "عقارات للإيجار"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Properties for sale"
+msgstr "عقارات للبيع"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "properties live now"
+msgstr "عقار متاح الآن"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Property details"
+msgstr "تفاصيل العقار"
+
+#: thinknxg_estate_marketplace/www/mp/directory.py
+msgid "Property developers"
+msgstr "مطورو العقارات"
+
+#: thinknxg_estate_marketplace/www/mp/about.html
+msgid "Property managers publish from thinkNXG Estate and receive leads in their CRM."
+msgstr "ينشر مديرو العقارات من thinkNXG Estate ويستقبلون العملاء المحتملين في نظامهم."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Property type"
+msgstr "نوع العقار"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Property video"
+msgstr "فيديو العقار"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Publish"
+msgstr "النشر"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Publish in minutes, reach buyers and tenants, and manage every enquiry from one dashboard."
+msgstr "انشر خلال دقائق، وصِل إلى المشترين والمستأجرين، وأدِر كل استفسار من لوحة واحدة."
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Publish straight from your ERP"
+msgstr "انشر مباشرة من نظامك"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Publish units one by one or in bulk, and feature your prime properties with credits."
+msgstr "انشر الوحدات واحدة تلو الأخرى أو دفعة واحدة، وميّز أفضل عقاراتك بالرصيد."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Publish units straight from your ERP, keep prices, photos and availability in sync, and receive marketplace leads in your CRM."
+msgstr "انشر الوحدات مباشرة من نظامك، وأبقِ الأسعار والصور والتوفر متزامنة، واستقبل عملاء السوق في نظام إدارة العملاء لديك."
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Publish your managed units directly from the ERP and get leads back in your CRM."
+msgstr "انشر وحداتك المُدارة مباشرة من النظام واستقبل العملاء المحتملين في نظامك."
+
+#: thinknxg_estate_marketplace/www/mp/list_property.py
+msgid "Publish your property for sale or rent for free and reach buyers and tenants."
+msgstr "انشر عقارك للبيع أو الإيجار مجانًا وتواصل مع المشترين والمستأجرين."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Published"
+msgstr "منشور"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.py
+msgid "Published listings keep their history. Archive or unpublish instead of deleting."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Publisher"
+msgstr "المعلن"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_listings_by_country/marketplace_listings_by_country.py
+msgid "Publishers"
+msgstr "الناشرون"
+
+#: thinknxg_estate_marketplace/services/entitlements.py
+msgid "Publishing has been disabled for this account. Please contact marketplace support."
+msgstr "تم إيقاف النشر لهذا الحساب. يرجى التواصل مع دعم السوق."
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_featured_credit_entry/marketplace_featured_credit_entry.json
+msgid "Purchase"
+msgstr "شراء"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Purpose"
+msgstr "الغرض"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Qty"
+msgstr "الكمية"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Qualified"
+msgstr "مؤهل"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription/marketplace_subscription.json
+msgid "Quarterly"
+msgstr "ربع سنوي"
+
+#: thinknxg_estate_marketplace/www/mp/contact.html
+msgid "Questions about listing, plans or the ERP integration? We are here to help."
+msgstr "لديك أسئلة عن النشر أو الباقات أو الربط مع نظام ERP؟ نحن هنا للمساعدة."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Quota Exceeded"
+msgstr "تم تجاوز الحصة"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Rate"
+msgstr "السعر"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_payment_gateway/marketplace_payment_gateway.json
+msgid "Razorpay"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/payments/razorpay.py
+msgid "Razorpay key ID and secret are not configured."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Ready"
+msgstr "جاهز"
+
+#: thinknxg_estate_marketplace/www/mp/directory.py
+msgid "Real estate {0}"
+msgstr "{0} العقارات"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.js
+msgid "Reason"
+msgstr "السبب"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Receive leads"
+msgstr "استقبل العملاء"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Recently added"
+msgstr "أضيفت حديثًا"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Recently viewed"
+msgstr "شوهدت مؤخرًا"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "Recommended"
+msgstr "موصى به"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Reference"
+msgstr "الرقم المرجعي"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_featured_credit_entry/marketplace_featured_credit_entry.json
+msgid "Refund"
+msgstr "استرداد"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_invoice/marketplace_invoice.json
+msgid "Refunded"
+msgstr "مسترد"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Register"
+msgstr "تسجيل"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Register a property developer"
+msgstr "تسجيل مطور عقاري"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Register a real estate agency"
+msgstr "تسجيل وكالة عقارية"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Register an agency"
+msgstr "سجّل وكالة"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Register an ERP Customer account and pick an ERP Connect plan."
+msgstr "سجّل حساب عميل ERP واختر باقة ERP Connect."
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Register as a developer"
+msgstr "سجّل كمطور"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Register interest"
+msgstr "سجّل اهتمامك"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Reinstate account"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.js
+msgid "Reject"
+msgstr "رفض"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.js
+msgid "Reject listing"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_agent/marketplace_agent.json
+msgid "Rejected"
+msgstr "مرفوض"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Remarks"
+msgstr "ملاحظات"
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Removed"
+msgstr "تمت الإزالة"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.json
+msgid "Renewal"
+msgstr "تجديد"
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "Renewal not paid"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Renewed"
+msgstr "مجدد"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Rent"
+msgstr "إيجار"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Rent period"
+msgstr "فترة الإيجار"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Rental application"
+msgstr "طلب استئجار"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Rental Application"
+msgstr "طلب إيجار"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Rental applications"
+msgstr "طلبات الاستئجار"
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "Rental applications are for properties to rent or lease."
+msgstr "طلبات الإيجار مخصصة للعقارات المعروضة للإيجار أو التأجير."
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Rental term"
+msgstr "مدة الإيجار"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Rented"
+msgstr "مؤجر"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Reply to enquiries, confirm viewings and see how each listing performs."
+msgstr "رُد على الاستفسارات وأكّد المعاينات وتابع أداء كل إعلان."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Report in one click"
+msgstr "أبلغ بنقرة واحدة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Report this listing"
+msgstr "الإبلاغ عن هذا الإعلان"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.js
+msgid "Reprocess photos"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_viewing/marketplace_viewing.json
+msgid "Requested"
+msgstr "مطلوب"
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Requests from {0} are not allowed."
+msgstr ""
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
+msgid "Requests today"
+msgstr "طلبات اليوم"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_viewing/marketplace_viewing.json
+msgid "Rescheduled"
+msgstr "أعيدت جدولته"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_category/marketplace_property_category.json
+msgid "Residential"
+msgstr "سكني"
+
+#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_webhook_delivery/marketplace_webhook_delivery.js
+msgid "Retry now"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
+msgid "Revoke"
+msgstr "إلغاء"
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Run the connection test (handshake) from the ERP first."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_campaign/marketplace_campaign.json
+msgid "Running"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Sale"
+msgstr "بيع"
+
+#: thinknxg_estate_marketplace/www/mp/contact.html
+msgid "Sales and partnerships"
+msgstr "المبيعات والشراكات"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Save"
+msgstr "حفظ"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Save search"
+msgstr "حفظ البحث"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Save this search"
+msgstr "احفظ هذا البحث"
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Saved"
+msgstr "تم الحفظ"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Saved properties"
+msgstr "العقارات المحفوظة"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Saved searches"
+msgstr "عمليات البحث المحفوظة"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion/marketplace_promotion.json
+msgid "Scheduled"
+msgstr "مجدول"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Search"
+msgstr "بحث"
+
+#: thinknxg_estate_marketplace/www/mp/directory.html
+msgid "Search by name"
+msgstr "ابحث بالاسم"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_advertisement/marketplace_advertisement.json
+msgid "Search Results Banner"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Search saved. We will email you new matches."
+msgstr "تم حفظ البحث. سنراسلك عند وجود نتائج جديدة."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_amenity/marketplace_amenity.json
+msgid "Security"
+msgstr "الأمان"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Security deposit"
+msgstr "مبلغ التأمين"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "See all featured"
+msgstr "عرض كل المميز"
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "See ERP plans"
+msgstr "باقات ERP"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "See plans"
+msgstr "عرض الباقات"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "See the latest"
+msgstr "عرض الأحدث"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_attribute/marketplace_listing_attribute.json
+msgid "Select"
+msgstr "اختر"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Semi Furnished"
+msgstr "شبه مفروش"
+
+#: thinknxg_estate_marketplace/api/v1/erp.py
+msgid "Send at most {0} items per request."
+msgstr ""
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "Send enquiry"
+msgstr "أرسل الاستفسار"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Send report"
+msgstr "أرسل البلاغ"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_lead_volume/marketplace_lead_volume.py
+msgid "Sent to ERP"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Service charge"
+msgstr "رسوم الخدمة"
+
+#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
+msgid "Set this installation to {0}?"
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Share"
+msgstr "مشاركة"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Shared Accommodation"
+msgstr "سكن مشترك"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Short Term"
+msgstr "قصير الأجل"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Show results"
+msgstr "عرض النتائج"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: thinknxg_estate_marketplace/www/mp/portal.html
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Signature residences"
+msgstr "مساكن استثنائية"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Similar properties"
+msgstr "عقارات مشابهة"
+
+#: thinknxg_estate_marketplace/templates/mp/base.html
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Sold"
+msgstr "مباع"
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ. يرجى المحاولة مرة أخرى."
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Sort"
+msgstr "الترتيب"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Source Unavailable"
+msgstr "المصدر غير متاح"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "source.doctype and source.name are required"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Spam"
+msgstr "رسائل مزعجة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Speaks"
+msgstr "يتحدث"
+
+#: thinknxg_estate_marketplace/www/mp/profile.py
+msgid "Specialties"
+msgstr "التخصصات"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_featured_credit_entry/marketplace_featured_credit_entry.json
+msgid "Spend"
+msgstr "إنفاق"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Spotlight"
+msgstr "تحت الأضواء"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Spotlight Listing"
+msgstr "إعلان تحت الأضواء"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "sq ft"
+msgstr "قدم²"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "sqft"
+msgstr "قدم مربع"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "sqm"
+msgstr "م²"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription_plan/marketplace_subscription_plan.json
+msgid "Standard"
+msgstr "قياسي"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "Start free"
+msgstr "ابدأ مجانًا"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Start free. Upgrade when you need more listings, featured placement and team tools."
+msgstr "ابدأ مجانًا، ورقِّ باقتك عندما تحتاج مزيدًا من الإعلانات والظهور المميز وأدوات الفريق."
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Start publishing"
+msgstr "ابدأ النشر"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Starting from"
+msgstr "يبدأ من"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.json
+msgid "State"
+msgstr "الولاية"
+
+#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
+msgid "Status"
+msgstr "الحالة"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Status: {0} → {1}{2}"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_payment_gateway/marketplace_payment_gateway.json
+msgid "Stripe"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/payments/stripe.py
+msgid "Stripe secret key is not configured."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Studio"
+msgstr "استوديو"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Study"
+msgstr "غرفة مكتب"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_rental_application/marketplace_rental_application.json
+msgid "Submitted"
+msgstr "مُرسل"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order/marketplace_order.json
+msgid "Subscription"
+msgstr "الاشتراك"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order_item/marketplace_order_item.json
+msgid "Subscription Plan"
+msgstr "خطة الاشتراك"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_coupon/marketplace_coupon.json
+msgid "Subscriptions"
+msgstr "الاشتراكات"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_payment/marketplace_payment.json
+msgid "Succeeded"
+msgstr "نجح"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription/marketplace_subscription.json
+msgid "Superseded"
+msgstr "مستبدل"
+
+#: thinknxg_estate_marketplace/www/mp/contact.html
+msgid "Support"
+msgstr "الدعم"
+
+#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
+msgid "Suspend"
+msgstr "إيقاف"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "Suspend account"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.js
+msgid "Suspend listing"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.json
+msgid "Suspended"
+msgstr "موقوف"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Suspended listings are handled by the marketplace team."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Swimming pool"
+msgstr "مسبح"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Synced"
+msgstr "متزامن"
+
+#: thinknxg_estate_marketplace/services/quality.py
+msgid "Taken down automatically after {0} reports."
+msgstr ""
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_revenue/marketplace_revenue.py
+msgid "Tax"
+msgstr "الضريبة"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Tax ID"
+msgstr "الرقم الضريبي"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Tax invoice"
+msgstr "فاتورة ضريبية"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Team"
+msgstr "الفريق"
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "Team management is not included in your plan."
+msgstr "إدارة الفريق غير مشمولة في خطتك."
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Thank you, our team will review it."
+msgstr "شكرًا لك، سيراجعه فريقنا."
+
+#: thinknxg_estate_marketplace/www/mp/checkout_return.html
+msgid "Thank you. Order {0} is paid and your purchase is active."
+msgstr "شكرًا لك. تم دفع الطلب {0} وأصبح مشترياتك فعّالة."
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "Thank you. Your message was sent."
+msgstr "شكرًا لك. تم إرسال رسالتك."
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "That agent belongs to another account."
+msgstr "هذا الوكيل يتبع حسابًا آخر."
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "That branch belongs to another account."
+msgstr "هذا الفرع يتبع حسابًا آخر."
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "The account owner cannot be removed."
+msgstr "لا يمكن إزالة مالك الحساب."
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "The account's plan does not include thinkNXG Estate ERP publishing. Upgrade to publish."
+msgstr "خطة الحساب لا تشمل النشر من thinkNXG Estate ERP. قم بالترقية للنشر."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "The agent belongs to another account."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "The branch belongs to another account."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "The ERP site must use https://"
+msgstr "يجب أن يستخدم موقع ERP بروتوكول https://"
+
+#: thinknxg_estate_marketplace/services/media.py
+msgid "The file is larger than {0} MB."
+msgstr "حجم الملف أكبر من {0} ميغابايت."
+
+#: thinknxg_estate_marketplace/services/media.py
+msgid "The file is not a valid image."
+msgstr "الملف ليس صورة صالحة."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_settings/marketplace_settings.py
+msgid "The free plan must be a plan marked Is Free."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "The map shows the approximate area. The publisher shares the exact address on request."
+msgstr "تعرض الخريطة المنطقة التقريبية، ويشارك المعلن العنوان الدقيق عند الطلب."
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "The marketplace account is not active."
+msgstr "حساب السوق غير نشط."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "The order is empty."
+msgstr "الطلب فارغ."
+
+#: thinknxg_estate_marketplace/www/mp/checkout_return.html
+msgid "The payment for order {0} did not go through. You can try again from your billing page."
+msgstr "لم تتم عملية الدفع للطلب {0}. يمكنك المحاولة مرة أخرى من صفحة الفوترة."
+
+#: thinknxg_estate_marketplace/services/payments/stripe.py
+msgid "The payment provider refused the request. Please try again or use another method."
+msgstr "رفض مزود الدفع الطلب. يرجى المحاولة مرة أخرى أو استخدام وسيلة أخرى."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "The project belongs to another developer."
+msgstr "المشروع يتبع مطورًا آخر."
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion/marketplace_promotion.py
+msgid "The promotion must end after it starts."
+msgstr "يجب أن ينتهي الترويج بعد بدايته."
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "The property is not available, so nothing was published."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "There is no paid plan to cancel."
+msgstr "لا توجد خطة مدفوعة لإلغائها."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "thinkNXG Estate ERP"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "thinkNXG Estate ERP publishing"
+msgstr "النشر من thinkNXG Estate ERP"
+
+#: thinknxg_estate_marketplace/services/entitlements.py
+msgid "This account is suspended, so its listings cannot be published."
+msgstr "هذا الحساب موقوف، لذا لا يمكن نشر إعلاناته."
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "This account is suspended. Please contact marketplace support."
+msgstr "هذا الحساب موقوف. يرجى التواصل مع دعم السوق."
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "This agent is not available."
+msgstr "هذا الوكيل غير متاح."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "This coupon code is not valid."
+msgstr "رمز القسيمة غير صالح."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "This coupon does not apply to these items."
+msgstr "لا تنطبق هذه القسيمة على هذه العناصر."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "This coupon has been fully redeemed."
+msgstr "تم استخدام هذه القسيمة بالكامل."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "This coupon has expired."
+msgstr "انتهت صلاحية هذه القسيمة."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "This coupon is for {0} orders."
+msgstr "هذه القسيمة مخصصة لطلبات {0}."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "This credit pack is no longer offered."
+msgstr "باقة الرصيد هذه لم تعد متاحة."
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "This installation is {0}."
+msgstr "حالة هذا التثبيت {0}."
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "This lead is assigned to another agent."
+msgstr "هذا العميل مسند إلى وكيل آخر."
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "This listing belongs to another account."
+msgstr "هذا الإعلان يتبع حسابًا آخر."
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "This listing is assigned to another agent."
+msgstr "هذا الإعلان مسند إلى وكيل آخر."
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "This listing is managed from your thinkNXG Estate ERP. Edit the property there."
+msgstr "يُدار هذا الإعلان من نظام thinkNXG Estate ERP الخاص بك. عدّل العقار هناك."
+
+#: thinknxg_estate_marketplace/services/entitlements.py
+msgid "This needs {0} featured credits and you have {1}."
+msgstr "يتطلب هذا {0} من رصيد التمييز ولديك {1}."
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "This package cannot be bought with credits."
+msgstr "لا يمكن شراء هذه الباقة بالرصيد."
+
+#: thinknxg_estate_marketplace/services/payments/__init__.py
+msgid "This payment method does not accept {0}."
+msgstr "وسيلة الدفع هذه لا تقبل {0}."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "This payment method is not available."
+msgstr "وسيلة الدفع هذه غير متاحة."
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "This plan is no longer offered."
+msgstr "هذه الخطة لم تعد متاحة."
+
+#: thinknxg_estate_marketplace/api/billing.py
+msgid "This plan is not available."
+msgstr "هذه الخطة غير متاحة."
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "This project is no longer available."
+msgstr "هذا المشروع لم يعد متاحًا."
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "This promotion package is no longer offered."
+msgstr "باقة الترويج هذه لم تعد متاحة."
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "This property is no longer available"
+msgstr "هذا العقار لم يعد متاحًا"
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "This property is no longer available."
+msgstr "هذا العقار لم يعد متاحًا."
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "This publisher is not available."
+msgstr "هذا الناشر غير متاح."
+
+#: thinknxg_estate_marketplace/services/verification.py
+msgid "This request was already decided."
+msgstr "تم البت في هذا الطلب مسبقًا."
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Title Deed"
+msgstr "سند الملكية"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "To lease"
+msgstr "للتأجير"
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Too many requests. Limit is {0} per minute."
+msgstr "طلبات كثيرة جدًا. الحد {0} في الدقيقة."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Top agents"
+msgstr "أفضل الوكلاء"
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
+msgid "Top Search Placement"
+msgstr "صدارة نتائج البحث"
+
+#: thinknxg_estate_marketplace/templates/mp/invoice.html
+msgid "Total"
+msgstr "الإجمالي"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
+msgid "Trade Licence"
+msgstr "رخصة تجارية"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "transaction_type must be Sale, Rent or Lease"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_subscription/marketplace_subscription.json
+msgid "Trial"
+msgstr "تجربة"
+
+#: thinknxg_estate_marketplace/www/mp/about.html
+msgid "Trust built in"
+msgstr "الثقة جزء من المنصة"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Try a wider area or fewer filters, or save this search and we will tell you when something new is listed."
+msgstr "جرّب منطقة أوسع أو تصفية أقل، أو احفظ هذا البحث وسنخبرك عند إضافة عقار جديد."
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Type"
+msgstr "النوع"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Under Construction"
+msgstr "قيد الإنشاء"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Under Review"
+msgstr "قيد المراجعة"
+
+#: thinknxg_estate_marketplace/api/v1/erp.py
+msgid "Unexpected error. It has been logged."
+msgstr "خطأ غير متوقع. تم تسجيله."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Unfurnished"
+msgstr "غير مفروش"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_amenity/marketplace_amenity.json
+msgid "Unit"
+msgstr "وحدة"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Unit types and prices"
+msgstr "أنواع الوحدات والأسعار"
+
+#: thinknxg_estate_marketplace/www/mp/project.html
+msgid "Units"
+msgstr "الوحدات"
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "Unknown action."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Unknown amenity '{0}' ignored"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Unknown API key."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Unknown category '{0}'. Use one of: {1}"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Unknown currency {0}"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/verification.py
+msgid "Unknown decision."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "Unknown item."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "Unknown lead status."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Unknown location path '{0}'."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.py
+msgid "Unknown status."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/verification.py
+msgid "Unknown verification type."
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_invoice/marketplace_invoice.json
+msgid "Unpaid"
+msgstr "غير مدفوع"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Unpublished"
+msgstr "غير منشور"
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Unpublished from the ERP"
+msgstr "أُلغي نشره من نظام ERP"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Unresponsive Agent"
+msgstr "الوكيل لا يرد"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_promotion_performance/marketplace_promotion_performance.py
+msgid "Until"
+msgstr "حتى"
+
+#: thinknxg_estate_marketplace/services/entitlements.py
+msgid "Unused credits expired"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_agent/marketplace_agent.json
+msgid "Unverified"
+msgstr "غير موثق"
+
+#: thinknxg_estate_marketplace/services/saved_searches.py
+msgid "up to {0}"
+msgstr "حتى {0}"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_project/marketplace_project.json
+msgid "Upcoming"
+msgstr "قريبًا"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Updated"
+msgstr "آخر تحديث"
+
+#: thinknxg_estate_marketplace/services/media.py
+msgid "Upload a JPG, PNG, WebP or GIF image."
+msgstr "ارفع صورة بصيغة JPG أو PNG أو WebP أو GIF."
+
+#: thinknxg_estate_marketplace/services/media.py
+msgid "Upload a PDF or an image."
+msgstr "ارفع ملف PDF أو صورة."
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "Upload the documents from this portal first."
+msgstr "ارفع المستندات من هذه البوابة أولًا."
+
+#: thinknxg_estate_marketplace/api/v1/erp.py
+msgid "Use POST."
+msgstr ""
+
+#: thinknxg_estate_marketplace/www/mp/compare.html
+msgid "Use the compare button on property cards to add up to four properties."
+msgstr "استخدم زر المقارنة في بطاقات العقارات لإضافة حتى أربعة عقارات."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Use the publishing actions to change a listing's status."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/quality.py
+msgid "Uses the same photo as listing {0} from another publisher."
+msgstr "يستخدم نفس صورة الإعلان {0} من ناشر آخر."
+
+#: thinknxg_estate_marketplace/www/mp/list_property.html
+msgid "Using thinkNXG Estate ERP?"
+msgstr "تستخدم thinkNXG Estate ERP؟"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Usufruct"
+msgstr "حق انتفاع"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Vacation"
+msgstr "إيجار سياحي"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Verification"
+msgstr "التوثيق"
+
+#: thinknxg_estate_marketplace/www/mp/about.html
+msgid "Verification, moderation and reporting keep the marketplace honest."
+msgstr "التوثيق والمراجعة والإبلاغ تحافظ على مصداقية السوق."
+
+#: thinknxg_estate_marketplace/www/mp/profile.html
+msgid "Verified"
+msgstr "موثّق"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "Verified listings only"
+msgstr "الإعلانات الموثقة فقط"
+
+#: thinknxg_estate_marketplace/templates/mp/macros.html
+msgid "Verified publisher"
+msgstr "معلن موثّق"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Verified publishers"
+msgstr "معلنون موثقون"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Video and virtual tour links must start with https://"
+msgstr "يجب أن تبدأ روابط الفيديو والجولات الافتراضية بـ https://"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_viewing/marketplace_viewing.json
+msgid "Video Call"
+msgstr "مكالمة فيديو"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Videos and virtual tour"
+msgstr "الفيديو والجولة الافتراضية"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "View"
+msgstr "الإطلالة"
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "View details"
+msgstr "عرض التفاصيل"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.js
+msgid "View on website"
+msgstr "عرض على الموقع"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
+msgid "View profile"
+msgstr "عرض الملف"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_promotion_performance/marketplace_promotion_performance.py
+msgid "View rate %"
+msgstr "معدل المشاهدة %"
+
+#: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account_member/marketplace_account_member.json
+msgid "Viewer"
+msgstr "مشاهد"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Viewing Request"
+msgstr "طلب معاينة"
+
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Viewing Scheduled"
+msgstr "تمت جدولة المعاينة"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "Viewings"
+msgstr "المعاينات"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_listings_by_country/marketplace_listings_by_country.py
+msgid "Views"
+msgstr "المشاهدات"
+
+#: thinknxg_estate_marketplace/www/mp/checkout_return.html
+msgid "We are waiting for the payment provider to confirm order {0}. This page will update shortly."
+msgstr "ننتظر تأكيد مزود الدفع للطلب {0}. سيتم تحديث هذه الصفحة قريبًا."
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "We will email you a link to set your password."
+msgstr "سنرسل لك رابطًا عبر البريد لتعيين كلمة المرور."
+
+#: thinknxg_estate_marketplace/www/mp/profile.py
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_saved_search/marketplace_saved_search.json
+msgid "Weekly"
+msgstr "أسبوعي"
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "weekly"
+msgstr "أسبوعيًا"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_amenity/marketplace_amenity.json
+msgid "Wellness"
+msgstr "العافية"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "What is wrong? (optional)"
+msgstr "ما المشكلة؟ (اختياري)"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_saved_search/marketplace_saved_search.json
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#: thinknxg_estate_marketplace/www/mp/search.html
+msgid "WhatsApp number (optional)"
+msgstr "رقم واتساب (اختياري)"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Where people are searching right now."
+msgstr "حيث يبحث الناس الآن."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Why people trust the marketplace"
+msgstr "لماذا يثق الناس بالسوق"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+#: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_lead_volume/marketplace_lead_volume.py
+msgid "Won"
+msgstr "ناجح"
+
+#: thinknxg_estate_marketplace/www/mp/register.html
+msgid "Work as an independent agent"
+msgstr "أعمل وكيلًا مستقلًا"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Wrong Location"
+msgstr "موقع خاطئ"
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
+msgid "Wrong Price"
+msgstr "سعر خاطئ"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "year"
+msgstr "سنة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Year built"
+msgstr "سنة البناء"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Year built looks wrong."
+msgstr "سنة البناء تبدو غير صحيحة."
+
+#: thinknxg_estate_marketplace/services/i18n.py
+msgid "yearly"
+msgstr "سنويًا"
+
+#: thinknxg_estate_marketplace/api/visitor.py
+msgid "You already belong to five accounts."
+msgstr "أنت عضو بالفعل في خمسة حسابات."
+
+#: thinknxg_estate_marketplace/services/leads.py
+msgid "You already have an open application for this property."
+msgstr "لديك طلب مفتوح بالفعل لهذا العقار."
+
+#: thinknxg_estate_marketplace/api/visitor.py
+msgid "You are already signed in."
+msgstr "أنت مسجل الدخول بالفعل."
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "You are not a member of this account."
+msgstr "لست عضوًا في هذا الحساب."
+
+#: thinknxg_estate_marketplace/api/visitor.py
+msgid "You can attach up to 10 documents."
+msgstr "يمكنك إرفاق حتى 10 مستندات."
+
+#: thinknxg_estate_marketplace/services/site.py
+msgid "You can compare up to four properties."
+msgstr "يمكنك مقارنة حتى أربعة عقارات."
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "You can edit only your own profile."
+msgstr "يمكنك تعديل ملفك الشخصي فقط."
+
+#: thinknxg_estate_marketplace/services/saved_searches.py
+msgid "You can keep up to {0} saved searches."
+msgstr "يمكنك حفظ حتى {0} عمليات بحث."
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "You can only promote your own records."
+msgstr "يمكنك ترويج سجلاتك فقط."
+
+#: thinknxg_estate_marketplace/services/verification.py
+msgid "You can only verify your own records."
+msgstr "يمكنك توثيق سجلاتك فقط."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "You have already used this coupon."
+msgstr "لقد استخدمت هذه القسيمة من قبل."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Your contact details go only to the publisher of the property you ask about."
+msgstr "تصل بيانات تواصلك فقط إلى معلن العقار الذي تسأل عنه."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "Your details stay private"
+msgstr "بياناتك تبقى خاصة"
+
+#: thinknxg_estate_marketplace/www/mp/listing.html
+msgid "Your email (optional)"
+msgstr "بريدك الإلكتروني (اختياري)"
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "Your plan allows {0} active agents. Upgrade to add more."
+msgstr "تسمح خطتك بـ {0} وكلاء نشطين. قم بالترقية لإضافة المزيد."
+
+#: thinknxg_estate_marketplace/services/entitlements.py
+msgid "Your plan allows {0} active listings and you have {1}. Upgrade your plan or unpublish a listing."
+msgstr "تسمح خطتك بـ {0} إعلانات نشطة ولديك {1}. قم بترقية خطتك أو ألغِ نشر إعلان."
+
+#: thinknxg_estate_marketplace/api/portal.py
+msgid "Your plan allows {0} branches."
+msgstr "تسمح خطتك بـ {0} فروع."
+
+#: thinknxg_estate_marketplace/services/integrations.py
+msgid "Your plan allows {0} connected ERP installations."
+msgstr "تسمح خطتك بـ {0} تثبيتات ERP متصلة."
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Your plan allows {0} photos per listing."
+msgstr "تسمح خطتك بـ {0} صور لكل إعلان."
+
+#: thinknxg_estate_marketplace/services/notifications.py
+msgid "your profile"
+msgstr "ملفك الشخصي"
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "Your role in this account does not allow this action."
+msgstr "دورك في هذا الحساب لا يسمح بهذا الإجراء."
+
+#: thinknxg_estate_marketplace/api/visitor.py
+msgid "Your saved list is full."
+msgstr "قائمتك المحفوظة ممتلئة."
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.py
+msgid "{0} already exists here ({1})."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/saved_searches.py
+msgid "{0} beds"
+msgstr "{0} غرف نوم"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "{0} cannot be negative."
+msgstr "لا يمكن أن يكون {0} سالبًا."
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "{0} days"
+msgstr "{0} يوم"
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "{0} featured credits"
+msgstr "{0} من رصيد التمييز"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "{0} in {1}"
+msgstr "{0} في {1}"
+
+#: thinknxg_estate_marketplace/services/accounts.py
+msgid "{0} is already a member of this account."
+msgstr "{0} عضو بالفعل في هذا الحساب."
+
+#: thinknxg_estate_marketplace/services/promotions.py
+msgid "{0} is for a {1}."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "{0} is for {1} accounts."
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/entitlements.py
+msgid "{0} is not included in your current plan."
+msgstr "{0} غير مشمول في خطتك الحالية."
+
+#: thinknxg_estate_marketplace/services/subscriptions.py
+msgid "{0} is not offered with {1} billing."
+msgstr "{0} غير متاح مع الفوترة {1}."
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "{0} listings"
+msgstr "{0} إعلان"
+
+#: thinknxg_estate_marketplace/www/mp/directory.py
+msgid "{0} listings · {1} agents"
+msgstr "{0} إعلان · {1} وكيل"
+
+#: thinknxg_estate_marketplace/www/mp/search.py
+msgid "{0} listings. Compare prices, photos and locations, and contact verified agents and owners."
+msgstr "{0} إعلان. قارن الأسعار والصور والمواقع وتواصل مع وكلاء وملاك موثقين."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "{0} plan, {1} billing"
+msgstr "خطة {0}، فوترة {1}"
+
+#: thinknxg_estate_marketplace/www/mp/directory.html
+msgid "{0} profiles"
+msgstr "{0} ملف"
+
+#: thinknxg_estate_marketplace/www/mp/projects.html
+msgid "{0} projects"
+msgstr "{0} مشروع"
+
+#: thinknxg_estate_marketplace/www/marketplace.html
+msgid "{0} properties"
+msgstr "{0} عقار"
+
+#: thinknxg_estate_marketplace/www/mp/profile.py
+msgid "{0} years"
+msgstr "{0} سنوات"
+
+#: thinknxg_estate_marketplace/www/mp/pricing.html
+msgid "{0}-day free trial"
+msgstr "تجربة مجانية لمدة {0} يومًا"
+

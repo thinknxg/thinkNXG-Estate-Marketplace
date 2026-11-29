@@ -37,8 +37,13 @@ ERROR_CODES = {
 
 
 def _respond(status, body):
+	"""Frappe already wraps a return value in {"message": ...}; other keys (error, api_version,
+	replayed) are put on the response itself so clients read them at the top level."""
 	frappe.local.response.http_status_code = status
-	return body
+	for key, value in body.items():
+		if key != "message":
+			frappe.local.response[key] = value
+	return body.get("message")
 
 
 def _error(exc):

@@ -7,7 +7,7 @@ import frappe
 
 from thinknxg_estate_marketplace.utils.db import commit as db_commit
 from frappe import _
-from frappe.utils import cint, cstr, get_url, now_datetime
+from frappe.utils import cstr, get_url, now_datetime
 
 from thinknxg_estate_marketplace.services import search
 from thinknxg_estate_marketplace.services.i18n import format_price

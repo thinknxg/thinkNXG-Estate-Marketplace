@@ -1,0 +1,27 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import card, icon, enquiry_form, pager, initials, profile_card with context %}
+{% block mp_content %}
+<section class="mp-pagehead"{% if profile.cover %} style="background-image:linear-gradient(160deg,rgba(11,31,58,.9),rgba(18,48,90,.8)),url('{{ profile.cover }}');background-size:cover"{% endif %}>
+  <div class="mp-wrap mp-row" style="gap:22px">
+    {% if profile.image %}<img src="{{ profile.image }}" alt="" style="width:96px;height:96px;border-radius:20px;object-fit:cover;background:#fff">{% else %}<span class="mp-avatar" style="width:96px;height:96px;border-radius:20px;font-size:30px">{{ initials(profile.title) }}</span>{% endif %}
+    <div><h1>{{ profile.title }} {% if profile.verified %}<span class="mp-badge teal" style="vertical-align:middle">{{ icon("verified") }} {{ _("Verified") }}</span>{% endif %}</h1>
+      <p>{{ profile.subtitle or "" }}{% if profile.agency %} · <a href="/{{ 'developer' if profile.agency.account_type == 'Developer' else 'agency' }}/{{ profile.agency.slug }}" style="text-decoration:underline">{{ profile.agency.account_name }}</a>{% endif %}</p></div>
+  </div></section>
+<div class="mp-wrap"><div class="mp-detail">
+  <div>
+    {% if profile.about %}<div class="mp-block" style="border-top:0"><h2>{{ _("About") }}</h2><div class="mp-prose">{{ profile.about }}</div></div>{% endif %}
+    {% if profile.facts %}<div class="mp-block"><div class="mp-specs">{% for k, v in profile.facts %}<div><span>{{ k }}</span><b>{{ v }}</b></div>{% endfor %}</div></div>{% endif %}
+    {% if agents %}<div class="mp-block"><h2>{{ _("Agents") }}</h2><div class="mp-grid-4">{% for a in agents %}{{ profile_card({"url": "/agent/" ~ a.slug, "name": a.full_name, "logo": a.photo, "verified": a.verification_status == "Verified", "subtitle": a.designation}) }}{% endfor %}</div></div>{% endif %}
+    {% if projects %}<div class="mp-block"><h2>{{ _("Projects") }}</h2><div class="mp-grid">{% for p in projects %}<a class="mp-card" href="/project/{{ p.route }}"><div class="mp-card-media"><img src="{{ p.cover_image or '/assets/thinknxg_estate_marketplace/images/placeholder.svg' }}" alt="" loading="lazy"></div><div class="mp-card-body"><div class="mp-card-title">{{ p.project_name }}</div><div class="mp-card-loc">{{ p.location_label }}</div></div></a>{% endfor %}</div></div>{% endif %}
+    <div class="mp-block"><h2>{{ _("Live listings") }} ({{ result.total }})</h2>
+      {% if result.rows %}<div class="mp-grid">{% for row in result.rows %}{{ card(row) }}{% endfor %}</div>{{ pager(result.page, result.pages, url) }}
+      {% else %}<p class="mp-muted">{{ _("No live listings at the moment.") }}</p>{% endif %}</div>
+  </div>
+  <aside><div class="mp-contact"><h3>{{ _("Contact") }}</h3>
+    {% if kind == "agent" %}<div class="mp-contact-actions"><button class="mp-btn mp-btn-navy" type="button" data-mp-reveal="call" data-agent="{{ agent_name }}">{{ icon("phone") }} {{ _("Call") }}</button>
+      <button class="mp-btn mp-btn-wa" type="button" data-mp-reveal="whatsapp" data-agent="{{ agent_name }}">{{ icon("whatsapp") }} WhatsApp</button></div>
+      {{ enquiry_form(agent_name, "agent", show_viewing=False) }}
+    {% else %}{{ enquiry_form(account_name, "account", show_viewing=False) }}{% endif %}
+  </div></aside>
+</div></div>
+{% endblock %}

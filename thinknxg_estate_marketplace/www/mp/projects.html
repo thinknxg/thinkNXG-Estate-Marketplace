@@ -1,0 +1,28 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import icon, pager with context %}
+{% block mp_content %}
+<section class="mp-pagehead"><div class="mp-wrap"><span class="mp-eyebrow" style="color:#7fe7da">{{ _("Developers") }}</span>
+  <h1 style="margin-top:8px">{{ heading }}</h1><p>{{ _("{0} projects").format(total) }}</p></div></section>
+<section class="mp-section"><div class="mp-wrap">
+  <div class="mp-chip-row" style="margin-bottom:22px">
+    <a class="mp-chip{{ ' is-on' if not status }}" href="/new-projects">{{ _("All") }}</a>
+    {% for s in ["Upcoming", "Launched", "Under Construction", "Completed"] %}<a class="mp-chip{{ ' is-on' if status == s }}" href="/new-projects?status={{ s | urlencode }}">{{ _(s) }}</a>{% endfor %}
+  </div>
+  {% if projects %}
+  <div class="mp-grid">
+    {% for p in projects %}
+    <a class="mp-card" href="/project/{{ p.route }}">
+      <div class="mp-card-media"><img src="{{ p.cover_image or '/assets/thinknxg_estate_marketplace/images/placeholder.svg' }}" alt="{{ p.project_name }}" loading="lazy">
+        <div class="mp-card-badges"><span class="mp-badge navy">{{ _(p.project_status) }}</span></div></div>
+      <div class="mp-card-body"><div class="mp-card-title">{{ p.project_name }}</div>
+        <div class="mp-card-loc">{{ icon("pin") }} {{ p.location_label }}</div>
+        {% if p.starting_price %}<div class="mp-price"><small>{{ _("From") }}</small> {{ format_price(p.starting_price, p.currency) }}</div>{% endif %}
+        {% if p.handover_date %}<div class="mp-muted">{{ _("Handover") }} {{ frappe.utils.formatdate(p.handover_date, "MMM yyyy") }}</div>{% endif %}</div>
+      <div class="mp-card-foot"><span>{{ p.developer }}</span></div>
+    </a>
+    {% endfor %}
+  </div>
+  {{ pager(page, pages, "/new-projects" ~ ("?status=" ~ status if status else "")) }}
+  {% else %}<div class="mp-empty"><h3>{{ _("No projects listed here yet") }}</h3><p>{{ _("Developers can publish projects from their portal.") }}</p></div>{% endif %}
+</div></section>
+{% endblock %}

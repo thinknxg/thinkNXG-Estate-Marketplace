@@ -1,0 +1,11 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import icon with context %}
+{% block mp_content %}
+<section class="mp-pagehead"><div class="mp-wrap"><h1>{{ _("About {0}").format(mp.name) }}</h1>
+  <p>{{ _("A property marketplace built on thinkNXG: one place to discover homes and commercial space, and one platform for the professionals who market them.") }}</p></div></section>
+<section class="mp-section"><div class="mp-wrap mp-trust">
+  <div>{{ icon("globe") }}<div><b>{{ _("Many countries, one search") }}</b><p class="mp-muted">{{ _("Listings in local currencies and languages, searchable together.") }}</p></div></div>
+  <div>{{ icon("verified") }}<div><b>{{ _("Trust built in") }}</b><p class="mp-muted">{{ _("Verification, moderation and reporting keep the marketplace honest.") }}</p></div></div>
+  <div>{{ icon("plug") }}<div><b>{{ _("Connected to the ERP") }}</b><p class="mp-muted">{{ _("Property managers publish from thinkNXG Estate and receive leads in their CRM.") }}</p></div></div>
+</div></section>
+{% endblock %}

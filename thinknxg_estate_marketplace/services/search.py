@@ -67,14 +67,10 @@ def resolve_location(value):
 	value = cstr(value).strip().strip("/").lower()
 	if not value:
 		return None
-	row = frappe.db.get_value("Marketplace Location", {"path": value},
-	                          ["name", "lft", "rgt", "location_name", "path", "location_type", "latitude", "longitude",
-	                           "country", "display_path", "description", "image"], as_dict=True)
-	if not row:
-		row = frappe.db.get_value("Marketplace Location", value,
-		                          ["name", "lft", "rgt", "location_name", "path", "location_type", "latitude",
-		                           "longitude", "country", "display_path", "description", "image"], as_dict=True)
-	return row
+	fields = ["name", "lft", "rgt", "location_name", "location_name_ar", "path", "location_type", "latitude",
+	          "longitude", "country", "display_path", "description", "image"]
+	return (frappe.db.get_value("Marketplace Location", {"path": value}, fields, as_dict=True)
+	        or frappe.db.get_value("Marketplace Location", value, fields, as_dict=True))
 
 
 class SQLSearchBackend:

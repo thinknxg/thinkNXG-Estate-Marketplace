@@ -75,6 +75,14 @@ def set_status(installation, status):
 	if status not in ("Active", "Suspended", "Revoked"):
 		frappe.throw(_("Unknown status."))
 	frappe.db.set_value("Marketplace ERP Installation", installation, "status", status)
+	if status == "Revoked":
+		# a revoked connection can no longer keep its listings up to date: take them off the website
+		from thinknxg_estate_marketplace.services import listings
+		for name in frappe.get_all("Marketplace Property Listing",
+		                           filters={"erp_installation": installation,
+		                                    "status": ["in", ("Published", "Pending Review")]}, pluck="name"):
+			listings.unpublish(frappe.get_doc("Marketplace Property Listing", name), "Source Unavailable",
+			                   _("ERP installation revoked"))
 
 
 # ----------------------------------------------------------------------------- request authentication

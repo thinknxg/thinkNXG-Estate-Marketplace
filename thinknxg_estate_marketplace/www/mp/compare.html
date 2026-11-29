@@ -1,0 +1,26 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import icon with context %}
+{% block mp_content %}
+<section class="mp-section"><div class="mp-wrap">
+  <div class="mp-section-head"><h1>{{ _("Compare properties") }}</h1><button class="mp-btn mp-btn-ghost mp-btn-sm" type="button" data-mp-tray-clear onclick="setTimeout(()=>location.href='/search',200)">{{ _("Clear comparison") }}</button></div>
+  {% if rows %}
+  <div class="mp-tablewrap"><table class="mp-compare-table">
+    <tr><th></th>{% for r in rows %}<td><a href="/listing/{{ r.route }}"><img src="{{ r.cover_image or '/assets/thinknxg_estate_marketplace/images/placeholder.svg' }}" alt=""><b style="display:block;margin-top:8px">{{ r.title }}</b></a></td>{% endfor %}</tr>
+    <tr><th>{{ _("Price") }}</th>{% for r in rows %}<td><b>{{ format_price(r.price, r.currency, r.price_period, r.price_on_request) }}</b></td>{% endfor %}</tr>
+    <tr><th>{{ _("Location") }}</th>{% for r in rows %}<td>{{ r.location_label }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Type") }}</th>{% for r in rows %}<td>{{ category_label(r.category) }} · {{ _(r.transaction_type) }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Bedrooms") }}</th>{% for r in rows %}<td>{{ r.bedrooms or "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Bathrooms") }}</th>{% for r in rows %}<td>{{ r.bathrooms or "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Built-up area") }}</th>{% for r in rows %}<td>{{ format_area(r.area_sqm) or "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Price per sqm") }}</th>{% for r in rows %}<td>{{ format_price(r.price / r.area_sqm, r.currency) if r.area_sqm and r.price and not r.price_on_request else "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Furnishing") }}</th>{% for r in rows %}<td>{{ _(r.furnishing) if r.furnishing else "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Parking") }}</th>{% for r in rows %}<td>{{ r.parking_spaces or "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Completion") }}</th>{% for r in rows %}<td>{{ _(r.completion_status) if r.completion_status else "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Service charge") }}</th>{% for r in rows %}<td>{{ format_price(r.service_charge, r.currency) if r.service_charge else "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Features") }}</th>{% for r in rows %}<td>{% for f, l in [("balcony", _("Balcony")), ("swimming_pool", _("Pool")), ("garden", _("Garden")), ("pet_friendly", _("Pets"))] if r[f] %}<span class="mp-badge soft" style="margin:2px">{{ l }}</span>{% endfor %}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Amenities") }}</th>{% for r in rows %}<td>{{ r.amenities | map("string") | join(", ") or "—" }}</td>{% endfor %}</tr>
+    <tr><th>{{ _("Publisher") }}</th>{% for r in rows %}<td>{{ r.publisher }} {% if r.is_verified %}<span class="mp-verified">{{ icon("verified") }}</span>{% endif %}</td>{% endfor %}</tr>
+  </table></div>
+  {% else %}<div class="mp-empty"><h3>{{ _("Nothing to compare yet") }}</h3><p>{{ _("Use the compare button on property cards to add up to four properties.") }}</p><a class="mp-btn mp-btn-primary" href="/search" style="margin-top:12px">{{ _("Browse properties") }}</a></div>{% endif %}
+</div></section>
+{% endblock %}

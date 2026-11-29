@@ -1,0 +1,171 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import card, icon, enquiry_form, initials with context %}
+{% block mp_head %}{% if geo %}<link rel="stylesheet" href="/assets/thinknxg_estate_marketplace/vendor/leaflet/leaflet.css">{% endif %}{% endblock %}
+{% block mp_content %}
+{% if gone %}
+<section class="mp-section"><div class="mp-wrap">
+  <div class="mp-empty" style="border-style:solid"><h3>{{ _("This property is no longer available") }}</h3>
+    <p>{{ doc.title }} · {{ doc.location_label }}</p>
+    <p>{{ _("It may have been sold, rented or withdrawn by the publisher. Here are similar properties nearby.") }}</p></div>
+  {% if similar %}<div class="mp-grid" style="margin-top:28px">{% for row in similar %}{{ card(row) }}{% endfor %}</div>{% endif %}
+</div></section>
+{% else %}
+<div class="mp-wrap" style="padding-top:18px" data-mp-listing="{{ doc.name }}">
+  {% if preview %}<div class="mp-alert warn" style="margin-bottom:14px">{{ _("Preview — this listing is {0} and is not visible to the public.").format(_(preview)) }}</div>{% endif %}
+  <nav class="mp-crumbs" aria-label="{{ _('Breadcrumb') }}">{% for c in crumbs %}{% if not loop.last %}<a href="{{ c.url }}">{{ c.label }}</a><span>›</span>{% else %}<span>{{ c.label }}</span>{% endif %}{% endfor %}</nav>
+
+  <div class="mp-gallery" data-count="{{ [images | length, 5] | min }}" data-mp-gallery='{{ {"images": images, "captions": captions} | tojson }}'>
+    {% for img in images[:5] %}
+    <a href="{{ img }}" data-index="{{ loop.index0 }}" aria-label="{{ _('Open photo {0}').format(loop.index) }}">
+      <img src="{{ img if loop.first else thumbs[loop.index0] }}" alt="{{ captions[loop.index0] or title_text }}" {{ 'fetchpriority="high"' if loop.first else 'loading="lazy"' }}>
+      {% if loop.index == 5 and images | length > 5 %}<span class="mp-gallery-more">+{{ images | length - 5 }} {{ _("photos") }}</span>{% endif %}
+    </a>
+    {% else %}<a><img src="/assets/thinknxg_estate_marketplace/images/placeholder.svg" alt=""></a>{% endfor %}
+  </div>
+
+  <div class="mp-detail">
+    <div>
+      <div class="mp-detail-head">
+        <div>
+          <div class="mp-row" style="margin-bottom:8px">
+            <span class="mp-badge soft">{{ category_label }}</span>
+            <span class="mp-badge soft">{{ _("For sale") if doc.transaction_type == "Sale" else (_("To lease") if doc.transaction_type == "Lease" else _("For rent")) }}{% if doc.rental_term and doc.transaction_type != "Sale" %} · {{ _(doc.rental_term) }}{% endif %}</span>
+            {% if doc.featured_level >= 3 %}<span class="mp-badge gold">{{ icon("star") }} {{ _("Spotlight") }}</span>{% elif doc.featured_level %}<span class="mp-badge navy">{{ _("Featured") }}</span>{% endif %}
+            {% if doc.is_verified %}<span class="mp-badge teal">{{ icon("verified") }} {{ _("Verified") }}</span>{% endif %}
+            {% if doc.completion_status and doc.completion_status != "Ready" %}<span class="mp-badge warn">{{ _(doc.completion_status) }}</span>{% endif %}
+          </div>
+          <h1>{{ title_text }}</h1>
+          <div class="mp-card-loc" style="margin-top:8px">{{ icon("pin") }} {{ doc.location_label }}</div>
+        </div>
+        <div style="text-align:end">
+          <div class="mp-detail-price">{{ price_text }}</div>
+          {% if doc.negotiable %}<div class="mp-muted">{{ _("Negotiable") }}</div>{% endif %}
+          <div class="mp-row" style="justify-content:flex-end;margin-top:10px">
+            <button class="mp-btn mp-btn-ghost mp-btn-sm{{ ' is-on' if saved }}" type="button" data-mp-save="{{ doc.name }}">{{ icon("heart") }} {{ _("Save") }}</button>
+            <button class="mp-btn mp-btn-ghost mp-btn-sm" type="button" data-mp-compare="{{ doc.name }}" data-img="{{ thumbs[0] if thumbs else '' }}">{{ icon("compare") }} {{ _("Compare") }}</button>
+            <button class="mp-btn mp-btn-ghost mp-btn-sm" type="button" data-mp-share="{{ share_url }}" data-title="{{ title_text }}">{{ icon("share") }} {{ _("Share") }}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mp-keyfacts">
+        {% if doc.bedrooms or doc.segment == "Residential" %}<div class="mp-keyfact"><span>{{ _("Bedrooms") }}</span><b>{{ doc.bedrooms if doc.bedrooms else _("Studio") }}</b></div>{% endif %}
+        {% if doc.bathrooms %}<div class="mp-keyfact"><span>{{ _("Bathrooms") }}</span><b>{{ doc.bathrooms }}</b></div>{% endif %}
+        {% if doc.area_sqm %}<div class="mp-keyfact"><span>{{ _("Built-up area") }}</span><b>{{ format_area(doc.area_sqm) }}</b></div>{% endif %}
+        {% if doc.plot_area_sqm %}<div class="mp-keyfact"><span>{{ _("Plot") }}</span><b>{{ format_area(doc.plot_area_sqm) }}</b></div>{% endif %}
+        {% if doc.furnishing %}<div class="mp-keyfact"><span>{{ _("Furnishing") }}</span><b>{{ _(doc.furnishing) }}</b></div>{% endif %}
+        {% if doc.parking_spaces %}<div class="mp-keyfact"><span>{{ _("Parking") }}</span><b>{{ doc.parking_spaces }}</b></div>{% endif %}
+      </div>
+
+      <div class="mp-block"><h2>{{ _("About this property") }}</h2><div class="mp-prose">{{ description_html }}</div></div>
+
+      <div class="mp-block"><h2>{{ _("Property details") }}</h2>
+        <div class="mp-specs">
+          <div><span>{{ _("Reference") }}</span><b>{{ doc.name }}</b></div>
+          <div><span>{{ _("Type") }}</span><b>{{ category_label }}</b></div>
+          <div><span>{{ _("Purpose") }}</span><b>{{ _(doc.transaction_type) }}</b></div>
+          {% if doc.price_period != "Total" %}<div><span>{{ _("Rent period") }}</span><b>{{ _(doc.price_period) }}</b></div>{% endif %}
+          {% if doc.service_charge %}<div><span>{{ _("Service charge") }}</span><b>{{ format_price(doc.service_charge, doc.currency) }}</b></div>{% endif %}
+          {% if doc.deposit %}<div><span>{{ _("Security deposit") }}</span><b>{{ format_price(doc.deposit, doc.currency) }}</b></div>{% endif %}
+          {% if doc.cheques %}<div><span>{{ _("Payments") }}</span><b>{{ doc.cheques }}</b></div>{% endif %}
+          {% if doc.completion_status %}<div><span>{{ _("Completion") }}</span><b>{{ _(doc.completion_status) }}</b></div>{% endif %}
+          {% if doc.handover_date %}<div><span>{{ _("Handover") }}</span><b>{{ frappe.utils.formatdate(doc.handover_date) }}</b></div>{% endif %}
+          {% if doc.available_from %}<div><span>{{ _("Available from") }}</span><b>{{ frappe.utils.formatdate(doc.available_from) }}</b></div>{% endif %}
+          {% if doc.floor_number %}<div><span>{{ _("Floor") }}</span><b>{{ doc.floor_number }}{% if doc.total_floors %} / {{ doc.total_floors }}{% endif %}</b></div>{% endif %}
+          {% if doc.year_built %}<div><span>{{ _("Year built") }}</span><b>{{ doc.year_built }}</b></div>{% endif %}
+          {% if doc.ownership_type %}<div><span>{{ _("Ownership") }}</span><b>{{ _(doc.ownership_type) }}</b></div>{% endif %}
+          {% if doc.view %}<div><span>{{ _("View") }}</span><b>{{ doc.view }}</b></div>{% endif %}
+          {% if doc.permit_number %}<div><span>{{ _("Permit / licence") }}</span><b>{{ doc.permit_number }}</b></div>{% endif %}
+          {% if project %}<div><span>{{ _("Project") }}</span><b><a class="mp-link" href="/project/{{ project.route }}">{{ project.project_name }}</a></b></div>{% endif %}
+          {% for label, value in attributes %}<div><span>{{ label }}</span><b>{{ value }}</b></div>{% endfor %}
+          <div><span>{{ _("Listed") }}</span><b>{{ frappe.utils.formatdate(doc.published_on) if doc.published_on else "—" }}</b></div>
+          <div><span>{{ _("Updated") }}</span><b>{{ frappe.utils.formatdate(doc.modified) }}</b></div>
+        </div></div>
+
+      {% set feats = [("balcony", _("Balcony")), ("swimming_pool", _("Swimming pool")), ("garden", _("Garden")), ("pet_friendly", _("Pet friendly")), ("maid_room", _("Maid's room")), ("study_room", _("Study"))] %}
+      {% if amenities or doc.balcony or doc.swimming_pool or doc.garden or doc.pet_friendly or doc.maid_room or doc.study_room %}
+      <div class="mp-block"><h2>{{ _("Features and amenities") }}</h2><div class="mp-amen">
+        {% for f, l in feats if doc.get(f) %}<span>{{ icon("check") }} {{ l }}</span>{% endfor %}
+        {% for a in amenities %}<span>{{ icon("check") }} {{ _(a) }}</span>{% endfor %}
+      </div></div>
+      {% endif %}
+
+      {% if doc.floor_plans %}<div class="mp-block"><h2>{{ _("Floor plans") }}</h2><div class="mp-grid-4">
+        {% for fp in doc.floor_plans %}<a class="mp-panel" href="{{ fp.image }}" target="_blank" rel="noopener"><img src="{{ fp.image }}" alt="{{ fp.title or _('Floor plan') }}" loading="lazy"><b style="display:block;margin-top:8px">{{ fp.title or _("Floor plan") }}</b></a>{% endfor %}
+      </div></div>{% endif %}
+
+      {% if videos or doc.virtual_tour_url %}<div class="mp-block"><h2>{{ _("Videos and virtual tour") }}</h2>
+        {% for v in videos %}<div class="mp-video" style="margin-bottom:12px"><iframe src="{{ v }}" title="{{ _('Property video') }}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>{% endfor %}
+        {% if doc.virtual_tour_url %}<a class="mp-btn mp-btn-ghost" href="{{ doc.virtual_tour_url }}" target="_blank" rel="noopener nofollow">{{ icon("tour") }} {{ _("Open the virtual tour") }}</a>{% endif %}
+      </div>{% endif %}
+
+      {% if geo %}<div class="mp-block"><h2>{{ _("Location") }}</h2>
+        <div class="mp-mapbox" id="mp-detail-map" data-geo='{{ geo | tojson }}'></div>
+        {% if not geo.precise %}<p class="mp-muted" style="margin-top:8px">{{ _("The map shows the approximate area. The publisher shares the exact address on request.") }}</p>{% endif %}
+      </div>{% endif %}
+
+      <div class="mp-block mp-row"><button class="mp-btn mp-btn-ghost mp-btn-sm" type="button" data-mp-report="{{ doc.name }}">{{ icon("flag") }} {{ _("Report this listing") }}</button></div>
+    </div>
+
+    <aside>
+      <div class="mp-contact" id="contact">
+        <div class="mp-contact-agent">
+          {% if agent and agent.photo %}<img src="{{ agent.photo }}" alt="">{% elif publisher.logo %}<img src="{{ publisher.logo }}" alt="">{% else %}<span class="mp-avatar">{{ initials(agent.full_name if agent else publisher.name) }}</span>{% endif %}
+          <div>
+            <b>{% if agent and agent.public_profile %}<a href="/agent/{{ agent.slug }}">{{ agent.full_name }}</a>{% else %}{{ agent.full_name if agent else publisher.name }}{% endif %}</b>
+            {% if agent and agent.verification_status == "Verified" %}<span class="mp-verified">{{ icon("verified") }}</span>{% endif %}
+            <div class="mp-muted">{% if publisher_public %}<a href="{{ publisher.url }}">{{ publisher.name }}</a>{% else %}{{ publisher.name }}{% endif %}{% if publisher.verified %} · <span class="mp-verified">{{ _("Verified") }}</span>{% endif %}</div>
+            {% if agent and agent.languages %}<div class="mp-muted" style="font-size:13px">{{ _("Speaks") }} {{ agent.languages }}</div>{% endif %}
+          </div>
+        </div>
+        <div class="mp-contact-actions">
+          <button class="mp-btn mp-btn-navy" type="button" data-mp-reveal="call" data-listing="{{ doc.name }}">{{ icon("phone") }} {{ _("Call") }}</button>
+          <button class="mp-btn mp-btn-wa" type="button" data-mp-reveal="whatsapp" data-listing="{{ doc.name }}">{{ icon("whatsapp") }} WhatsApp</button>
+        </div>
+        <div class="mp-tabs" role="tablist" style="padding:0">
+          <button type="button" class="mp-tab is-active" data-mp-leadtab="Enquiry">{{ _("Enquire") }}</button>
+          <button type="button" class="mp-tab" data-mp-leadtab="Viewing Request">{{ _("Book a viewing") }}</button>
+        </div>
+        {{ enquiry_form(doc.name, "listing") }}
+        {% if doc.transaction_type != "Sale" %}<a class="mp-link" href="/portal/apply?listing={{ doc.name }}">{{ _("Apply to rent this property") }} {{ icon("arrow", "mp-flip") }}</a>{% endif %}
+      </div>
+      {% if ad %}<a class="mp-ad" style="margin-top:18px" href="/api/method/thinknxg_estate_marketplace.api.public.ad_click?ad={{ ad.name }}" rel="sponsored noopener"><img src="{{ ad.image }}" alt="{{ ad.alt_text or ad.ad_title }}" loading="lazy"></a>{% endif %}
+    </aside>
+  </div>
+
+  {% if similar %}
+  <section class="mp-section" style="padding-top:10px">
+    <div class="mp-section-head"><h2>{{ _("Similar properties") }}</h2></div>
+    <div class="mp-grid">{% for row in similar %}{{ card(row) }}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+<div class="mp-mobilebar">
+  <button class="mp-btn mp-btn-navy" type="button" data-mp-reveal="call" data-listing="{{ doc.name }}">{{ icon("phone") }} {{ _("Call") }}</button>
+  <button class="mp-btn mp-btn-wa" type="button" data-mp-reveal="whatsapp" data-listing="{{ doc.name }}">{{ icon("whatsapp") }}</button>
+  <a class="mp-btn mp-btn-primary" href="#contact">{{ icon("mail") }} {{ _("Enquire") }}</a>
+</div>
+<div class="mp-lightbox" id="mp-lightbox" role="dialog" aria-modal="true" aria-label="{{ _('Photos') }}">
+  <button class="close" type="button" aria-label="{{ _('Close') }}">×</button>
+  <button class="prev" type="button" aria-label="{{ _('Previous') }}">‹</button>
+  <img alt=""><span class="count"></span>
+  <button class="next" type="button" aria-label="{{ _('Next') }}">›</button>
+</div>
+<div class="mp-modal" id="mp-report-modal" role="dialog" aria-modal="true" aria-labelledby="mp-report-title">
+  <div class="mp-modal-card">
+    <div class="mp-modal-head"><h3 id="mp-report-title">{{ _("Report this listing") }}</h3><button class="mp-iconbtn" type="button" data-mp-close>{{ icon("x") }}</button></div>
+    <form class="mp-form" data-mp-report-form>
+      <input type="hidden" name="listing" value="{{ doc.name }}"><input type="hidden" name="form_ts" value="">
+      <label class="mp-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      <select class="mp-select" name="reason" required>
+        {% for r in ["Fraud or Scam", "Incorrect Information", "Duplicate Listing", "Already Sold or Rented", "Wrong Price", "Wrong Location", "Offensive Content", "Unresponsive Agent", "Other"] %}<option value="{{ r }}">{{ _(r) }}</option>{% endfor %}
+      </select>
+      <textarea class="mp-textarea" name="details" placeholder="{{ _('What is wrong? (optional)') }}"></textarea>
+      <input class="mp-input" type="email" name="email" placeholder="{{ _('Your email (optional)') }}">
+      <button class="mp-btn mp-btn-primary" type="submit">{{ _("Send report") }}</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block mp_preload %}{% if geo %}<script src="/assets/thinknxg_estate_marketplace/vendor/leaflet/leaflet.js"></script>{% endif %}{% endblock %}

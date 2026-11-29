@@ -1,0 +1,22 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import icon with context %}
+{% block mp_content %}
+<section class="mp-hero"><div class="mp-wrap">
+  <span class="mp-eyebrow">{{ _("For owners, agents, agencies and developers") }}</span>
+  <h1 style="margin-top:12px">{{ _("List your property and reach serious buyers and tenants") }}</h1>
+  <p class="lead">{{ _("Create a free account, add photos and details, and publish. Enquiries, viewing requests and WhatsApp clicks come straight to your dashboard.") }}</p>
+  <div class="mp-row"><a class="mp-btn mp-btn-primary" href="{{ '/portal/listings/new' if mp.is_member else '/register?type=Individual' }}">{{ _("List a property") }}</a>
+    <a class="mp-btn mp-btn-ghost" href="/register?type=Agency">{{ _("Register an agency") }}</a>
+    <a class="mp-btn mp-btn-ghost" href="/register?type=Developer">{{ _("Register as a developer") }}</a></div>
+</div></section>
+<section class="mp-section"><div class="mp-wrap">
+  <div class="mp-steps">
+    <div class="mp-step"><b>{{ _("Create your account") }}</b><span class="mp-muted">{{ _("Free for individual owners. Agencies and developers can add their team.") }}</span></div>
+    <div class="mp-step"><b>{{ _("Add your property") }}</b><span class="mp-muted">{{ _("Photos, price, location on the map, amenities and a good description.") }}</span></div>
+    <div class="mp-step"><b>{{ _("Go live") }}</b><span class="mp-muted">{{ _("Our team reviews new listings quickly. Verified publishers go live instantly.") }}</span></div>
+    <div class="mp-step"><b>{{ _("Manage leads") }}</b><span class="mp-muted">{{ _("Reply to enquiries, confirm viewings and see how each listing performs.") }}</span></div>
+  </div>
+  <div class="mp-cta gold" style="margin-top:34px"><div><h2>{{ _("Using thinkNXG Estate ERP?") }}</h2><p>{{ _("Publish your managed units directly from the ERP and get leads back in your CRM.") }}</p></div>
+    <div class="mp-row" style="justify-content:flex-end"><a class="mp-btn mp-btn-gold" href="/pricing#erp">{{ _("See ERP plans") }}</a></div></div>
+</div></section>
+{% endblock %}

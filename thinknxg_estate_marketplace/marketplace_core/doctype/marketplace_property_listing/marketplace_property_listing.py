@@ -18,7 +18,7 @@ class MarketplacePropertyListing(Document):
 			media.queue(self.name)
 
 	def on_trash(self):
-		if self.status not in ("Draft", "Rejected") and not frappe.flags.in_test:
+		if self.status not in ("Draft", "Rejected") and not (frappe.flags.in_test or frappe.flags.mp_allow_delete):
 			frappe.throw(_("Published listings keep their history. Archive or unpublish instead of deleting."))
 
 	# ---------------------------------------------------------------- moderation (desk)

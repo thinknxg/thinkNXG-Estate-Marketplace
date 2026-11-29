@@ -1,0 +1,51 @@
+{% extends "templates/mp/base.html" %}
+{% block mp_content %}
+<section class="mp-section alt"><div class="mp-wrap" style="max-width:620px">
+  <div class="mp-panel">
+    <h1 style="font-size:26px">{{ _("Create your account") }}</h1>
+    <p class="mp-muted">{{ _("We will email you a link to set your password.") }}</p>
+    <form class="mp-form" data-mp-register>
+      <input type="hidden" name="form_ts"><label class="mp-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="mp-field"><span>{{ _("I want to") }}</span>
+        <select class="mp-select" name="account_type">
+          <option value="Buyer" {{ 'selected' if not preset }}>{{ _("Buy or rent a property") }}</option>
+          <option value="Individual" {{ 'selected' if preset == 'Individual' }}>{{ _("List my own property") }}</option>
+          <option value="Broker" {{ 'selected' if preset == 'Broker' }}>{{ _("Work as an independent agent") }}</option>
+          <option value="Agency" {{ 'selected' if preset == 'Agency' }}>{{ _("Register a real estate agency") }}</option>
+          <option value="Developer" {{ 'selected' if preset == 'Developer' }}>{{ _("Register a property developer") }}</option>
+          <option value="ERP Customer" {{ 'selected' if preset == 'ERP Customer' }}>{{ _("Connect my thinkNXG Estate ERP") }}</option>
+        </select></label>
+      <input class="mp-input" name="full_name" placeholder="{{ _('Full name') }}" required autocomplete="name">
+      <input class="mp-input" name="email" type="email" placeholder="{{ _('Email') }}" required autocomplete="email">
+      <input class="mp-input" name="phone" type="tel" placeholder="{{ _('Phone (with country code)') }}" autocomplete="tel">
+      <div data-mp-business hidden style="display:flex;flex-direction:column;gap:10px">
+        <input class="mp-input" name="account_name" placeholder="{{ _('Business or display name') }}">
+        <select class="mp-select" name="country"><option value="">{{ _("Country") }}</option>{% for c in countries %}<option value="{{ c.country }}">{{ c.location_name }}</option>{% endfor %}</select>
+      </div>
+      <label class="mp-consent"><input type="checkbox" name="consent" value="1" required> <span>{{ _("I accept the terms of use and the privacy policy.") }}</span></label>
+      <button class="mp-btn mp-btn-primary" type="submit">{{ _("Create account") }}</button>
+      <div class="mp-alert" data-mp-result hidden></div>
+      <p class="mp-muted">{{ _("Already registered?") }} <a class="mp-link" href="/login">{{ _("Sign in") }}</a></p>
+    </form>
+  </div>
+</div></section>
+{% endblock %}
+{% block mp_script %}
+<script>
+(function () {
+  const f = document.querySelector("[data-mp-register]"); if (!f) return;
+  f.form_ts.value = String(Date.now() / 1000);
+  const biz = f.querySelector("[data-mp-business]");
+  const sync = () => { biz.hidden = f.account_type.value === "Buyer"; biz.style.display = biz.hidden ? "none" : "flex"; };
+  f.account_type.addEventListener("change", sync); sync();
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault(); if (!f.reportValidity()) return;
+    const out = f.querySelector("[data-mp-result]"); const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+    try { const r = await mpCall("visitor.register", Object.fromEntries(new FormData(f).entries()));
+      out.className = "mp-alert ok"; out.textContent = r.message || "OK"; out.hidden = false; f.reset(); }
+    catch (err) { out.className = "mp-alert danger"; out.textContent = err.message; out.hidden = false; }
+    btn.disabled = false;
+  });
+})();
+</script>
+{% endblock %}

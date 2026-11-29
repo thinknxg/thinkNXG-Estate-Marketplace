@@ -1,0 +1,92 @@
+{# Layout of every public marketplace page. Pages extend this and fill `mp_content`; they may add
+   `mp_head` and `mp_script`. Context comes from services.site.site_context(). #}
+{% extends "templates/base.html" %}
+{% block head_include %}
+{{ super() }}
+<link rel="stylesheet" href="/assets/thinknxg_estate_marketplace/css/marketplace.css">
+<link rel="preload" href="/assets/frappe/css/fonts/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+{% if mp_canonical %}<link rel="canonical" href="{{ mp_canonical }}">{% endif %}
+{% if mp_noindex or mp.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% for alt in (mp_alternates or []) %}<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url }}">{% endfor %}
+{% for block in (mp_json_ld or []) %}<script type="application/ld+json">{{ block | safe }}</script>
+{% endfor %}
+{% block mp_head %}{% endblock %}
+{% endblock %}
+{% block navbar %}
+{% include "templates/mp/icons.html" %}
+<a class="mp-skip" href="#mp-main">{{ _("Skip to content") }}</a>
+<header class="mp-header">
+  <div class="mp-wrap">
+    <a class="mp-brand" href="/" aria-label="{{ mp.name }}">
+      <img src="{{ mp.logo }}" alt="" width="34" height="34">
+      <span>thinkNXG<small>{{ _("Estate Marketplace") }}</small></span>
+    </a>
+    <nav class="mp-nav" id="mp-nav" aria-label="{{ _('Main') }}">
+      {% for item in mp.nav %}<a href="{{ item.url }}" class="{{ 'is-active' if item.key == mp.active }}">{{ item.label }}</a>{% endfor %}
+      <a href="/list-your-property" class="{{ 'is-active' if mp.active == 'list' }}">{{ _("List Your Property") }}</a>
+    </nav>
+    <div class="mp-header-end">
+      {% if mp.languages | length > 1 %}
+      <select class="mp-lang" aria-label="{{ _('Language') }}" data-mp-lang>
+        {% for l in mp.languages %}<option value="{{ l.code }}" {{ 'selected' if l.code == mp.lang }}>{{ l.code | upper }}</option>{% endfor %}
+      </select>
+      {% endif %}
+      {% if mp.user %}
+        <a class="mp-btn mp-btn-ghost mp-btn-sm mp-hide-sm" href="/portal"><svg class="mp-icon"><use href="#i-user"/></svg>{{ _("My Account") }}</a>
+      {% else %}
+        <a class="mp-btn mp-btn-ghost mp-btn-sm mp-hide-sm" href="/login?redirect-to={{ (path or '') | urlencode }}">{{ _("Login") }}</a>
+        <a class="mp-btn mp-btn-primary mp-btn-sm mp-hide-sm" href="/register">{{ _("Register") }}</a>
+      {% endif %}
+      <button class="mp-iconbtn mp-burger" type="button" aria-label="{{ _('Menu') }}" aria-controls="mp-nav" data-mp-burger>
+        <svg class="mp-icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block content %}
+<main id="mp-main">
+{% block mp_content %}{% endblock %}
+</main>
+<div class="mp-tray" id="mp-tray" aria-live="polite">
+  <div class="mp-tray-items" id="mp-tray-items"></div>
+  <a class="mp-btn mp-btn-primary mp-btn-sm" id="mp-tray-go" href="/compare">{{ _("Compare") }}</a>
+  <button class="mp-iconbtn" type="button" data-mp-tray-clear aria-label="{{ _('Clear') }}"><svg class="mp-icon"><use href="#i-x"/></svg></button>
+</div>
+<div class="mp-toast" id="mp-toast" role="status" aria-live="polite"></div>
+{% endblock %}
+{% block footer %}
+<footer class="mp-footer">
+  <div class="mp-wrap">
+    <div class="mp-footer-grid">
+      <div>
+        <a class="mp-brand" href="/"><img src="{{ mp.logo }}" alt="" width="34" height="34"><span>thinkNXG<small>{{ _("Estate Marketplace") }}</small></span></a>
+        <p style="margin-top:14px;max-width:340px">{{ mp.footer_note or _("Homes, offices and land to buy, rent and lease — from verified owners, agents, agencies and developers.") }}</p>
+      </div>
+      <div><h4>{{ _("Discover") }}</h4><ul>
+        <li><a href="/buy">{{ _("Properties for sale") }}</a></li><li><a href="/rent">{{ _("Properties for rent") }}</a></li>
+        <li><a href="/commercial">{{ _("Commercial") }}</a></li><li><a href="/new-projects">{{ _("New projects") }}</a></li></ul></div>
+      <div><h4>{{ _("Professionals") }}</h4><ul>
+        <li><a href="/agents">{{ _("Find an agent") }}</a></li><li><a href="/agencies">{{ _("Agencies") }}</a></li>
+        <li><a href="/developers">{{ _("Developers") }}</a></li><li><a href="/pricing">{{ _("Plans and pricing") }}</a></li></ul></div>
+      <div><h4>{{ _("Publish") }}</h4><ul>
+        <li><a href="/list-your-property">{{ _("List your property") }}</a></li>
+        <li><a href="/pricing#erp">{{ _("For thinkNXG Estate ERP customers") }}</a></li>
+        <li><a href="/portal">{{ _("My account") }}</a></li></ul></div>
+      <div><h4>{{ _("Company") }}</h4><ul>
+        <li><a href="/about-us">{{ _("About us") }}</a></li><li><a href="/contact-us">{{ _("Contact") }}</a></li>
+        {% if mp.sales_email %}<li><a href="mailto:{{ mp.sales_email }}">{{ mp.sales_email }}</a></li>{% endif %}</ul></div>
+    </div>
+    <div class="mp-footer-bottom">
+      <span>© {{ frappe.utils.nowdate()[:4] }} {{ mp.name }}</span>
+      <span>{{ _("Powered by") }} <a href="https://thinknxg.com" rel="noopener">thinkNXG</a></span>
+    </div>
+  </div>
+</footer>
+{% endblock %}
+{% block script %}
+{{ super() }}
+<script>window.MP = {{ {"lang": mp.lang, "rtl": mp.rtl, "user": mp.user.email if mp.user else None, "map": mp.map, "T": mp_t} | tojson }};</script>
+{% block mp_preload %}{% endblock %}
+<script src="/assets/thinknxg_estate_marketplace/js/marketplace.js"></script>
+{% block mp_script %}{% endblock %}
+{% endblock %}

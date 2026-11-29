@@ -1,0 +1,133 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import card, icon, pager with context %}
+{% block mp_head %}{% if view == "map" %}<link rel="stylesheet" href="/assets/thinknxg_estate_marketplace/vendor/leaflet/leaflet.css">{% endif %}{% endblock %}
+{% block mp_content %}
+<form class="mp-searchbar" method="get" action="{{ base_path }}" data-mp-search-form>
+  <div class="mp-wrap">
+    <div class="mp-ac">
+      <input class="mp-input" name="q" value="{{ params.q or (location.display_path if location else '') }}" placeholder="{{ _('City, area, community or project') }}" autocomplete="off" data-mp-ac aria-label="{{ _('Location') }}">
+      <input type="hidden" name="location" value="{{ params.location or '' }}" data-mp-ac-value>
+      <div class="mp-ac-list" role="listbox"></div>
+    </div>
+    <select class="mp-select" name="purpose_nav" data-mp-purpose aria-label="{{ _('Purpose') }}">
+      <option value="buy" {{ 'selected' if params.purpose == 'buy' }}>{{ _("Buy") }}</option>
+      <option value="rent" {{ 'selected' if params.purpose == 'rent' }}>{{ _("Rent") }}</option>
+      <option value="commercial" {{ 'selected' if params.purpose == 'commercial' }}>{{ _("Commercial") }}</option>
+      <option value="all" {{ 'selected' if params.purpose == 'all' }}>{{ _("All") }}</option>
+    </select>
+    <select class="mp-select" name="category" aria-label="{{ _('Property type') }}">
+      <option value="">{{ _("All types") }}</option>
+      {% for c in categories %}<option value="{{ c.slug }}" {{ 'selected' if params.category == c.slug }}>{{ category_label(c.name) }}</option>{% endfor %}
+    </select>
+    <button class="mp-btn mp-btn-primary" type="submit">{{ icon("search") }} <span class="mp-hide-sm">{{ _("Search") }}</span></button>
+    <button class="mp-btn mp-btn-ghost mp-filter-toggle" type="button" data-mp-filters-open>{{ icon("filter") }} {{ _("Filters") }}</button>
+    <button class="mp-btn mp-btn-ghost" type="button" data-mp-save-search>{{ icon("bell") }} <span class="mp-hide-sm">{{ _("Save search") }}</span></button>
+  </div>
+</form>
+
+<div class="mp-wrap">
+  <div class="mp-layout">
+    <aside class="mp-filters" id="mp-filters" aria-label="{{ _('Filters') }}">
+      <div class="mp-filters-close"><h3>{{ _("Filters") }}</h3><button class="mp-iconbtn" type="button" data-mp-filters-close aria-label="{{ _('Close') }}">{{ icon("x") }}</button></div>
+      <form data-mp-filter-form>
+        {% if params.purpose != "buy" %}
+        <div class="mp-fgroup"><b>{{ _("Deal") }}</b>
+          <div class="mp-seg" data-mp-seg="transaction_type">
+            {% for v, l in [("", _("Any")), ("Sale", _("Buy")), ("Rent", _("Rent")), ("Lease", _("Lease"))] %}<button type="button" data-v="{{ v }}" class="{{ 'is-on' if (params.transaction_type or '') == v }}">{{ l }}</button>{% endfor %}
+          </div></div>
+        {% endif %}
+        {% if params.purpose in ("rent", "all") %}
+        <div class="mp-fgroup"><b>{{ _("Rental term") }}</b>
+          <select class="mp-select" name="rental_term"><option value="">{{ _("Any") }}</option>
+            {% for t in ["Long Term", "Short Term", "Vacation", "Co-Living", "Shared Accommodation"] %}<option value="{{ t }}" {{ 'selected' if params.rental_term == t }}>{{ _(t) }}</option>{% endfor %}</select></div>
+        {% endif %}
+        <div class="mp-fgroup"><b>{{ _("Price") }}</b>
+          <div class="mp-pair">
+            <input class="mp-input" name="min_price" inputmode="numeric" placeholder="{{ _('Min') }}" value="{{ params.min_price or '' }}" aria-label="{{ _('Minimum price') }}">
+            <input class="mp-input" name="max_price" inputmode="numeric" placeholder="{{ _('Max') }}" value="{{ params.max_price or '' }}" aria-label="{{ _('Maximum price') }}">
+          </div>
+          <select class="mp-select" name="currency" style="margin-top:8px" aria-label="{{ _('Currency') }}">
+            {% for c in mp.currencies | unique %}<option value="{{ c }}" {{ 'selected' if (params.currency or mp.base_currency) == c }}>{{ c }}</option>{% endfor %}
+          </select></div>
+        <div class="mp-fgroup"><b>{{ _("Bedrooms") }}</b>
+          <div class="mp-seg" data-mp-seg="bedrooms">
+            {% for v, l in [("", _("Any")), ("studio", _("Studio")), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5+", "5+")] %}<button type="button" data-v="{{ v }}" class="{{ 'is-on' if (params.bedrooms or '') == v }}">{{ l }}</button>{% endfor %}
+          </div></div>
+        <div class="mp-fgroup"><b>{{ _("Bathrooms") }}</b>
+          <div class="mp-seg" data-mp-seg="bathrooms">
+            {% for v in ["", "1", "2", "3", "4"] %}<button type="button" data-v="{{ v }}" class="{{ 'is-on' if (params.bathrooms or '') == v }}">{{ v ~ '+' if v else _("Any") }}</button>{% endfor %}
+          </div></div>
+        <div class="mp-fgroup"><b>{{ _("Built-up area (sqm)") }}</b>
+          <div class="mp-pair"><input class="mp-input" name="min_area" inputmode="numeric" placeholder="{{ _('Min') }}" value="{{ params.min_area or '' }}">
+            <input class="mp-input" name="max_area" inputmode="numeric" placeholder="{{ _('Max') }}" value="{{ params.max_area or '' }}"></div></div>
+        <div class="mp-fgroup"><b>{{ _("Furnishing") }}</b>
+          <select class="mp-select" name="furnishing"><option value="">{{ _("Any") }}</option>
+            {% for f in ["Unfurnished", "Semi Furnished", "Fully Furnished"] %}<option value="{{ f }}" {{ 'selected' if params.furnishing == f }}>{{ _(f) }}</option>{% endfor %}</select></div>
+        <div class="mp-fgroup"><b>{{ _("Completion") }}</b>
+          <select class="mp-select" name="completion_status"><option value="">{{ _("Any") }}</option>
+            {% for f in ["Ready", "Under Construction", "Off-Plan"] %}<option value="{{ f }}" {{ 'selected' if params.completion_status == f }}>{{ _(f) }}</option>{% endfor %}</select></div>
+        <div class="mp-fgroup"><b>{{ _("Features") }}</b>
+          <div class="mp-checks">
+            {% for k, l in [("verified", _("Verified listings only")), ("featured", _("Featured only")), ("parking", _("Parking")), ("balcony", _("Balcony")), ("swimming_pool", _("Swimming pool")), ("garden", _("Garden")), ("pet_friendly", _("Pet friendly"))] %}
+            <label><input type="checkbox" name="{{ k }}" value="1" {{ 'checked' if params.get(k) }}> {{ l }}</label>{% endfor %}
+          </div></div>
+        {% if amenities %}
+        <div class="mp-fgroup"><b>{{ _("Amenities") }}</b>
+          <div class="mp-checks">{% set chosen = (params.amenities or '').split(',') %}
+            {% for a in amenities %}<label><input type="checkbox" name="amenities" value="{{ a.slug }}" {{ 'checked' if a.slug in chosen }}> {{ _(a.name) }}</label>{% endfor %}
+          </div></div>
+        {% endif %}
+        <div class="mp-fgroup"><b>{{ _("Available by") }}</b><input class="mp-input" type="date" name="available_by" value="{{ params.available_by or '' }}"></div>
+        <div class="mp-filters-apply"><button class="mp-btn mp-btn-primary mp-btn-block" type="submit">{{ _("Show results") }}</button></div>
+        <a class="mp-link" href="{{ base_path }}" style="margin-top:12px">{{ _("Clear all filters") }}</a>
+      </form>
+    </aside>
+
+    <section class="mp-results{{ ' is-list' if view == 'list' }}" aria-live="polite">
+      <nav class="mp-crumbs" aria-label="{{ _('Breadcrumb') }}">{% for c in crumbs %}{% if not loop.last %}<a href="{{ c.url }}">{{ c.label }}</a><span>›</span>{% else %}<span>{{ c.label }}</span>{% endif %}{% endfor %}</nav>
+      <div class="mp-results-head">
+        <div><h1>{{ heading }}</h1><div class="mp-muted">{{ _("{0} properties").format("{:,}".format(result.total)) }}</div></div>
+        <div class="mp-toolbar">
+          <select class="mp-select" data-mp-sort aria-label="{{ _('Sort') }}">{% for v, l in sorts %}<option value="{{ v }}" {{ 'selected' if (params.sort or 'relevance') == v }}>{{ l }}</option>{% endfor %}</select>
+          <div class="mp-view" role="group" aria-label="{{ _('View') }}">
+            <button type="button" data-mp-view="grid" class="{{ 'is-on' if view == 'grid' }}" aria-label="{{ _('Grid') }}">{{ icon("grid") }}</button>
+            <button type="button" data-mp-view="list" class="{{ 'is-on' if view == 'list' }}" aria-label="{{ _('List') }}">{{ icon("list") }}</button>
+            <button type="button" data-mp-view="map" class="{{ 'is-on' if view == 'map' }}" aria-label="{{ _('Map') }}">{{ icon("map") }}</button>
+          </div>
+        </div>
+      </div>
+      {% if children %}<div class="mp-chip-row" style="margin-bottom:18px">{% for c in children %}<a class="mp-chip" href="{{ base_path }}/{{ c.path }}{{ '?' ~ query_string if query_string }}">{{ c.location_name_ar if mp.lang == 'ar' and c.location_name_ar else c.location_name }}</a>{% endfor %}</div>{% endif %}
+      {% if ad %}<a class="mp-ad" href="/api/method/thinknxg_estate_marketplace.api.public.ad_click?ad={{ ad.name }}" rel="sponsored noopener"><img src="{{ ad.image }}" alt="{{ ad.alt_text or ad.ad_title }}" loading="lazy"></a>{% endif %}
+
+      {% if view == "map" %}
+        <div class="mp-map" id="mp-map" data-params="{{ params | tojson | e }}"></div>
+      {% elif result.rows %}
+        <div class="mp-grid">{% for row in result.rows %}{{ card(row, saved) }}{% endfor %}</div>
+        {{ pager(result.page, result.pages, page_base) }}
+      {% else %}
+        <div class="mp-empty"><h3>{{ _("No properties match these filters yet") }}</h3>
+          <p>{{ _("Try a wider area or fewer filters, or save this search and we will tell you when something new is listed.") }}</p>
+          <div class="mp-row" style="justify-content:center;margin-top:14px"><a class="mp-btn mp-btn-ghost" href="{{ base_path }}">{{ _("Clear filters") }}</a>
+            <button class="mp-btn mp-btn-primary" type="button" data-mp-save-search>{{ icon("bell") }} {{ _("Save this search") }}</button></div></div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+
+<div class="mp-modal" id="mp-save-modal" role="dialog" aria-modal="true" aria-labelledby="mp-save-title">
+  <div class="mp-modal-card">
+    <div class="mp-modal-head"><h3 id="mp-save-title">{{ _("Save this search") }}</h3><button class="mp-iconbtn" type="button" data-mp-close>{{ icon("x") }}</button></div>
+    <form class="mp-form" data-mp-save-form>
+      <input class="mp-input" name="name" value="{{ heading }}" aria-label="{{ _('Name') }}">
+      <select class="mp-select" name="frequency"><option value="Daily">{{ _("Email me daily") }}</option><option value="Weekly">{{ _("Email me weekly") }}</option></select>
+      <select class="mp-select" name="channel"><option value="Email">{{ _("Email") }}</option><option value="Email and WhatsApp">{{ _("Email and WhatsApp") }}</option></select>
+      <input class="mp-input" name="whatsapp_number" type="tel" placeholder="{{ _('WhatsApp number (optional)') }}">
+      <button class="mp-btn mp-btn-primary" type="submit">{{ _("Save search") }}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block mp_preload %}
+<script>window.MP_SEARCH = {{ {"params": params, "base": base_path} | tojson }};</script>
+{% if view == "map" %}<script src="/assets/thinknxg_estate_marketplace/vendor/leaflet/leaflet.js"></script>{% endif %}
+{% endblock %}

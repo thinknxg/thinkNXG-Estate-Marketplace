@@ -1,0 +1,12 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import icon, pager, profile_card with context %}
+{% block mp_content %}
+<section class="mp-pagehead"><div class="mp-wrap"><h1>{{ heading }}</h1><p>{{ _("{0} profiles").format(total) }}</p>
+  <form class="mp-row" style="margin-top:18px;max-width:520px" method="get"><input class="mp-input" name="q" value="{{ q }}" placeholder="{{ _('Search by name') }}" aria-label="{{ _('Search by name') }}">
+  <button class="mp-btn mp-btn-primary" type="submit">{{ icon("search") }}</button></form></div></section>
+<section class="mp-section"><div class="mp-wrap">
+  {% if rows %}<div class="mp-grid-4">{% for r in rows %}<div style="position:relative">{% if r.featured %}<span class="mp-badge gold" style="position:absolute;top:-8px;inset-inline-end:10px;z-index:2">{{ _("Featured") }}</span>{% endif %}{{ profile_card(r) }}</div>{% endfor %}</div>
+  {{ pager(page, pages, "/" ~ kind ~ ("?q=" ~ q if q else "")) }}
+  {% else %}<div class="mp-empty"><h3>{{ _("No profiles found") }}</h3></div>{% endif %}
+</div></section>
+{% endblock %}

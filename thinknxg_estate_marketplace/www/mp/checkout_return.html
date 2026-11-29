@@ -1,0 +1,10 @@
+{% extends "templates/mp/base.html" %}
+{% block mp_content %}
+<section class="mp-section"><div class="mp-wrap" style="max-width:640px"><div class="mp-panel" style="text-align:center">
+  {% if status == "Succeeded" %}<h1>{{ _("Payment received") }}</h1><p class="mp-muted">{{ _("Thank you. Order {0} is paid and your purchase is active.").format(order) }}</p>
+  {% elif status == "Failed" %}<h1>{{ _("Payment not completed") }}</h1><p class="mp-muted">{{ _("The payment for order {0} did not go through. You can try again from your billing page.").format(order) }}</p>
+  {% else %}<h1>{{ _("Payment pending") }}</h1><p class="mp-muted">{{ _("We are waiting for the payment provider to confirm order {0}. This page will update shortly.").format(order) }}</p>
+  <script>setTimeout(() => location.reload(), 5000);</script>{% endif %}
+  <a class="mp-btn mp-btn-primary" href="/portal/billing" style="margin-top:14px">{{ _("Go to billing") }}</a>
+</div></div></section>
+{% endblock %}

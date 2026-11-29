@@ -9,7 +9,7 @@ dynamic = ["version"]
 dependencies = []
 
 [project.urls]
-Homepage = "https://thinknxg.com/estate"
+Homepage = "https://thinknxg.com"
 Repository = "https://github.com/thinknxg/thinkNXG-Estate-Marketplace"
 
 [build-system]

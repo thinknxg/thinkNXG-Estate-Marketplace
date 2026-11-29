@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
-from frappe.utils import cint, cstr, flt, get_url
+from frappe.utils import cint, flt, get_url
 
 from thinknxg_estate_marketplace.services import accounts, entitlements, orders, payments, subscriptions
 

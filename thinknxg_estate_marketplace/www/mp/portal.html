@@ -1,0 +1,36 @@
+{% extends "templates/mp/base.html" %}
+{% from "templates/mp/macros.html" import icon with context %}
+{% block mp_content %}
+<div class="mp-portal">
+  <nav class="mp-side" id="mp-side" aria-label="{{ _('Portal') }}">
+    <h5>{{ _("My search") }}</h5>
+    <a href="/portal/overview" data-s="overview">{{ icon("home") }} {{ portal_t.overview }}</a>
+    <a href="/portal/saved" data-s="saved">{{ icon("heart") }} {{ portal_t.saved }}</a>
+    <a href="/portal/searches" data-s="searches">{{ icon("bell") }} {{ portal_t.searches }}</a>
+    <a href="/portal/history" data-s="history">{{ icon("calendar") }} {{ portal_t.history }}</a>
+    <a href="/portal/recent" data-s="recent">{{ icon("eye") }} {{ portal_t.recent }}</a>
+    <div data-business hidden>
+      <h5 data-account-name></h5>
+      <a href="/portal/listings" data-s="listings">{{ icon("building") }} {{ portal_t.listings }}</a>
+      <a href="/portal/leads" data-s="leads">{{ icon("users") }} {{ portal_t.leads }} <span class="count" data-count="new_leads" hidden></span></a>
+      <a href="/portal/viewings" data-s="viewings">{{ icon("calendar") }} {{ portal_t.viewings }}</a>
+      <a href="/portal/applications" data-s="applications">{{ icon("doc") }} {{ portal_t.applications }}</a>
+      <a href="/portal/analytics" data-s="analytics">{{ icon("chart") }} {{ portal_t.analytics }}</a>
+      <a href="/portal/promote" data-s="promote">{{ icon("star") }} {{ portal_t.promote }}</a>
+      <a href="/portal/projects" data-s="projects" data-developer hidden>{{ icon("building2") }} {{ portal_t.projects }}</a>
+      <a href="/portal/team" data-s="team" data-admin>{{ icon("users") }} {{ portal_t.team }}</a>
+      <a href="/portal/integrations" data-s="integrations" data-admin>{{ icon("plug") }} {{ portal_t.integrations }}</a>
+      <a href="/portal/verification" data-s="verification">{{ icon("verified") }} {{ portal_t.verification }}</a>
+      <a href="/portal/billing" data-s="billing" data-admin>{{ icon("card") }} {{ portal_t.billing }}</a>
+      <a href="/portal/profile" data-s="profile">{{ icon("settings") }} {{ portal_t.profile }}</a>
+    </div>
+    <div data-nonbusiness><h5>{{ _("Publish") }}</h5><a href="/portal/business" data-s="business">{{ icon("plus") }} {{ portal_t.business }}</a></div>
+    <h5></h5><a href="/api/method/web_logout" data-logout>{{ icon("logout") }} {{ _("Sign out") }}</a>
+  </nav>
+  <section class="mp-main" id="mp-portal" data-section="{{ section }}" aria-live="polite"><p class="mp-muted">{{ _("Loading…") }}</p></section>
+</div>
+{% endblock %}
+{% block mp_script %}
+<script>window.MP_PORTAL = {{ {"section": section, "T": portal_t, "memberships": memberships} | tojson }};</script>
+<script src="/assets/thinknxg_estate_marketplace/js/portal.js"></script>
+{% endblock %}
