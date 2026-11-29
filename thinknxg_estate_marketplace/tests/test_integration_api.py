@@ -29,8 +29,11 @@ def call(endpoint, creds, body, nonce=None, secret=None, timestamp=None, key=Non
 	frappe.local.request = Request(env)
 	frappe.local.request_ip = "203.0.113.10"
 	frappe.local.response = frappe._dict()
-	out = getattr(erp, endpoint)()
+	returned = getattr(erp, endpoint)()
 	status = frappe.local.response.get("http_status_code", 200)
+	out = {k: v for k, v in frappe.local.response.items() if k in ("error", "api_version", "replayed")}
+	if returned is not None:
+		out["message"] = returned
 	frappe.set_user("Administrator")
 	return status, out
 

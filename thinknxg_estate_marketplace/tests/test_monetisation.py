@@ -13,7 +13,7 @@ from werkzeug.test import EnvironBuilder
 from werkzeug.wrappers import Request
 
 from thinknxg_estate_marketplace.services import (
-	entitlements, listings, orders, payments, promotions, subscriptions,
+	entitlements, orders, payments, promotions, subscriptions,
 )
 from thinknxg_estate_marketplace.services.payments import razorpay as rzp
 from thinknxg_estate_marketplace.services.payments import stripe as stp
