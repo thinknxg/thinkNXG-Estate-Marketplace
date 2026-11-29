@@ -1,0 +1,65 @@
+{
+ "steps": [
+  [
+   "home",
+   "pass",
+   ""
+  ],
+  [
+   "autocomplete and search",
+   "pass",
+   ""
+  ],
+  [
+   "filters and sort",
+   "pass",
+   ""
+  ],
+  [
+   "list and map views",
+   "pass",
+   ""
+  ],
+  [
+   "listing detail and gallery",
+   "pass",
+   ""
+  ],
+  [
+   "enquiry",
+   "pass",
+   ""
+  ],
+  [
+   "viewing request",
+   "pass",
+   ""
+  ],
+  [
+   "compare",
+   "pass",
+   ""
+  ],
+  [
+   "content pages",
+   "pass",
+   ""
+  ],
+  [
+   "Arabic RTL",
+   "pass",
+   ""
+  ],
+  [
+   "mobile",
+   "pass",
+   ""
+  ],
+  [
+   "portal",
+   "pass",
+   ""
+  ]
+ ],
+ "js_errors": []
+}

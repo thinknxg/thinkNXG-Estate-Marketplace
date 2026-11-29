@@ -1,0 +1,41 @@
+# Release notes
+
+## 1.0.0 — first release (branch version-16)
+
+### Marketplace
+* Public portal: home, buy, rent, commercial, new projects, agents, agencies, developers, pricing, list your
+  property, about, contact, register; listing, project and publisher pages; comparison.
+* Search with location hierarchy, 30+ filters, grid/list/map, sorting, autocomplete, similar and recommended
+  listings, recently viewed, saved properties, saved searches with email/WhatsApp alerts.
+* SEO: clean URLs, titles, descriptions, Open Graph, canonical, JSON-LD (RealEstateListing, RealEstateAgent/Organization,
+  BreadcrumbList), XML sitemap, robots rules, 410 for expired listings, noindex for private and thin pages.
+* English and Arabic with RTL layout; gettext catalogues (`locale/`).
+
+### Portals
+* Buyer/tenant, owner, agent, agency, developer and thinkNXG ERP customer sections in one portal, driven by
+  account type, member role and plan.
+
+### Integration
+* Signed, idempotent, rate-limited ERP API v1 with sync logs and usage analytics.
+* `thinknxg_estate_connector` app for thinkNXG Estate ERP: Property/Unit publishing (single and bulk),
+  auto-sync, featuring, status feedback, lead intake into RE Lead (webhook and pull).
+
+### Monetisation
+* Plans, entitlements, quotas, trials, renewals, grace, downgrades; featured credits ledger; 11 promotion
+  placements; coupons; tax rules; invoices; Stripe, Razorpay and manual payments; optional thinkNXG ERP
+  Sales Invoice posting.
+
+### Administration and trust
+* Moderation, verification with private documents, reports with auto-suspend, duplicate/photo/scam/price
+  signals, account controls, logs, five reports, workspace.
+
+### Known limitations
+* Renewals are paid through a payment link (no stored cards / automatic charging).
+* Plan upgrades are charged at the full price of the new plan (no proration).
+* Push notifications to mobile devices are not included (email, WhatsApp, SMS and in-app are).
+* The default search backend is SQL; an external search engine can be plugged in but none is bundled.
+* Seeded exchange rates, prices and tax rules are starting values to review, not live data; exchange rates
+  are maintained manually in settings.
+* Arabic covers the public site, portal labels, statuses and messages (≈760 strings); a few staff-only
+  Desk messages remain in English. Publisher content appears as entered.
+* The connector is shipped in `connector/` of this repository rather than as its own repository.

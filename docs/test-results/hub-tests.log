@@ -1,0 +1,127 @@
+Starting test run with parameters: site=hub.test, app=thinknxg_estate_marketplace, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/work/frappe-bench/logs/frappe.testing.log
+
+Running 65 integration tests for thinknxg_estate_marketplace
+
+thinknxg_estate_marketplace.tests.test_monetisation.TestCredits
+    ✔  test_cannot_promote_others_or_unpublished  (2.31s)
+    ✔  test_promotion_expiry_clears_featured_level
+    ✔  test_spend_and_insufficient
+    ✔  test_unspent_plan_credits_expire_fifo
+
+thinknxg_estate_marketplace.tests.test_monetisation.TestLifecycle
+    ✔  test_cancel_at_period_end
+    ✔  test_paying_renewal_extends_period
+    ✔  test_trial_is_granted_once
+    ✔  test_unpaid_renewal_goes_to_grace_then_free
+
+thinknxg_estate_marketplace.tests.test_monetisation.TestOrders
+    ✔  test_audience_restriction
+    ✔  test_country_price_takes_precedence
+    ✔  test_credit_pack_order
+    ✔  test_mark_paid_activates_once_and_invoices
+    ✔  test_plan_order_tax_and_coupon
+
+thinknxg_estate_marketplace.tests.test_monetisation.TestPaymentProviders
+    ✔  test_manual_confirmation_by_finance
+    ✔  test_minor_units
+    ✔  test_razorpay_confirm_checks_signature
+    ✔  test_stripe_checkout_and_webhook_fulfil
+    ✔  test_stripe_signature
+    ✔  test_stripe_webhook_bad_signature
+    ✔  test_zero_total_order_is_paid_immediately
+
+thinknxg_estate_marketplace.tests.test_integration_api.TestERPAuth
+    ✔  test_bad_signature_and_stale_timestamp_rejected
+    ✔  test_free_plan_cannot_connect_or_publish
+    ✔  test_handshake_activates_and_reports_entitlements
+    ✔  test_revoked_installation_refused
+    ✔  test_secrets_are_encrypted_and_not_listed
+
+thinknxg_estate_marketplace.tests.test_integration_api.TestERPPublishing
+    ✔  test_bulk_upsert_needs_plan_feature_and_isolates_failures
+    ✔  test_cannot_touch_another_installations_listing
+    ✔  test_feature_with_credits
+    ✔  test_invalid_payload_returns_422
+    ✔  test_nonce_replay_returns_first_response
+    ✔  test_quota_exceeded_returns_402_and_keeps_draft
+    ✔  test_status_endpoint
+    ✔  test_sync_log_and_usage_recorded
+    ✔  test_unavailable_property_comes_off_the_website
+    ✔  test_unpublish_endpoint_and_missing_source
+    ✔  test_upsert_is_idempotent_and_updates_in_place
+
+thinknxg_estate_marketplace.tests.test_integration_api.TestLeadDelivery
+    ✔  test_failed_delivery_backs_off_then_dies
+    ✔  test_pull_and_ack
+    ✔  test_webhook_is_signed_and_marks_lead_synced
+
+thinknxg_estate_marketplace.tests.test_marketplace.TestAccounts
+    ✔  test_admin_override_and_block
+    ✔  test_new_account_starts_on_free_plan
+    ✔  test_require_member_rejects_other_accounts
+
+thinknxg_estate_marketplace.tests.test_marketplace.TestInstall
+    ✔  test_location_paths_skip_states
+    ✔  test_seed_data
+
+thinknxg_estate_marketplace.tests.test_marketplace.TestLeads
+    ✔  test_enquiry_and_viewing_request
+    ✔  test_free_plan_masks_contact_details
+    ✔  test_honeypot_and_closed_listing
+
+thinknxg_estate_marketplace.tests.test_marketplace.TestListings
+    ✔  test_downgrade_unpublishes_over_quota
+    ✔  test_expiry_and_renewal
+    ✔  test_free_plan_quota_enforced
+    ✔  test_moderation_flow
+    ✔  test_normalisation_and_route
+    ✔  test_status_cannot_be_edited_directly
+    ✔  test_suspending_account_hides_listings
+    ✔  test_trusted_accounts_skip_moderation
+
+thinknxg_estate_marketplace.tests.test_marketplace.TestPortalIsolation
+    ✔  test_portal_apis_never_cross_accounts
+       ▸  /home/frappe/work/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
+       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
+       ▸  
+       ▸    deprecation_warning(
+    ✔  test_portal_writes_only_whitelisted_fields
+
+thinknxg_estate_marketplace.tests.test_marketplace.TestSearch
+    ✔  test_autocomplete
+    ✔  test_featured_listing_ranks_first
+    ✔  test_filters_location_subtree_price_and_privacy
+
+thinknxg_estate_marketplace.tests.test_marketplace.TestTrust
+    ✔  test_duplicate_detection_across_publishers
+    ✔  test_quality_fingerprint_stable
+    ✔  test_reports_auto_suspend
+    ✔  test_scam_phrase_flags_listing
+    ✔  test_verification_badge_only_after_approval
+
+
+----------------------------------------------------------------------
+Ran 65 tests in 24.462s
+
+OK
+
+Running 6 unspecified-category tests for thinknxg_estate_marketplace
+
+thinknxg_estate_marketplace.tests.unit.test_pure.TestMinorUnits
+    ✔  test_rounding
+
+thinknxg_estate_marketplace.tests.unit.test_pure.TestSchemaDrift
+    ✔  test_connector
+    ✔  test_marketplace
+
+thinknxg_estate_marketplace.tests.unit.test_pure.TestSigningParity
+    ✔  test_files_identical
+    ✔  test_sign_and_verify
+    ✔  test_signed_headers_round_trip
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.045s
+
+OK

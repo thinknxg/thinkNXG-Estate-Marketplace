@@ -1,0 +1,19 @@
+Starting test run with parameters: site=erp.test, app=thinknxg_estate_connector, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/work/frappe-bench/logs/frappe.testing.log
+
+Running 7 integration tests for thinknxg_estate_connector
+
+thinknxg_estate_connector.tests.test_connector.TestConnectorIntake
+    ✔  test_bad_signature_is_refused
+    ✔  test_existing_contact_is_matched
+    ✔  test_lead_created_once
+    ✔  test_lead_without_contact_is_rejected
+    ✔  test_replayed_nonce_returns_first_response
+    ✔  test_stale_timestamp_is_refused
+    ✔  test_wrong_installation_is_refused
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.186s
+
+OK

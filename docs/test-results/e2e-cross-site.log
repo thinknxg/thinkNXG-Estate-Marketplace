@@ -1,0 +1,47 @@
+== 1. hub: create installation
+{"installation": "MPI-00098"}
+== 2a. erp: setup wizard
+{"setup": "already complete"}
+== 2. erp: configure connector, handshake
+{"connected": "Muscat Property Management Co.", "plan": "ERP Connect"}
+== 3. erp: create property and unit
+{"property": "PROP-2026-0001", "unit": "UNIT-00002", "annual_rent": 9600.0}
+== 4. erp: publish unit
+{"publication": "MPUB-00003", "status": "Published", "listing": "MP-0000099", "created": true, "warnings": [], "error": null}
+== 5. hub: listing
+{"listings": [{"name": "MP-0000099", "status": "Published", "is_public": 1, "price": 9600.0, "currency": "OMR", "source_key": "45f8d866-c9de-4071-a310-7f78284e12b5:Unit:UNIT-00002", "off_market_reason": "", "featured_level": 0, "title": "E2E Tower / E2E-UNIT-1", "route": "2-bed-apartment-for-rent-qurum-mp-0000099"}], "images": [{"image": "http://erp.test:8000/files/e2e-tower.jpg", "source_url": "http://erp.test:8000/files/e2e-tower.jpg", "processing_status": "Pending", "thumbnail": null}]}
+== 5b. hub: moderator approves if queued
+{"status": "Published", "suspicion": ""}
+== 6. hub: fetch photos from the ERP
+{"listings": [{"name": "MP-0000099", "status": "Published", "is_public": 1, "price": 9600.0, "currency": "OMR", "source_key": "45f8d866-c9de-4071-a310-7f78284e12b5:Unit:UNIT-00002", "off_market_reason": "", "featured_level": 0, "title": "E2E Tower / E2E-UNIT-1", "route": "2-bed-apartment-for-rent-qurum-mp-0000099"}], "images": [{"image": "/files/MP-0000083-1.jpg", "source_url": "http://erp.test:8000/files/e2e-tower.jpg", "processing_status": "Done", "thumbnail": "/files/MP-0000083-1-thumbnail.webp"}]}
+== 7. erp: change rent, sync
+{"annual_rent": 10200.0, "status": "Published", "changed": true, "listing": "MP-0000099"}
+== 8. hub: price updated, still one listing
+{"listings": [{"name": "MP-0000099", "status": "Published", "is_public": 1, "price": 10200.0, "currency": "OMR", "source_key": "45f8d866-c9de-4071-a310-7f78284e12b5:Unit:UNIT-00002", "off_market_reason": "", "featured_level": 0, "title": "E2E Tower / E2E-UNIT-1", "route": "2-bed-apartment-for-rent-qurum-mp-0000099"}], "images": [{"image": "/files/MP-0000083-1.jpg", "source_url": "http://erp.test:8000/files/e2e-tower.jpg", "processing_status": "Done", "thumbnail": "/files/MP-0000083-1-thumbnail.webp"}]}
+== 9. erp: publish again (no duplicate)
+{"publication": "MPUB-00003", "status": "Published", "listing": "MP-0000099", "created": false, "warnings": [], "error": null}
+{"listings": [{"name": "MP-0000099", "status": "Published", "is_public": 1, "price": 10200.0, "currency": "OMR", "source_key": "45f8d866-c9de-4071-a310-7f78284e12b5:Unit:UNIT-00002", "off_market_reason": "", "featured_level": 0, "title": "E2E Tower / E2E-UNIT-1", "route": "2-bed-apartment-for-rent-qurum-mp-0000099"}], "images": [{"image": "/files/MP-0000083-1.jpg", "source_url": "http://erp.test:8000/files/e2e-tower.jpg", "processing_status": "Done", "thumbnail": "/files/MP-0000083-1-thumbnail.webp"}]}
+== 10. erp: feature with credits
+{"featured_level": 1, "credits_left": 7}
+== 11. hub: visitor enquiry
+{"lead": "MPLD-2026-000102", "erp_sync_status": "Pending"}
+== 12. hub: deliver lead webhook
+{"processed": 7}
+{"lead": {"name": "MPLD-2026-000102", "erp_sync_status": "Synced", "erp_reference": "RELD-2026-00004"}, "deliveries": [{"status": "Delivered", "attempts": 1, "last_response_code": 200, "last_error": null}]}
+== 13. erp: RE Lead created
+{"links": [{"lead_uid": "07180829-46fa-4939-80c8-4b3f3a216418", "re_lead": "RELD-2026-00004", "matched_existing": 1}, {"lead_uid": "732ec8de-41cc-4c15-bfec-824b48d73d66", "re_lead": "RELD-2026-00004", "matched_existing": 1}, {"lead_uid": "419e83fa-dd53-4ddd-b693-2d59149cff25", "re_lead": "RELD-2026-00004", "matched_existing": 0}], "re_leads": [{"name": "RELD-2026-00004", "full_name": "Huda Al Kindi", "mobile": "+96899123456", "email": "huda.e2e@example.com", "unit_of_interest": "UNIT-00002", "source": "thinkNXG Marketplace", "marketplace_lead_uid": "07180829-46fa-4939-80c8-4b3f3a216418"}]}
+== 14. hub: redeliver same lead
+{"result": "Delivered"}
+{"links": [{"lead_uid": "07180829-46fa-4939-80c8-4b3f3a216418", "re_lead": "RELD-2026-00004", "matched_existing": 1}, {"lead_uid": "732ec8de-41cc-4c15-bfec-824b48d73d66", "re_lead": "RELD-2026-00004", "matched_existing": 1}, {"lead_uid": "419e83fa-dd53-4ddd-b693-2d59149cff25", "re_lead": "RELD-2026-00004", "matched_existing": 0}], "re_leads": [{"name": "RELD-2026-00004", "full_name": "Huda Al Kindi", "mobile": "+96899123456", "email": "huda.e2e@example.com", "unit_of_interest": "UNIT-00002", "source": "thinkNXG Marketplace", "marketplace_lead_uid": "07180829-46fa-4939-80c8-4b3f3a216418"}]}
+== 15. pull mode: new lead, erp pulls
+{"lead": "MPLD-2026-000104", "erp_sync_status": "Pending"}
+{"pulled": 1}
+{"lead": {"name": "MPLD-2026-000104", "erp_sync_status": "Synced", "erp_reference": "RELD-2026-00004"}, "deliveries": []}
+{"links": [{"lead_uid": "7c84fa2c-5346-439d-959f-56fcfb98b6ef", "re_lead": "RELD-2026-00004", "matched_existing": 1}, {"lead_uid": "07180829-46fa-4939-80c8-4b3f3a216418", "re_lead": "RELD-2026-00004", "matched_existing": 1}, {"lead_uid": "732ec8de-41cc-4c15-bfec-824b48d73d66", "re_lead": "RELD-2026-00004", "matched_existing": 1}, {"lead_uid": "419e83fa-dd53-4ddd-b693-2d59149cff25", "re_lead": "RELD-2026-00004", "matched_existing": 0}], "re_leads": [{"name": "RELD-2026-00004", "full_name": "Huda Al Kindi", "mobile": "+96899123456", "email": "huda.e2e@example.com", "unit_of_interest": "UNIT-00002", "source": "thinkNXG Marketplace", "marketplace_lead_uid": "7c84fa2c-5346-439d-959f-56fcfb98b6ef"}]}
+== 16. erp: unit occupied -> off market
+{"status": "Archived", "is_public": 0}
+{"listings": [{"name": "MP-0000099", "status": "Archived", "is_public": 0, "price": 10200.0, "currency": "OMR", "source_key": "45f8d866-c9de-4071-a310-7f78284e12b5:Unit:UNIT-00002", "off_market_reason": "Rented", "featured_level": 1, "title": "E2E Tower / E2E-UNIT-1", "route": "2-bed-apartment-for-rent-qurum-mp-0000099"}], "images": [{"image": "/files/MP-0000083-1.jpg", "source_url": "http://erp.test:8000/files/e2e-tower.jpg", "processing_status": "Done", "thumbnail": "/files/MP-0000083-1-thumbnail.webp"}]}
+== 17. erp: publications
+[{"name": "MPUB-00003", "status": "Unpublished", "marketplace_listing": "MP-0000099", "marketplace_status": "Archived", "featured_level": 1, "last_error": null, "warnings": null}]
+== 18. hub: sync log
+[{"operation": "Handshake", "status": "Success", "http_status": 200}, {"operation": "Upsert", "status": "Success", "http_status": 200}, {"operation": "Upsert", "status": "Success", "http_status": 200}, {"operation": "Feature", "status": "Success", "http_status": 200}, {"operation": "Pull Leads", "status": "Success", "http_status": 200}, {"operation": "Ack Leads", "status": "Success", "http_status": 200}, {"operation": "Upsert", "status": "Success", "http_status": 200}]
