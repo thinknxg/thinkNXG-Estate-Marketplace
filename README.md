@@ -11,7 +11,7 @@ and marketplace leads flow back into their Estate CRM.
 |---|---|
 | App name | `thinknxg_estate_marketplace` |
 | Requires | thinkNXG Framework 16, thinkNXG ERP 16 (Python 3.14, MariaDB 10.6+, Redis, Node 24) |
-| Companion app | `thinknxg_estate_connector` (in [`connector/`](connector/)) — installed on the thinkNXG Estate ERP site |
+| ERP side | Built into [thinkNXG Estate](https://github.com/thinknxg/thinkNXG-Estate) (`version-16`) as the *Estate Marketplace* module — nothing extra to install on the ERP site |
 | Licence | MIT |
 
 ![Home](docs/screenshots/01-home.jpg)
@@ -68,7 +68,7 @@ bench --site SITE execute thinknxg_estate_marketplace.setup.demo.load
 bench --site SITE execute thinknxg_estate_marketplace.setup.demo.remove
 ```
 
-On the thinkNXG Estate ERP site, install the connector — see [docs/INTEGRATION.md](docs/INTEGRATION.md).
+On the thinkNXG Estate ERP site there is nothing extra to install: open **Marketplace Connector Settings** and connect — see [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
 ## Documentation
 
@@ -90,8 +90,8 @@ On the thinkNXG Estate ERP site, install the connector — see [docs/INTEGRATION
 ## Tests
 
 ```bash
-bench --site TEST_SITE run-tests --app thinknxg_estate_marketplace      # 65 integration + 6 unit
-bench --site ERP_TEST_SITE run-tests --app thinknxg_estate_connector    # 7 connector tests
+bench --site TEST_SITE run-tests --app thinknxg_estate_marketplace      # 65 integration + 5 unit
+bench --site ERP_TEST_SITE run-tests --app thinknxg_estate --module thinknxg_estate.tests.test_marketplace_connector
 ```
 
 Cross-site end-to-end and browser walkthroughs: [docs/TESTING.md](docs/TESTING.md).
@@ -100,8 +100,8 @@ Cross-site end-to-end and browser walkthroughs: [docs/TESTING.md](docs/TESTING.m
 
 thinkNXG Estate is the operational property-management ERP; this app is the discovery, advertising,
 publishing and lead-generation platform. They are separate products joined by the publishing API.
-This app does not depend on, import from or modify thinkNXG Estate; the connector adds its own DocTypes
-and three Custom Fields on `RE Lead` only.
+This app does not depend on or import from thinkNXG Estate. The ERP half — publishing Properties and Units
+and receiving leads into RE Lead — is the *Estate Marketplace* module of thinkNXG Estate itself.
 
 ---
 thinkNXG · [thinknxg.com](https://thinknxg.com) · sales@kreatao.com

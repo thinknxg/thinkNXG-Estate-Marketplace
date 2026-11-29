@@ -1,0 +1,215 @@
+Starting test run with parameters: site=erp.test, app=thinknxg_estate, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
+View detailed logs (using --verbose): /home/frappe/work/frappe-bench/logs/frappe.testing.log
+
+Running 139 integration tests for thinknxg_estate
+
+thinknxg_estate.tests.test_estate_integration.TestCompatibilityAndCRM
+    ✔  test_commission_plans
+    ✔  test_lead_needs_mobile_or_email
+    ✔  test_legacy_api_paths_resolve_to_whitelisted_functions
+    ✔  test_voice_command_handlers_resolve
+
+thinknxg_estate.tests.test_estate_integration.TestLeasingLifecycle
+    ✔  test_cancel_releases_unit_and_cancels_open_installments  (2.04s)
+    ✔  test_pdc_submit_creates_payment_entry
+    ✔  test_second_draft_on_same_unit_is_blocked
+    ✔  test_submit_creates_schedule_deposit_and_occupies_unit
+    ✔  test_submitting_a_lease_unpublishes_the_unit_listing
+
+thinknxg_estate.tests.test_estate_integration.TestPortalToCRM
+    ✔  test_email_only_portal_visitor_reaches_crm
+    ✔  test_guest_enquiry_without_contact_is_refused
+    ✔  test_guest_unit_enquiry_keeps_contact_and_creates_lead
+    ✔  test_legacy_inquiry_endpoint_also_creates_lead
+    ✔  test_listing_inquiry_creates_lead
+
+thinknxg_estate.tests.test_estate_integration.TestTenantSecurity
+    ✔  test_access_code_login_stores_only_a_token_hash
+    ✔  test_access_code_portal_is_off_by_default
+    ✔  test_tenant_cannot_record_own_payment
+    ✔  test_tenant_cannot_run_finance_actions_on_own_documents
+       ▸  /home/frappe/work/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
+       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
+       ▸  
+       ▸    deprecation_warning(
+    ✔  test_tenant_only_sees_own_leases
+    ✔  test_tenant_termination_is_a_request_by_default
+    ✔  test_website_users_cannot_call_staff_apis
+
+thinknxg_estate.tests.test_marketplace_connector.TestConnectorIntake
+    ✔  test_bad_signature_is_refused
+    ✔  test_existing_contact_is_matched
+    ✔  test_lead_created_once
+    ✔  test_lead_without_contact_is_rejected
+    ✔  test_replayed_nonce_returns_first_response
+    ✔  test_stale_timestamp_is_refused
+    ✔  test_wrong_installation_is_refused
+
+thinknxg_estate.tests.test_marketplace_connector.TestSigningVector
+    ✔  test_matches_marketplace
+
+thinknxg_estate.tests.test_tenant_self_service.TestTenantSelfService
+    =  test_download_rejects_foreign_records
+    =  test_files_allow_list_excludes_other_tenants
+    =  test_foreign_lease_parameter_is_denied
+    =  test_guest_is_rejected
+    =  test_invoice_ownership
+    =  test_no_client_side_payment_endpoint
+    =  test_service_request_isolation
+    =  test_summary_adds_up
+
+thinknxg_estate.tests.test_portal_themes.TestPortalThemes
+    ✔  test_admin_api_blocked_for_guests
+    ✔  test_bad_colour_and_unreadable_contrast_rejected
+    ✔  test_css_for_emits_variables_and_layout_attrs
+    ✔  test_custom_css_is_sanitised
+    ✔  test_defaults_seeded_and_one_live
+    ✔  test_duplicate_is_a_draft
+    ✔  test_empty_field_falls_back_to_template
+    ✔  test_new_theme_takes_template_values_and_default_sections
+    ✔  test_preview_only_for_admins
+    ✔  test_publish_revert_and_live_cannot_be_deleted
+    ✔  test_sections_hero_first_and_deduped
+    ✔  test_unsafe_link_rejected
+
+thinknxg_estate.tests.test_translations.TestArabic
+    ✔  test_console_is_right_to_left_in_arabic
+    ✔  test_every_string_has_arabic
+    ✔  test_placeholders_and_markup_survive
+    ✔  test_runtime_lookup
+
+thinknxg_estate.tests.test_shared_ai.TestNamingCounters
+    ✔  test_counter_moves_past_numbers_in_use
+    ✔  test_never_moves_backwards
+
+thinknxg_estate.tests.test_shared_ai.TestProviderCalls
+    ✔  test_chat_on_gemini_keeps_thought_signatures
+    ✔  test_chat_on_openai_sends_no_gemini_fields
+    ✔  test_voice_crm_off_when_disabled
+    ✔  test_voice_crm_on_gemini_logs_usage
+
+thinknxg_estate.tests.test_shared_ai.TestProviderConfig
+    ✔  test_custom_provider_needs_an_endpoint
+    ✔  test_no_provider_means_no_ai
+    ✔  test_one_key_serves_both_features
+
+thinknxg_estate.tests.test_shared_ai.TestProviderHttp
+    ✔  test_media_download_keeps_bytes
+    ✔  test_whatsapp_send_reaches_the_cloud_api
+
+thinknxg_estate.tests.test_shared_ai.TestSharedBudget
+    ✔  test_chat_spend_stops_the_voice_crm_and_the_reverse
+    ✔  test_token_cost_uses_shared_prices
+
+thinknxg_estate.tests.test_shared_ai.TestSpeechKey
+    ✔  test_anthropic_key_is_never_sent_to_whisper
+    ✔  test_openai_key_is_reused_for_whisper
+
+thinknxg_estate.tests.test_shared_ai.TestUpgradePatch
+    ✔  test_ai_settings_wins_when_both_have_keys
+    ✔  test_chat_key_moves_to_ai_settings
+
+thinknxg_estate.tests.test_public_site.TestListingSync
+    ✔  test_listing_needs_unit_or_property
+    ✔  test_manual_publish_sets_website_flag
+    ✔  test_property_with_units_cannot_be_listed_whole
+    ✔  test_same_title_gets_unique_name_and_route
+    ✔  test_unit_needs_website_flag
+    ✔  test_whole_property_gets_its_own_listing
+
+thinknxg_estate.tests.test_public_site.TestRedesignedSearch
+    ✔  test_amenity_filter_needs_all_selected
+    ✔  test_facet_refresh_follows_the_property
+    ✔  test_filters_facets_and_bounds
+    ✔  test_language_switch_accepts_only_supported_languages
+    ✔  test_results_html_and_chips
+    ✔  test_saved_search_keeps_full_params
+    ✔  test_suggest_and_parse_args
+
+thinknxg_estate.tests.test_public_site.TestRedirect
+    ✔  test_old_listings_url_redirects
+
+thinknxg_estate.tests.test_public_site.TestSearchAndMap
+    ✔  test_compare_keeps_order_and_caps_at_three
+    ✔  test_map_points_follow_search_filters
+    ✔  test_search_returns_coordinates_and_hides_unpublished
+
+thinknxg_estate.tests.test_public_site.TestVisitor
+    ✔  test_guest_cannot_save
+    ✔  test_save_search_needs_a_filter
+    ✔  test_saved_search_alert_uses_listings
+    ✔  test_standard_signup_user_gets_a_lead_on_first_use
+    ✔  test_viewing_request_for_whole_property
+    ✔  test_wishlist_by_listing_for_whole_property
+
+thinknxg_estate.tests.test_estate_portal_crm.TestCRMMatchingAndOwnership
+    ✔  test_matching_scores_and_explains
+    ✔  test_occupied_unit_matches_when_lease_ends_before_move_in
+    ✔  test_qualifying_a_lead_records_recommendations
+    ✔  test_sales_agents_see_only_their_leads
+
+thinknxg_estate.tests.test_estate_portal_crm.TestCommunications
+    ✔  test_inside_window_or_with_template_is_queued
+    ✔  test_lead_timeline_collects_enquiries_messages_and_notes
+    ✔  test_outside_window_without_template_is_skipped_with_reason
+
+thinknxg_estate.tests.test_estate_portal_crm.TestDashboard
+    ✔  test_overview_kpis_follow_records_and_filters
+
+thinknxg_estate.tests.test_estate_portal_crm.TestListingViewing
+    ✔  test_search_filters_and_sort
+    ✔  test_viewing_needs_a_valid_future_slot
+    ✔  test_viewing_request_creates_visit_booking_for_crm_lead
+
+thinknxg_estate.tests.test_estate_portal_crm.TestOwnerPortal
+    ✔  test_owner_sees_only_own_portfolio
+    ✔  test_statement_of_another_owner_is_refused
+    ✔  test_tenant_and_staff_are_not_owners
+
+thinknxg_estate.tests.test_estate_portal_crm.TestReports
+    ✔  test_financial_reports_match_source_records
+
+thinknxg_estate.tests.test_estate_portal_crm.TestRoleMatrix
+    ✔  test_broker_follows_ownership_and_is_kept_out_of_the_console
+    ✔  test_owner_statement_is_readable_by_finance_roles
+    ✔  test_receptionist_captures_leads_but_has_no_console_or_finance
+    ✔  test_sales_agent_can_match_but_not_use_console
+    ✔  test_technician_updates_jobs_but_cannot_submit_or_see_leases
+
+thinknxg_estate.tests.test_lease_termination_settlement.TestLeaseTerminationSettlement
+    ✔  test_charge_validation
+    ✔  test_context_is_read_from_the_lease_record
+    ✔  test_context_rejects_terminated_and_inconsistent_leases
+    ✔  test_context_rejects_wrong_property_unit_or_lease
+    ✔  test_context_requires_write_permission
+    ✔  test_deposit_refund_pays_out_the_balance_only
+    ✔  test_different_posting_date
+       ▸  /home/frappe/work/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
+       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
+       ▸  
+       ▸    deprecation_warning(
+    ✔  test_duplicate_submission_is_refused
+    ✔  test_early_termination_deposit_refund_with_charges_payable
+    ✔  test_failed_accounting_leaves_no_partial_termination
+    ✔  test_final_period_is_prorated_with_a_credit_note
+    ✔  test_historical_terminated_lease_is_untouched
+    ✔  test_no_security_deposit
+    ✔  test_outstanding_counts_invoiced_and_partially_paid_balances
+    ✔  test_posting_date_is_mandatory
+    ✔  test_posting_date_outside_fiscal_year_refused
+    ✔  test_rent_exceeds_deposit_is_receivable
+    ✔  test_rent_invoiced_beyond_end_date_is_credited_automatically
+    ✔  test_reversal_restores_the_lease_and_cancels_entries
+    ✔  test_settlement_uses_deposit_balance_not_original_amount
+    ✔  test_terminating_from_context_posts_entries_that_reference_the_lease
+    ✔  test_three_dates_stay_separate
+    ✔  test_token_required_and_stale_calculation_refused
+    =  test_vat_applicable_and_not_applicable
+    ✔  test_vat_without_configuration_is_refused
+    ✔  test_zero_settlement_creates_no_cash_entry
+
+
+----------------------------------------------------------------------
+Ran 139 tests in 18.194s
+
+OK (skipped=9)

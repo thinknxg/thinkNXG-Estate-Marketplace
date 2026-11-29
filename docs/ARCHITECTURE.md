@@ -31,7 +31,8 @@ It is an operational property-management ERP for a single operator (or a small g
 | Roles | Estate roles untouched. The marketplace adds Marketplace Manager / Moderator / Finance / Support / Member. |
 
 Nothing in the source repository was modified. The marketplace app has no import dependency on
-`thinknxg_estate`; only the connector (installed next to Estate on the ERP site) references Estate DocTypes.
+`thinknxg_estate`; the ERP half is the *Estate Marketplace* module inside thinkNXG Estate, which works with
+Estate's own DocTypes.
 
 ### What was missing for a marketplace
 
@@ -46,14 +47,14 @@ SEO at scale and an RTL/Arabic public site. These were built new.
  thinkNXG Estate ERP site                                  Marketplace site
  ┌───────────────────────────────┐   signed HTTPS (v1)    ┌────────────────────────────────────┐
  │ thinknxg_estate (unchanged)   │ ─────────────────────▶ │ thinknxg_estate_marketplace         │
- │ thinknxg_estate_connector     │  publish / unpublish   │  ERP Installation ─▶ Listing        │
+ │  └ Estate Marketplace module  │  publish / unpublish   │  ERP Installation ─▶ Listing        │
  │  · Publication per Unit/Prop  │  feature / status      │  moderation · search · SEO          │
  │  · Lead Link (idempotency)    │ ◀───────────────────── │  Lead ─▶ Webhook Delivery (outbox)  │
  │  · RE Lead (+3 custom fields) │  lead.created webhook  │  pull_leads / ack_leads fallback    │
  └───────────────────────────────┘   or pull + ack        └────────────────────────────────────┘
 ```
 
-## 3. Modules and DocTypes (51 + 6 in the connector)
+## 3. Modules and DocTypes (51 here, plus 6 in Estate's marketplace module)
 
 | Module | DocTypes |
 |---|---|

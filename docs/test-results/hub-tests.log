@@ -4,7 +4,7 @@ View detailed logs (using --verbose): /home/frappe/work/frappe-bench/logs/frappe
 Running 65 integration tests for thinknxg_estate_marketplace
 
 thinknxg_estate_marketplace.tests.test_monetisation.TestCredits
-    ✔  test_cannot_promote_others_or_unpublished  (2.31s)
+    ✔  test_cannot_promote_others_or_unpublished  (2.36s)
     ✔  test_promotion_expiry_clears_featured_level
     ✔  test_spend_and_insufficient
     ✔  test_unspent_plan_credits_expire_fifo
@@ -102,26 +102,25 @@ thinknxg_estate_marketplace.tests.test_marketplace.TestTrust
 
 
 ----------------------------------------------------------------------
-Ran 65 tests in 24.462s
+Ran 65 tests in 23.775s
 
 OK
 
-Running 6 unspecified-category tests for thinknxg_estate_marketplace
+Running 5 unspecified-category tests for thinknxg_estate_marketplace
 
 thinknxg_estate_marketplace.tests.unit.test_pure.TestMinorUnits
     ✔  test_rounding
 
 thinknxg_estate_marketplace.tests.unit.test_pure.TestSchemaDrift
-    ✔  test_connector
     ✔  test_marketplace
 
-thinknxg_estate_marketplace.tests.unit.test_pure.TestSigningParity
-    ✔  test_files_identical
+thinknxg_estate_marketplace.tests.unit.test_pure.TestSigning
+    ✔  test_shared_vector
     ✔  test_sign_and_verify
     ✔  test_signed_headers_round_trip
 
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.045s
+Ran 5 tests in 0.016s
 
 OK

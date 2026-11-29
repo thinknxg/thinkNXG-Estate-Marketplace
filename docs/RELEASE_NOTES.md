@@ -17,7 +17,7 @@
 
 ### Integration
 * Signed, idempotent, rate-limited ERP API v1 with sync logs and usage analytics.
-* `thinknxg_estate_connector` app for thinkNXG Estate ERP: Property/Unit publishing (single and bulk),
+* ERP side built into thinkNXG Estate (*Estate Marketplace* module): Property/Unit publishing (single and bulk),
   auto-sync, featuring, status feedback, lead intake into RE Lead (webhook and pull).
 
 ### Monetisation
@@ -38,4 +38,3 @@
   are maintained manually in settings.
 * Arabic covers the public site, portal labels, statuses and messages (≈760 strings); a few staff-only
   Desk messages remain in English. Publisher content appears as entered.
-* The connector is shipped in `connector/` of this repository rather than as its own repository.

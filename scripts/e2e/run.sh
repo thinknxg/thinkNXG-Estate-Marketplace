@@ -1,5 +1,5 @@
 #!/bin/bash
-# Cross-site end-to-end test: a thinkNXG Estate ERP site (with the connector) and a marketplace hub
+# Cross-site end-to-end test: a thinkNXG Estate ERP site (Estate Marketplace module) and a marketplace hub
 # site, served by the same bench, talking over real HTTP with signed requests.
 #
 #   scripts/e2e/run.sh HUB_SITE ERP_SITE HUB_URL ERP_URL
@@ -9,7 +9,7 @@
 set -e
 HUB=${1:-market.test}; ERP=${2:-erp.test}; HUB_URL=${3:-http://market.test:8000}; ERP_URL=${4:-http://erp.test:8000}
 H=thinknxg_estate_marketplace.tests.e2e_hub
-E=thinknxg_estate_connector.tests.e2e_erp
+E=thinknxg_estate.tests.e2e_marketplace
 x() { bench --site "$1" execute "$2" ${3:+--args "$3"}; }
 echo "== 1. hub: create installation";            x $HUB $H.setup "['$ERP_URL']"
 echo "== 2a. erp: setup wizard";                  x $ERP $E.complete_setup

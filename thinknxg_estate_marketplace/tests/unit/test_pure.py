@@ -3,7 +3,6 @@
     cd apps/thinknxg_estate_marketplace && ../../env/bin/python -m unittest discover -s thinknxg_estate_marketplace/tests/unit -t .
 """
 
-import filecmp
 import importlib.util
 import json
 import os
@@ -20,13 +19,17 @@ def load(path, name):
 	return mod
 
 
-class TestSigningParity(unittest.TestCase):
-	"""The connector ships its own copy of the signing module; both sides must agree byte for byte."""
+# Same vector as thinkNXG Estate (thinknxg_estate/tests/test_marketplace_connector.py): if either side
+# changes how requests are signed, one of the two tests fails.
+VECTOR = ("vector-secret", "POST", "/api/method/x.y", 1700000000, "nonce-1", b'{"a":1}',
+          "c9e9ef8514665eba46bcc493b4c0788bd55cfafd55f1bd80f5983dcd94cc292f")
 
-	def test_files_identical(self):
-		hub = os.path.join(REPO, "thinknxg_estate_marketplace", "utils", "signing.py")
-		erp = os.path.join(REPO, "connector", "thinknxg_estate_connector", "signing.py")
-		self.assertTrue(filecmp.cmp(hub, erp, shallow=False), "connector/.../signing.py drifted from utils/signing.py")
+
+class TestSigning(unittest.TestCase):
+	def test_shared_vector(self):
+		s = load(os.path.join(REPO, "thinknxg_estate_marketplace", "utils", "signing.py"), "mp_signing0")
+		*args, expected = VECTOR
+		self.assertEqual(s.sign(*args), expected)
 
 	def test_sign_and_verify(self):
 		s = load(os.path.join(REPO, "thinknxg_estate_marketplace", "utils", "signing.py"), "mp_signing")
@@ -55,15 +58,9 @@ class TestSchemaDrift(unittest.TestCase):
 	def check(self, script, app_root):
 		gen = load(script, "gen_" + os.path.basename(app_root))
 		drift = []
-		scrub = getattr(gen, "scrub", None) or gen.hub.scrub
-		build = gen.build
+		scrub, build = gen.scrub, gen.build
 		for d in gen.DOCTYPES:
-			if hasattr(gen, "MODULES"):
-				module_folder = gen.MODULES[d["module"]]
-			else:  # connector: a single module
-				module_folder = gen.FOLDER
-				d = {**d, "module": gen.MODULE, "permissions": d.get("permissions", [])}
-			folder = os.path.join(app_root, gen.APP, module_folder, "doctype", scrub(d["name"]))
+			folder = os.path.join(app_root, gen.APP, gen.MODULES[d["module"]], "doctype", scrub(d["name"]))
 			path = os.path.join(folder, scrub(d["name"]) + ".json")
 			if not os.path.exists(path):
 				drift.append(f"missing {path}")
@@ -75,9 +72,6 @@ class TestSchemaDrift(unittest.TestCase):
 
 	def test_marketplace(self):
 		self.check(os.path.join(REPO, "scripts", "generate_doctypes.py"), REPO)
-
-	def test_connector(self):
-		self.check(os.path.join(REPO, "connector", "scripts", "generate_doctypes.py"), os.path.join(REPO, "connector"))
 
 
 class TestMinorUnits(unittest.TestCase):

@@ -50,22 +50,16 @@ bench --site SITE execute thinknxg_estate_marketplace.setup.demo.remove
 
 Demo records are tagged `[Demo]` and use `example.com` addresses. Do not load demo data on production.
 
-## Connector (thinkNXG Estate ERP site)
+## ERP side (thinkNXG Estate site)
 
-The connector is a second Frappe app kept in `connector/` of this repository. On the bench that hosts the
-thinkNXG Estate ERP site:
+Publishing is built into **thinkNXG Estate** (`version-16`) as the *Estate Marketplace* module, so there is no
+separate app to install. Update Estate as usual (`git pull`, `bench --site erp.example.com migrate`,
+`bench build --app thinknxg_estate`), then follow [INTEGRATION.md](INTEGRATION.md) to connect.
 
-```bash
-cd ~/frappe-bench
-git clone --branch version-16 https://github.com/thinknxg/thinkNXG-Estate-Marketplace.git ../estate-marketplace-src
-ln -s "$(realpath ../estate-marketplace-src/connector)" apps/thinknxg_estate_connector
-./env/bin/pip install -e apps/thinknxg_estate_connector
-echo thinknxg_estate_connector >> sites/apps.txt      # make sure the previous line ends with a newline
-bench --site erp.example.com install-app thinknxg_estate_connector
-bench build --app thinknxg_estate_connector
-```
-
-Then follow [INTEGRATION.md](INTEGRATION.md) to connect it.
+Sites that ran the earlier standalone `thinknxg_estate_connector` app: remove that app from the bench
+(`bench --site erp.example.com remove-from-installed-apps thinknxg_estate_connector`, delete it from
+`sites/apps.txt` and `apps/`) **without** `uninstall-app`, then migrate. The Estate patch
+`v1_4.adopt_marketplace_connector` moves its DocTypes, settings, publications and lead links into the module.
 
 ## Uninstall
 

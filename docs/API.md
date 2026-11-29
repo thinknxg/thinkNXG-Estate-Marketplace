@@ -6,7 +6,7 @@ Responses use Frappe's envelope: `{"message": …}`.
 ## 1. ERP publishing API — `v1`
 
 Base: `/api/method/thinknxg_estate_marketplace.api.v1.erp.<endpoint>` · `POST` · JSON body.
-Used by the connector app; any system that can sign requests may use it.
+Used by thinkNXG Estate's marketplace module; any system that can sign requests may use it.
 
 ### Authentication
 
@@ -22,7 +22,7 @@ canonical = METHOD + "\n" + PATH + "\n" + TIMESTAMP + "\n" + NONCE + "\n" + hex(
 ```
 
 `PATH` excludes host and query string. Reference implementation: `thinknxg_estate_marketplace/utils/signing.py`
-(the connector carries an identical copy; a unit test enforces parity).
+(thinkNXG Estate carries a copy; both apps test the same signature vector).
 
 Optional per-installation IP allow-list. Rate limit: *API Requests per Minute per Installation*
 (settings) and the plan's daily request quota.

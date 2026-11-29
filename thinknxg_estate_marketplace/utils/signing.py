@@ -1,4 +1,4 @@
-"""HMAC request signing shared by the marketplace hub and the ERP connector.
+"""HMAC request signing shared by the marketplace hub and thinkNXG Estate (thinknxg_estate/marketplace/signing.py).
 
     canonical = METHOD \\n PATH \\n TIMESTAMP \\n NONCE \\n SHA256_HEX(BODY)
     signature = HEX(HMAC_SHA256(secret, canonical))
@@ -10,7 +10,7 @@ Headers sent with every signed request:
     X-TNXG-Nonce          Idempotency key; a repeated key returns the first response
     X-TNXG-Signature      as above
 
-The connector app keeps a byte-for-byte copy of this module (tests compare them).
+thinkNXG Estate keeps a copy of this module; both apps test the same signature vector.
 """
 
 import hashlib

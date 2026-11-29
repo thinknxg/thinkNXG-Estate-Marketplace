@@ -48,7 +48,7 @@ ERP site URLs must be `https://` (`allow_http_erp_sites` in site_config for loca
 * Remote image download (ERP payloads) refuses private, loopback, link-local and reserved addresses,
   including after redirects (SSRF protection), with size and time limits
   (`allow_private_image_hosts` exists for local testing only).
-* The connector never sends `/private/` files.
+* thinkNXG Estate never sends `/private/` files to the marketplace.
 
 ## Web forms and abuse
 

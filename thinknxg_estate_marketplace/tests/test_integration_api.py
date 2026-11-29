@@ -64,7 +64,7 @@ class ERPCase(MarketplaceTestCase):
 		frappe.db.set_value("Marketplace Account", self.account, "is_trusted", 1)
 		self.creds = integrations.create_installation(self.account, "Test ERP", "https://erp.example.com")
 		status, out = call("handshake", self.creds, {"webhook_url": "https://erp.example.com/api/method/"
-		                                                            "thinknxg_estate_connector.api.receive"})
+		                                                            "thinknxg_estate.marketplace.api.receive"})
 		self.assertEqual(status, 200, out)
 		self.inst = frappe.get_doc("Marketplace ERP Installation", self.creds["installation"])
 
@@ -231,7 +231,7 @@ class TestLeadDelivery(ERPCase):
 
 		with patch("requests.post", fake_post):
 			self.assertEqual(webhooks_out.deliver(delivery.name), "Delivered")
-		path = "/api/method/thinknxg_estate_connector.api.receive"
+		path = "/api/method/thinknxg_estate.marketplace.api.receive"
 		self.assertTrue(signing.verify(self.creds["webhook_secret"], captured["headers"]["X-TNXG-Signature"], "POST",
 		                               path, captured["headers"]["X-TNXG-Timestamp"], captured["headers"]["X-TNXG-Nonce"],
 		                               captured["data"]))

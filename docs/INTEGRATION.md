@@ -1,5 +1,8 @@
 # thinkNXG Estate ERP integration
 
+The ERP side lives in thinkNXG Estate as the *Estate Marketplace* module (`thinknxg_estate/marketplace/`,
+DocTypes in `thinknxg_estate/estate_marketplace/`). "Connector" below means that module.
+
 Customers running **thinkNXG Estate ERP** publish their Units and Properties to the marketplace the way they
 would publish to a portal feed, and receive marketplace leads in their Estate CRM.
 
@@ -10,7 +13,8 @@ would publish to a portal feed, and receive marketplace leads in their Estate CR
 2. In the marketplace **portal → Integrations**, they create an *ERP installation* (label + ERP site URL,
    `https://` required). The portal shows the **installation ID, API key, API secret and webhook secret
    once**; secrets are stored encrypted and never shown again (use *Rotate credentials* to replace them).
-3. On the ERP site, the connector app is installed and its **Marketplace Connector Settings** filled in.
+3. On the ERP site (thinkNXG Estate, *Estate Marketplace* module — built in, nothing to install) the
+   **Marketplace Connector Settings** are filled in.
    *Test connection* performs a signed handshake: the installation becomes **Active**, the marketplace
    records the ERP webhook URL and returns the account's entitlements (shown in the settings).
 4. On a Property or Unit form: **Marketplace → Publish for rent / Publish for sale / Sync now / Feature /

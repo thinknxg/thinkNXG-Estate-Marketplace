@@ -15,13 +15,13 @@ roles, email templates and workspace items and adds the sitemap to robots rules,
 records you edited. Seed data (categories, plans, packages…) is inserted only on a site that has none, so
 deleted or edited seed records are never brought back.
 
-Update the connector on every ERP site the same way (`git pull` in the source clone, `migrate`, `build`).
+ERP sites get publishing updates with thinkNXG Estate itself (`git pull`, `migrate`, `build` of `thinknxg_estate`).
 The ERP API is versioned (module `api.v1`, `api_version` in every response); within v1, changes are additive (new optional fields), so an older
-connector keeps working with a newer marketplace.
+Estate keeps working with a newer marketplace.
 
 ## For developers
 
-* DocType JSON is generated: edit `scripts/generate_doctypes.py` (or `connector/scripts/generate_doctypes.py`),
+* DocType JSON is generated: edit `scripts/generate_doctypes.py`,
   run it, commit both the script and the JSON. The unit test `TestSchemaDrift` fails otherwise.
 * Translations: run `python3 scripts/extract_strings.py` after changing user-facing strings; it refreshes
   `locale/main.pot` and `locale/ar.po` (keeping existing translations). Add Arabic in

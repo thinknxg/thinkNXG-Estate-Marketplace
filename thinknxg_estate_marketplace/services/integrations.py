@@ -10,7 +10,7 @@ from frappe.utils import cint, cstr, now_datetime, nowdate
 from thinknxg_estate_marketplace.services import entitlements
 from thinknxg_estate_marketplace.utils import signing
 
-CONNECTOR_WEBHOOK_PATH = "/api/method/thinknxg_estate_connector.api.receive"
+CONNECTOR_WEBHOOK_PATH = "/api/method/thinknxg_estate.marketplace.api.receive"
 
 
 class AuthError(frappe.AuthenticationError):
