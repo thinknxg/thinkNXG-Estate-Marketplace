@@ -1,0 +1,294 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MPUB-{#####}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "publish",
+  "unit",
+  "property",
+  "title",
+  "transaction_type",
+  "auto_sync",
+  "cb_81",
+  "status",
+  "marketplace_listing",
+  "marketplace_url",
+  "marketplace_status",
+  "featured_level",
+  "expires_on",
+  "sb_overrides",
+  "title_override",
+  "price_override",
+  "currency",
+  "price_period",
+  "category_override",
+  "description_override",
+  "sb_sync",
+  "last_synced_on",
+  "last_payload_hash",
+  "sync_attempts",
+  "cb_82",
+  "last_error",
+  "moderation_notes",
+  "warnings"
+ ],
+ "fields": [
+  {
+   "default": "Unit",
+   "fieldname": "publish",
+   "fieldtype": "Select",
+   "label": "Publish a",
+   "options": "Unit\nProperty",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.publish=='Unit'",
+   "fieldname": "unit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Unit",
+   "options": "Unit"
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Property"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "read_only": 1
+  },
+  {
+   "default": "Rent",
+   "fieldname": "transaction_type",
+   "fieldtype": "Select",
+   "label": "Transaction Type",
+   "options": "Rent\nSale\nLease"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_sync",
+   "fieldtype": "Check",
+   "label": "Auto Sync"
+  },
+  {
+   "fieldname": "cb_81",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nQueued\nPublished\nPending Review\nNot Published\nUnpublished\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "marketplace_listing",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Marketplace Listing",
+   "read_only": 1
+  },
+  {
+   "fieldname": "marketplace_url",
+   "fieldtype": "Data",
+   "label": "Marketplace Url",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "marketplace_status",
+   "fieldtype": "Data",
+   "label": "Marketplace Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "featured_level",
+   "fieldtype": "Int",
+   "label": "Featured Level",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Date",
+   "label": "Expires On",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "description": "Leave blank to use the ERP record.",
+   "fieldname": "sb_overrides",
+   "fieldtype": "Section Break",
+   "label": "Overrides"
+  },
+  {
+   "fieldname": "title_override",
+   "fieldtype": "Data",
+   "label": "Title Override"
+  },
+  {
+   "fieldname": "price_override",
+   "fieldtype": "Currency",
+   "label": "Price Override",
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "price_period",
+   "fieldtype": "Select",
+   "label": "Price Period",
+   "options": "\nPer Year\nPer Month\nTotal"
+  },
+  {
+   "fieldname": "category_override",
+   "fieldtype": "Data",
+   "label": "Marketplace Category (slug)"
+  },
+  {
+   "fieldname": "description_override",
+   "fieldtype": "Text Editor",
+   "label": "Description Override"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_sync",
+   "fieldtype": "Section Break",
+   "label": "Sync"
+  },
+  {
+   "fieldname": "last_synced_on",
+   "fieldtype": "Datetime",
+   "label": "Last Synced On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_payload_hash",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Last Payload Hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sync_attempts",
+   "fieldtype": "Int",
+   "label": "Sync Attempts",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_82",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "moderation_notes",
+   "fieldtype": "Small Text",
+   "label": "Moderation Notes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warnings",
+   "fieldtype": "Small Text",
+   "label": "Warnings",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Estate Marketplace Connector",
+ "name": "Marketplace Publication",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "RE Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Leasing Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "RE Sales Manager",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "RE Sales Agent"
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

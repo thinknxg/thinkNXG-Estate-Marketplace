@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lead_uid",
+  "re_lead",
+  "marketplace_lead",
+  "marketplace_listing",
+  "publication",
+  "lead_type",
+  "matched_existing"
+ ],
+ "fields": [
+  {
+   "fieldname": "lead_uid",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Marketplace Lead UID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "re_lead",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Re Lead",
+   "options": "RE Lead"
+  },
+  {
+   "fieldname": "marketplace_lead",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Marketplace Lead"
+  },
+  {
+   "fieldname": "marketplace_listing",
+   "fieldtype": "Data",
+   "label": "Marketplace Listing"
+  },
+  {
+   "fieldname": "publication",
+   "fieldtype": "Link",
+   "label": "Publication",
+   "options": "Marketplace Publication"
+  },
+  {
+   "default": "Enquiry",
+   "fieldname": "lead_type",
+   "fieldtype": "Select",
+   "label": "Lead Type",
+   "options": "Enquiry\nViewing Request\nCallback\nMore Information\nRental Application"
+  },
+  {
+   "default": "0",
+   "fieldname": "matched_existing",
+   "fieldtype": "Check",
+   "label": "Added to an Existing Lead"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Estate Marketplace Connector",
+ "name": "Marketplace Lead Link",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "RE Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Leasing Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "RE Sales Manager",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "RE Sales Agent"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

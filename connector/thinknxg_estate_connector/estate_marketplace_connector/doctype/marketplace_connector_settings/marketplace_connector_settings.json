@@ -1,0 +1,235 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_connection",
+  "enabled",
+  "hub_url",
+  "api_key",
+  "api_secret",
+  "webhook_secret",
+  "installation_id",
+  "cb_79",
+  "lead_delivery",
+  "connection_status",
+  "last_handshake_on",
+  "plan",
+  "entitlements",
+  "tab_publishing_defaults",
+  "default_transaction_type",
+  "default_currency",
+  "auto_sync",
+  "hide_exact_location",
+  "cb_80",
+  "lead_source",
+  "default_agent_name",
+  "default_agent_email",
+  "default_agent_phone",
+  "sb_category_mapping",
+  "category_map",
+  "sb_location_mapping",
+  "location_map"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_connection",
+   "fieldtype": "Tab Break",
+   "label": "Connection"
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "description": "e.g. https://market.thinknxg.com",
+   "fieldname": "hub_url",
+   "fieldtype": "Data",
+   "label": "Marketplace Address"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Data",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "api_secret",
+   "fieldtype": "Password",
+   "label": "API Secret"
+  },
+  {
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook Secret"
+  },
+  {
+   "fieldname": "installation_id",
+   "fieldtype": "Data",
+   "label": "Installation ID"
+  },
+  {
+   "fieldname": "cb_79",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "Push and Pull",
+   "description": "Push: the marketplace sends each lead here as it arrives. Pull: this site collects leads every 15 minutes.",
+   "fieldname": "lead_delivery",
+   "fieldtype": "Select",
+   "label": "Lead Delivery",
+   "options": "Push and Pull\nPush\nPull"
+  },
+  {
+   "fieldname": "connection_status",
+   "fieldtype": "Data",
+   "label": "Connection Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_handshake_on",
+   "fieldtype": "Datetime",
+   "label": "Last Handshake On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Data",
+   "label": "Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "entitlements",
+   "fieldtype": "Code",
+   "label": "Entitlements",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_publishing_defaults",
+   "fieldtype": "Tab Break",
+   "label": "Publishing Defaults"
+  },
+  {
+   "default": "Rent",
+   "fieldname": "default_transaction_type",
+   "fieldtype": "Select",
+   "label": "Default Transaction Type",
+   "options": "Rent\nSale\nLease"
+  },
+  {
+   "description": "Used when the company has no default currency.",
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "label": "Default Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "1",
+   "description": "Push price, availability and photo changes of published properties as they are saved.",
+   "fieldname": "auto_sync",
+   "fieldtype": "Check",
+   "label": "Sync Changes Automatically"
+  },
+  {
+   "default": "1",
+   "fieldname": "hide_exact_location",
+   "fieldtype": "Check",
+   "label": "Hide Exact Location"
+  },
+  {
+   "fieldname": "cb_80",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "lead_source",
+   "fieldtype": "Link",
+   "label": "Lead Source for Marketplace Leads",
+   "options": "Lead Source RE"
+  },
+  {
+   "fieldname": "default_agent_name",
+   "fieldtype": "Data",
+   "label": "Contact Person Name"
+  },
+  {
+   "fieldname": "default_agent_email",
+   "fieldtype": "Data",
+   "label": "Contact Person Email"
+  },
+  {
+   "fieldname": "default_agent_phone",
+   "fieldtype": "Data",
+   "label": "Contact Person Phone"
+  },
+  {
+   "collapsible": 0,
+   "description": "Map ERP unit / property types to marketplace category slugs. Built-in defaults cover the standard types.",
+   "fieldname": "sb_category_mapping",
+   "fieldtype": "Section Break",
+   "label": "Category Mapping"
+  },
+  {
+   "fieldname": "category_map",
+   "fieldtype": "Table",
+   "label": "Category Map",
+   "options": "Marketplace Category Map"
+  },
+  {
+   "collapsible": 0,
+   "description": "Optional. Map ERP city / area values to a marketplace location path (e.g. oman/muscat/qurum). Unmapped places are sent as country, city and area.",
+   "fieldname": "sb_location_mapping",
+   "fieldtype": "Section Break",
+   "label": "Location Mapping"
+  },
+  {
+   "fieldname": "location_map",
+   "fieldtype": "Table",
+   "label": "Location Map",
+   "options": "Marketplace Location Map"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Estate Marketplace Connector",
+ "name": "Marketplace Connector Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "RE Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
