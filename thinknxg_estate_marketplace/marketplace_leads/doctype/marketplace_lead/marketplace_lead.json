@@ -1,0 +1,321 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MPLD-{YYYY}-{######}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lead_uid",
+  "lead_type",
+  "status",
+  "listing",
+  "project",
+  "cb_67",
+  "account",
+  "agent",
+  "user",
+  "sb_contact",
+  "full_name",
+  "email",
+  "phone",
+  "cb_68",
+  "message",
+  "preferred_date",
+  "preferred_time",
+  "consent",
+  "sb_source",
+  "source_channel",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "cb_69",
+  "ip_hash",
+  "page_url",
+  "sb_erp_synchronization",
+  "erp_installation",
+  "erp_sync_status",
+  "cb_70",
+  "erp_reference",
+  "erp_synced_on",
+  "sb_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "lead_uid",
+   "fieldtype": "Data",
+   "label": "Lead UID",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "Enquiry",
+   "fieldname": "lead_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Lead Type",
+   "options": "Enquiry\nViewing Request\nCallback\nMore Information\nRental Application"
+  },
+  {
+   "default": "New",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "New\nContacted\nQualified\nViewing Scheduled\nNegotiation\nWon\nLost\nSpam",
+   "search_index": 1
+  },
+  {
+   "fieldname": "listing",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Listing",
+   "options": "Marketplace Property Listing",
+   "search_index": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Marketplace Project"
+  },
+  {
+   "fieldname": "cb_67",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Account",
+   "options": "Marketplace Account",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "agent",
+   "fieldtype": "Link",
+   "label": "Agent",
+   "options": "Marketplace Agent",
+   "search_index": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_contact",
+   "fieldtype": "Section Break",
+   "label": "Contact"
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Full Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "cb_68",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Message"
+  },
+  {
+   "fieldname": "preferred_date",
+   "fieldtype": "Date",
+   "label": "Preferred Date"
+  },
+  {
+   "fieldname": "preferred_time",
+   "fieldtype": "Select",
+   "label": "Preferred Time",
+   "options": "\n09:00 - 11:00\n11:00 - 13:00\n13:00 - 15:00\n15:00 - 17:00\n17:00 - 19:00\n19:00 - 21:00"
+  },
+  {
+   "default": "0",
+   "fieldname": "consent",
+   "fieldtype": "Check",
+   "label": "Agreed to be Contacted"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_source",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "default": "Website",
+   "fieldname": "source_channel",
+   "fieldtype": "Select",
+   "label": "Source Channel",
+   "options": "Website\nWhatsApp\nPhone\nAPI"
+  },
+  {
+   "fieldname": "utm_source",
+   "fieldtype": "Data",
+   "label": "Utm Source"
+  },
+  {
+   "fieldname": "utm_medium",
+   "fieldtype": "Data",
+   "label": "Utm Medium"
+  },
+  {
+   "fieldname": "utm_campaign",
+   "fieldtype": "Data",
+   "label": "Utm Campaign"
+  },
+  {
+   "fieldname": "cb_69",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "ip_hash",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Ip Hash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "page_url",
+   "fieldtype": "Small Text",
+   "label": "Page Url",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_erp_synchronization",
+   "fieldtype": "Section Break",
+   "label": "ERP Synchronization"
+  },
+  {
+   "fieldname": "erp_installation",
+   "fieldtype": "Link",
+   "label": "Erp Installation",
+   "options": "Marketplace ERP Installation",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Not Applicable",
+   "fieldname": "erp_sync_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Erp Sync Status",
+   "options": "Not Applicable\nPending\nSynced\nFailed",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_70",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "erp_reference",
+   "fieldtype": "Data",
+   "label": "ERP Lead",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erp_synced_on",
+   "fieldtype": "Datetime",
+   "label": "Erp Synced On",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Leads",
+ "name": "Marketplace Lead",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "full_name,email,phone,listing",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1
+}

@@ -1,0 +1,219 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MPI-{#####}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "installation_label",
+  "account",
+  "status",
+  "site_url",
+  "cb_74",
+  "installation_id",
+  "api_key",
+  "api_secret",
+  "key_generated_on",
+  "sb_lead_delivery",
+  "lead_delivery",
+  "webhook_url",
+  "webhook_secret",
+  "sb_health",
+  "health",
+  "last_seen_on",
+  "connector_version",
+  "cb_75",
+  "consecutive_failures",
+  "last_error",
+  "allowed_ips"
+ ],
+ "fields": [
+  {
+   "fieldname": "installation_label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Installation Label",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Account",
+   "options": "Marketplace Account",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Pending\nActive\nSuspended\nRevoked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "site_url",
+   "fieldtype": "Data",
+   "label": "ERP Site URL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_74",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "installation_id",
+   "fieldtype": "Data",
+   "label": "Installation ID",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Data",
+   "label": "API Key",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "api_secret",
+   "fieldtype": "Password",
+   "label": "API Secret",
+   "read_only": 1
+  },
+  {
+   "fieldname": "key_generated_on",
+   "fieldtype": "Datetime",
+   "label": "Key Generated On",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_lead_delivery",
+   "fieldtype": "Section Break",
+   "label": "Lead Delivery"
+  },
+  {
+   "default": "Push",
+   "fieldname": "lead_delivery",
+   "fieldtype": "Select",
+   "label": "Lead Delivery",
+   "options": "Push\nPull\nPush and Pull"
+  },
+  {
+   "description": "Set automatically to the connector's lead endpoint on the ERP site.",
+   "fieldname": "webhook_url",
+   "fieldtype": "Data",
+   "label": "Webhook Url"
+  },
+  {
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook Secret",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_health",
+   "fieldtype": "Section Break",
+   "label": "Health"
+  },
+  {
+   "default": "Unknown",
+   "fieldname": "health",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Health",
+   "options": "Unknown\nHealthy\nDegraded\nFailing",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_seen_on",
+   "fieldtype": "Datetime",
+   "label": "Last Seen On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "connector_version",
+   "fieldtype": "Data",
+   "label": "Connector Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_75",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "consecutive_failures",
+   "fieldtype": "Int",
+   "label": "Consecutive Failures",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "description": "Optional. One per line; blank allows any.",
+   "fieldname": "allowed_ips",
+   "fieldtype": "Small Text",
+   "label": "Allowed IP Addresses"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Integrations",
+ "name": "Marketplace ERP Installation",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "installation_label",
+ "track_changes": 1
+}

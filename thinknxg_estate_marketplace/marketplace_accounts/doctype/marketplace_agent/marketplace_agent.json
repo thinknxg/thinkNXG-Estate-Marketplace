@@ -1,0 +1,246 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MPAG-{#####}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "full_name",
+  "account",
+  "user",
+  "slug",
+  "is_active",
+  "public_profile",
+  "cb_39",
+  "photo",
+  "designation",
+  "email",
+  "phone",
+  "whatsapp",
+  "branch",
+  "sb_professional_profile",
+  "languages",
+  "license_number",
+  "years_experience",
+  "cb_40",
+  "specialties",
+  "bio",
+  "sb_trust_and_promotion",
+  "verification_status",
+  "featured_until",
+  "in_lead_rotation",
+  "last_lead_assigned_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Full Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Account",
+   "options": "Marketplace Account",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "search_index": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Slug",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Active"
+  },
+  {
+   "default": "1",
+   "fieldname": "public_profile",
+   "fieldtype": "Check",
+   "label": "Public Profile"
+  },
+  {
+   "fieldname": "cb_39",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Marketplace Agency Branch"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_professional_profile",
+   "fieldtype": "Section Break",
+   "label": "Professional Profile"
+  },
+  {
+   "description": "Comma separated, e.g. English, Arabic, Hindi",
+   "fieldname": "languages",
+   "fieldtype": "Data",
+   "label": "Languages"
+  },
+  {
+   "fieldname": "license_number",
+   "fieldtype": "Data",
+   "label": "Broker Licence Number"
+  },
+  {
+   "fieldname": "years_experience",
+   "fieldtype": "Int",
+   "label": "Years Experience"
+  },
+  {
+   "fieldname": "cb_40",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "specialties",
+   "fieldtype": "Small Text",
+   "label": "Specialties"
+  },
+  {
+   "fieldname": "bio",
+   "fieldtype": "Text Editor",
+   "label": "Bio"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_trust_and_promotion",
+   "fieldtype": "Section Break",
+   "label": "Trust and Promotion"
+  },
+  {
+   "default": "Unverified",
+   "fieldname": "verification_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Verification Status",
+   "options": "Unverified\nPending\nVerified\nRejected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "featured_until",
+   "fieldtype": "Datetime",
+   "label": "Featured Until",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "in_lead_rotation",
+   "fieldtype": "Check",
+   "label": "Receives Round-Robin Leads"
+  },
+  {
+   "fieldname": "last_lead_assigned_on",
+   "fieldtype": "Datetime",
+   "label": "Last Lead Assigned On",
+   "read_only": 1
+  }
+ ],
+ "image_field": "photo",
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Accounts",
+ "name": "Marketplace Agent",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "full_name,account,email",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name"
+}

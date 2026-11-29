@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_type",
+  "description",
+  "plan",
+  "billing_cycle",
+  "package",
+  "credit_pack",
+  "subject_type",
+  "subject",
+  "target_location",
+  "target_category",
+  "qty",
+  "rate",
+  "amount"
+ ],
+ "fields": [
+  {
+   "default": "Subscription Plan",
+   "fieldname": "item_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Item Type",
+   "options": "Subscription Plan\nPromotion Package\nCredit Pack"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description"
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Plan",
+   "options": "Marketplace Subscription Plan"
+  },
+  {
+   "fieldname": "billing_cycle",
+   "fieldtype": "Select",
+   "label": "Billing Cycle",
+   "options": "\nMonthly\nQuarterly\nAnnual"
+  },
+  {
+   "fieldname": "package",
+   "fieldtype": "Link",
+   "label": "Package",
+   "options": "Marketplace Promotion Package"
+  },
+  {
+   "fieldname": "credit_pack",
+   "fieldtype": "Link",
+   "label": "Credit Pack",
+   "options": "Marketplace Credit Pack"
+  },
+  {
+   "fieldname": "subject_type",
+   "fieldtype": "Data",
+   "label": "Subject Type"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject"
+  },
+  {
+   "fieldname": "target_location",
+   "fieldtype": "Link",
+   "label": "Target Location",
+   "options": "Marketplace Location"
+  },
+  {
+   "fieldname": "target_category",
+   "fieldtype": "Link",
+   "label": "Target Category",
+   "options": "Marketplace Property Category"
+  },
+  {
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Qty"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Rate"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Amount"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Subscriptions",
+ "name": "Marketplace Order Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

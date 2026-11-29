@@ -1,0 +1,556 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_general",
+  "marketplace_name",
+  "tagline",
+  "base_currency",
+  "default_country",
+  "cb_1",
+  "enabled_languages",
+  "support_email",
+  "sales_email",
+  "contact_phone",
+  "contact_whatsapp",
+  "sb_branding",
+  "logo",
+  "og_image",
+  "cb_2",
+  "footer_note",
+  "use_as_home_page",
+  "tab_listings",
+  "require_moderation",
+  "auto_approve_trusted",
+  "default_listing_days",
+  "expiry_notice_days",
+  "cb_3",
+  "max_image_mb",
+  "max_video_links",
+  "duplicate_detection",
+  "image_duplicate_detection",
+  "auto_create_locations",
+  "sb_fraud_signals",
+  "suspicious_keywords",
+  "auto_suspend_report_count",
+  "tab_subscriptions",
+  "free_plan",
+  "grace_days",
+  "renewal_notice_days",
+  "cb_4",
+  "invoice_prefix",
+  "post_invoices_to_erpnext",
+  "erpnext_company",
+  "erpnext_item",
+  "sb_seller_details_on_invoices",
+  "seller_name",
+  "seller_tax_id",
+  "cb_5",
+  "seller_address",
+  "sb_exchange_rates",
+  "exchange_rates",
+  "tab_map_and_seo",
+  "map_tile_url",
+  "map_attribution",
+  "default_latitude",
+  "default_longitude",
+  "default_zoom",
+  "cb_6",
+  "title_suffix",
+  "default_meta_description",
+  "noindex_site",
+  "tab_messaging",
+  "whatsapp_enabled",
+  "whatsapp_api_version",
+  "whatsapp_phone_number_id",
+  "whatsapp_access_token",
+  "cb_7",
+  "whatsapp_template_new_lead",
+  "whatsapp_template_search_alert",
+  "whatsapp_language",
+  "sms_enabled",
+  "tab_integrations",
+  "api_timestamp_tolerance",
+  "webhook_max_attempts",
+  "webhook_timeout",
+  "cb_8",
+  "max_bulk_items",
+  "rate_limit_per_minute"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_general",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "default": "thinkNXG Estate Marketplace",
+   "fieldname": "marketplace_name",
+   "fieldtype": "Data",
+   "label": "Marketplace Name",
+   "reqd": 1
+  },
+  {
+   "default": "Find your next property, anywhere.",
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "default": "USD",
+   "description": "Prices in other currencies are converted to this currency for price filters and sorting.",
+   "fieldname": "base_currency",
+   "fieldtype": "Link",
+   "label": "Base Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_country",
+   "fieldtype": "Link",
+   "label": "Default Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "en\nar",
+   "description": "Language codes offered on the website, one per line.",
+   "fieldname": "enabled_languages",
+   "fieldtype": "Small Text",
+   "label": "Enabled Languages"
+  },
+  {
+   "fieldname": "support_email",
+   "fieldtype": "Data",
+   "label": "Support Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "sales_email",
+   "fieldtype": "Data",
+   "label": "Sales Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "fieldname": "contact_whatsapp",
+   "fieldtype": "Data",
+   "label": "Contact WhatsApp"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_branding",
+   "fieldtype": "Section Break",
+   "label": "Branding"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "og_image",
+   "fieldtype": "Attach Image",
+   "label": "Default Social Image"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "footer_note",
+   "fieldtype": "Small Text",
+   "label": "Footer Note"
+  },
+  {
+   "default": "1",
+   "fieldname": "use_as_home_page",
+   "fieldtype": "Check",
+   "label": "Use the Marketplace as the Website Home Page"
+  },
+  {
+   "fieldname": "tab_listings",
+   "fieldtype": "Tab Break",
+   "label": "Listings"
+  },
+  {
+   "default": "1",
+   "description": "New and materially changed listings wait for review.",
+   "fieldname": "require_moderation",
+   "fieldtype": "Check",
+   "label": "Require Moderation"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_approve_trusted",
+   "fieldtype": "Check",
+   "label": "Auto-approve Trusted or Verified Accounts"
+  },
+  {
+   "default": "60",
+   "fieldname": "default_listing_days",
+   "fieldtype": "Int",
+   "label": "Default Listing Duration (days)"
+  },
+  {
+   "default": "7",
+   "fieldname": "expiry_notice_days",
+   "fieldtype": "Int",
+   "label": "Expiry Notice Days"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "10",
+   "fieldname": "max_image_mb",
+   "fieldtype": "Int",
+   "label": "Max Image Size (MB)"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_video_links",
+   "fieldtype": "Int",
+   "label": "Max Video Links"
+  },
+  {
+   "default": "1",
+   "fieldname": "duplicate_detection",
+   "fieldtype": "Check",
+   "label": "Duplicate Detection"
+  },
+  {
+   "default": "1",
+   "fieldname": "image_duplicate_detection",
+   "fieldtype": "Check",
+   "label": "Image Duplicate Detection"
+  },
+  {
+   "default": "1",
+   "description": "Create missing cities and areas (under an existing country) when an ERP publishes a property.",
+   "fieldname": "auto_create_locations",
+   "fieldtype": "Check",
+   "label": "Auto Create Locations"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_fraud_signals",
+   "fieldtype": "Section Break",
+   "label": "Fraud Signals"
+  },
+  {
+   "default": "western union\nwire the deposit\nsend deposit before viewing\ngift card\ncrypto only",
+   "description": "One phrase per line. Listings that contain one are flagged for review.",
+   "fieldname": "suspicious_keywords",
+   "fieldtype": "Small Text",
+   "label": "Suspicious Keywords"
+  },
+  {
+   "default": "5",
+   "description": "Listings with this many open reports are taken off the website until reviewed. 0 disables.",
+   "fieldname": "auto_suspend_report_count",
+   "fieldtype": "Int",
+   "label": "Auto Suspend Report Count"
+  },
+  {
+   "fieldname": "tab_subscriptions",
+   "fieldtype": "Tab Break",
+   "label": "Subscriptions"
+  },
+  {
+   "description": "Plan every new account starts on, and the fallback when a paid plan lapses.",
+   "fieldname": "free_plan",
+   "fieldtype": "Link",
+   "label": "Free Plan",
+   "options": "Marketplace Subscription Plan"
+  },
+  {
+   "default": "7",
+   "fieldname": "grace_days",
+   "fieldtype": "Int",
+   "label": "Grace Period (days)"
+  },
+  {
+   "default": "7",
+   "fieldname": "renewal_notice_days",
+   "fieldtype": "Int",
+   "label": "Renewal Notice Days"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "MINV-",
+   "fieldname": "invoice_prefix",
+   "fieldtype": "Data",
+   "label": "Invoice Prefix"
+  },
+  {
+   "default": "0",
+   "fieldname": "post_invoices_to_erpnext",
+   "fieldtype": "Check",
+   "label": "Post Paid Invoices to thinkNXG ERP"
+  },
+  {
+   "depends_on": "post_invoices_to_erpnext",
+   "fieldname": "erpnext_company",
+   "fieldtype": "Link",
+   "label": "ERP Company",
+   "options": "Company"
+  },
+  {
+   "depends_on": "post_invoices_to_erpnext",
+   "fieldname": "erpnext_item",
+   "fieldtype": "Link",
+   "label": "ERP Income Item",
+   "options": "Item"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_seller_details_on_invoices",
+   "fieldtype": "Section Break",
+   "label": "Seller Details on Invoices"
+  },
+  {
+   "fieldname": "seller_name",
+   "fieldtype": "Data",
+   "label": "Seller Name"
+  },
+  {
+   "fieldname": "seller_tax_id",
+   "fieldtype": "Data",
+   "label": "Seller Tax ID"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "seller_address",
+   "fieldtype": "Small Text",
+   "label": "Seller Address"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_exchange_rates",
+   "fieldtype": "Section Break",
+   "label": "Exchange Rates"
+  },
+  {
+   "description": "Rate = value of one unit of the currency in the base currency.",
+   "fieldname": "exchange_rates",
+   "fieldtype": "Table",
+   "label": "Exchange Rates",
+   "options": "Marketplace Exchange Rate"
+  },
+  {
+   "fieldname": "tab_map_and_seo",
+   "fieldtype": "Tab Break",
+   "label": "Map and SEO"
+  },
+  {
+   "default": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "fieldname": "map_tile_url",
+   "fieldtype": "Data",
+   "label": "Map Tile Url"
+  },
+  {
+   "default": "&copy; OpenStreetMap contributors",
+   "fieldname": "map_attribution",
+   "fieldtype": "Data",
+   "label": "Map Attribution"
+  },
+  {
+   "default": "23.588",
+   "fieldname": "default_latitude",
+   "fieldtype": "Float",
+   "label": "Default Latitude"
+  },
+  {
+   "default": "58.3829",
+   "fieldname": "default_longitude",
+   "fieldtype": "Float",
+   "label": "Default Longitude"
+  },
+  {
+   "default": "11",
+   "fieldname": "default_zoom",
+   "fieldtype": "Int",
+   "label": "Default Zoom"
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "thinkNXG Estate Marketplace",
+   "fieldname": "title_suffix",
+   "fieldtype": "Data",
+   "label": "Page Title Suffix"
+  },
+  {
+   "default": "Buy, rent and lease homes, offices and land from verified owners, agents, agencies and developers.",
+   "fieldname": "default_meta_description",
+   "fieldtype": "Small Text",
+   "label": "Default Meta Description"
+  },
+  {
+   "default": "0",
+   "fieldname": "noindex_site",
+   "fieldtype": "Check",
+   "label": "Ask Search Engines Not to Index (staging sites)"
+  },
+  {
+   "fieldname": "tab_messaging",
+   "fieldtype": "Tab Break",
+   "label": "Messaging"
+  },
+  {
+   "default": "0",
+   "fieldname": "whatsapp_enabled",
+   "fieldtype": "Check",
+   "label": "Send WhatsApp Notifications"
+  },
+  {
+   "default": "v21.0",
+   "fieldname": "whatsapp_api_version",
+   "fieldtype": "Data",
+   "label": "WhatsApp Cloud API Version"
+  },
+  {
+   "fieldname": "whatsapp_phone_number_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Phone Number ID"
+  },
+  {
+   "fieldname": "whatsapp_access_token",
+   "fieldtype": "Password",
+   "label": "WhatsApp Access Token"
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "mp_new_lead",
+   "fieldname": "whatsapp_template_new_lead",
+   "fieldtype": "Data",
+   "label": "Template: New Lead"
+  },
+  {
+   "default": "mp_search_alert",
+   "fieldname": "whatsapp_template_search_alert",
+   "fieldtype": "Data",
+   "label": "Template: Search Alert"
+  },
+  {
+   "default": "en",
+   "fieldname": "whatsapp_language",
+   "fieldtype": "Data",
+   "label": "Whatsapp Language"
+  },
+  {
+   "default": "0",
+   "fieldname": "sms_enabled",
+   "fieldtype": "Check",
+   "label": "Send SMS (uses SMS Settings)"
+  },
+  {
+   "fieldname": "tab_integrations",
+   "fieldtype": "Tab Break",
+   "label": "Integrations"
+  },
+  {
+   "default": "300",
+   "fieldname": "api_timestamp_tolerance",
+   "fieldtype": "Int",
+   "label": "Signed Request Tolerance (seconds)"
+  },
+  {
+   "default": "8",
+   "fieldname": "webhook_max_attempts",
+   "fieldtype": "Int",
+   "label": "Webhook Max Attempts"
+  },
+  {
+   "default": "15",
+   "fieldname": "webhook_timeout",
+   "fieldtype": "Int",
+   "label": "Webhook Timeout (seconds)"
+  },
+  {
+   "fieldname": "cb_8",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "200",
+   "fieldname": "max_bulk_items",
+   "fieldtype": "Int",
+   "label": "Max Items per Bulk Request"
+  },
+  {
+   "default": "120",
+   "fieldname": "rate_limit_per_minute",
+   "fieldtype": "Int",
+   "label": "API Requests per Minute per Installation"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Core",
+ "name": "Marketplace Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

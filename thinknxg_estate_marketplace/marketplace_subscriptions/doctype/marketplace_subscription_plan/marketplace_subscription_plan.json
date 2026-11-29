@@ -1,0 +1,404 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:plan_code",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_name",
+  "plan_code",
+  "audience",
+  "description",
+  "highlight_label",
+  "cb_43",
+  "is_active",
+  "is_public",
+  "is_free",
+  "sort_order",
+  "trial_days",
+  "sb_pricing",
+  "currency",
+  "price_monthly",
+  "price_quarterly",
+  "price_annual",
+  "cb_44",
+  "country_prices",
+  "tab_entitlements",
+  "sb_listings",
+  "unlimited_listings",
+  "max_active_listings",
+  "listing_duration_days",
+  "max_media_per_listing",
+  "cb_45",
+  "featured_credits_per_cycle",
+  "priority_boost",
+  "lead_visibility",
+  "analytics_level",
+  "sb_team",
+  "max_agents",
+  "max_branches",
+  "cb_46",
+  "team_management",
+  "lead_distribution",
+  "agent_profile_promotion",
+  "sb_integration",
+  "erp_integration",
+  "api_access",
+  "bulk_publish",
+  "cb_47",
+  "max_erp_installations",
+  "api_requests_per_day",
+  "sync_interval_minutes",
+  "max_connected_agencies",
+  "tab_marketing",
+  "features"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Plan Name",
+   "reqd": 1
+  },
+  {
+   "description": "Short code, e.g. AGENCY.",
+   "fieldname": "plan_code",
+   "fieldtype": "Data",
+   "label": "Plan Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Any",
+   "fieldname": "audience",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Audience",
+   "options": "Any\nIndividual\nAgency\nDeveloper\nERP Customer\nBroker\nAgent"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "description": "Badge on the pricing page, e.g. Most popular.",
+   "fieldname": "highlight_label",
+   "fieldtype": "Data",
+   "label": "Highlight Label"
+  },
+  {
+   "fieldname": "cb_43",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Active"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_public",
+   "fieldtype": "Check",
+   "label": "Shown on Pricing Page"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_free",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Free"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "trial_days",
+   "fieldtype": "Int",
+   "label": "Trial Days"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_pricing",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "price_monthly",
+   "fieldtype": "Currency",
+   "label": "Price Monthly",
+   "options": "currency"
+  },
+  {
+   "fieldname": "price_quarterly",
+   "fieldtype": "Currency",
+   "label": "Price Quarterly",
+   "options": "currency"
+  },
+  {
+   "fieldname": "price_annual",
+   "fieldtype": "Currency",
+   "label": "Price Annual",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb_44",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "description": "Prices for particular countries or currencies. They take precedence over the prices on the left.",
+   "fieldname": "country_prices",
+   "fieldtype": "Table",
+   "label": "Country Prices",
+   "options": "Marketplace Plan Price"
+  },
+  {
+   "fieldname": "tab_entitlements",
+   "fieldtype": "Tab Break",
+   "label": "Entitlements"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_listings",
+   "fieldtype": "Section Break",
+   "label": "Listings"
+  },
+  {
+   "default": "0",
+   "fieldname": "unlimited_listings",
+   "fieldtype": "Check",
+   "label": "Unlimited Listings"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:!doc.unlimited_listings",
+   "fieldname": "max_active_listings",
+   "fieldtype": "Int",
+   "label": "Max Active Listings"
+  },
+  {
+   "default": "30",
+   "fieldname": "listing_duration_days",
+   "fieldtype": "Int",
+   "label": "Listing Duration Days"
+  },
+  {
+   "default": "10",
+   "fieldname": "max_media_per_listing",
+   "fieldtype": "Int",
+   "label": "Max Photos per Listing"
+  },
+  {
+   "fieldname": "cb_45",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "featured_credits_per_cycle",
+   "fieldtype": "Int",
+   "label": "Featured Credits Per Cycle"
+  },
+  {
+   "description": "Ranking weight, 0 to 10.",
+   "fieldname": "priority_boost",
+   "fieldtype": "Int",
+   "label": "Priority Boost"
+  },
+  {
+   "default": "Limited",
+   "description": "Limited hides the enquirer's contact details until the account upgrades.",
+   "fieldname": "lead_visibility",
+   "fieldtype": "Select",
+   "label": "Lead Visibility",
+   "options": "Limited\nFull"
+  },
+  {
+   "default": "Basic",
+   "fieldname": "analytics_level",
+   "fieldtype": "Select",
+   "label": "Analytics Level",
+   "options": "Basic\nStandard\nAdvanced"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_team",
+   "fieldtype": "Section Break",
+   "label": "Team"
+  },
+  {
+   "default": "1",
+   "fieldname": "max_agents",
+   "fieldtype": "Int",
+   "label": "Max Agents"
+  },
+  {
+   "fieldname": "max_branches",
+   "fieldtype": "Int",
+   "label": "Max Branches"
+  },
+  {
+   "fieldname": "cb_46",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "0",
+   "fieldname": "team_management",
+   "fieldtype": "Check",
+   "label": "Team Management"
+  },
+  {
+   "default": "0",
+   "fieldname": "lead_distribution",
+   "fieldtype": "Check",
+   "label": "Round-Robin Lead Distribution"
+  },
+  {
+   "default": "0",
+   "fieldname": "agent_profile_promotion",
+   "fieldtype": "Check",
+   "label": "Agent Profile Promotion"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_integration",
+   "fieldtype": "Section Break",
+   "label": "Integration"
+  },
+  {
+   "default": "0",
+   "fieldname": "erp_integration",
+   "fieldtype": "Check",
+   "label": "thinkNXG Estate ERP Publishing"
+  },
+  {
+   "default": "0",
+   "fieldname": "api_access",
+   "fieldtype": "Check",
+   "label": "Api Access"
+  },
+  {
+   "default": "0",
+   "fieldname": "bulk_publish",
+   "fieldtype": "Check",
+   "label": "Bulk Publish"
+  },
+  {
+   "fieldname": "cb_47",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "max_erp_installations",
+   "fieldtype": "Int",
+   "label": "Max ERP Installations"
+  },
+  {
+   "default": "0",
+   "fieldname": "api_requests_per_day",
+   "fieldtype": "Int",
+   "label": "Api Requests Per Day"
+  },
+  {
+   "default": "60",
+   "fieldname": "sync_interval_minutes",
+   "fieldtype": "Int",
+   "label": "Minimum Sync Interval (minutes)"
+  },
+  {
+   "fieldname": "max_connected_agencies",
+   "fieldtype": "Int",
+   "label": "Max Connected Agencies"
+  },
+  {
+   "fieldname": "tab_marketing",
+   "fieldtype": "Tab Break",
+   "label": "Marketing"
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Table",
+   "label": "Features",
+   "options": "Marketplace Plan Feature"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Subscriptions",
+ "name": "Marketplace Subscription Plan",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Finance",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator"
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "plan_name"
+}

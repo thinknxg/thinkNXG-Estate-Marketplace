@@ -1,0 +1,318 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MPJ-{#####}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project_name",
+  "account",
+  "project_status",
+  "status",
+  "is_public",
+  "cb_26",
+  "location",
+  "location_label",
+  "country",
+  "latitude",
+  "longitude",
+  "sb_commercials",
+  "starting_price",
+  "currency",
+  "launch_date",
+  "handover_date",
+  "cb_27",
+  "payment_plan",
+  "total_units",
+  "available_units",
+  "sb_content",
+  "description",
+  "cover_image",
+  "images",
+  "unit_types",
+  "amenities",
+  "brochure",
+  "video_urls",
+  "sb_promotion_and_seo",
+  "featured_until",
+  "route",
+  "meta_title",
+  "meta_description",
+  "moderation_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Project Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Developer",
+   "options": "Marketplace Account",
+   "reqd": 1
+  },
+  {
+   "default": "Upcoming",
+   "fieldname": "project_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Project Status",
+   "options": "Upcoming\nLaunched\nUnder Construction\nCompleted"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nPending Review\nPublished\nRejected\nSuspended",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_public",
+   "fieldtype": "Check",
+   "label": "Is Public",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_26",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "label": "Location",
+   "options": "Marketplace Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "location_label",
+   "fieldtype": "Data",
+   "label": "Location Label",
+   "read_only": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "read_only": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "7"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_commercials",
+   "fieldtype": "Section Break",
+   "label": "Commercials"
+  },
+  {
+   "fieldname": "starting_price",
+   "fieldtype": "Currency",
+   "label": "Starting Price",
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "launch_date",
+   "fieldtype": "Date",
+   "label": "Launch Date"
+  },
+  {
+   "fieldname": "handover_date",
+   "fieldtype": "Date",
+   "label": "Handover Date"
+  },
+  {
+   "fieldname": "cb_27",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "payment_plan",
+   "fieldtype": "Small Text",
+   "label": "Payment Plan"
+  },
+  {
+   "fieldname": "total_units",
+   "fieldtype": "Int",
+   "label": "Total Units"
+  },
+  {
+   "fieldname": "available_units",
+   "fieldtype": "Int",
+   "label": "Available Units"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_content",
+   "fieldtype": "Section Break",
+   "label": "Content"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "cover_image",
+   "fieldtype": "Attach Image",
+   "label": "Cover Image",
+   "read_only": 1
+  },
+  {
+   "fieldname": "images",
+   "fieldtype": "Table",
+   "label": "Images",
+   "options": "Marketplace Listing Image"
+  },
+  {
+   "fieldname": "unit_types",
+   "fieldtype": "Table",
+   "label": "Unit Types",
+   "options": "Marketplace Project Unit Type"
+  },
+  {
+   "fieldname": "amenities",
+   "fieldtype": "Table MultiSelect",
+   "label": "Amenities",
+   "options": "Marketplace Listing Amenity"
+  },
+  {
+   "fieldname": "brochure",
+   "fieldtype": "Attach",
+   "label": "Brochure"
+  },
+  {
+   "fieldname": "video_urls",
+   "fieldtype": "Small Text",
+   "label": "Video Links"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_promotion_and_seo",
+   "fieldtype": "Section Break",
+   "label": "Promotion and SEO"
+  },
+  {
+   "fieldname": "featured_until",
+   "fieldtype": "Datetime",
+   "label": "Featured Until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "meta_title",
+   "fieldtype": "Data",
+   "label": "Meta Title"
+  },
+  {
+   "fieldname": "meta_description",
+   "fieldtype": "Small Text",
+   "label": "Meta Description"
+  },
+  {
+   "fieldname": "moderation_notes",
+   "fieldtype": "Small Text",
+   "label": "Moderation Notes",
+   "read_only": 1
+  }
+ ],
+ "image_field": "cover_image",
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Core",
+ "name": "Marketplace Project",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Finance"
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "project_name",
+ "track_changes": 1
+}

@@ -1,0 +1,258 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MPS-{#####}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "account",
+  "plan",
+  "status",
+  "billing_cycle",
+  "cb_48",
+  "currency",
+  "price",
+  "auto_renew",
+  "cancel_at_period_end",
+  "sb_dates",
+  "start_date",
+  "trial_end",
+  "current_period_start",
+  "current_period_end",
+  "cb_49",
+  "grace_until",
+  "cancelled_on",
+  "ended_on",
+  "sb_plan_change",
+  "scheduled_plan",
+  "scheduled_cycle",
+  "previous_subscription",
+  "cb_50",
+  "last_order",
+  "renewal_count",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Account",
+   "options": "Marketplace Account",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Plan",
+   "options": "Marketplace Subscription Plan",
+   "reqd": 1
+  },
+  {
+   "default": "Trial",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Trial\nActive\nPast Due\nGrace\nCancelled\nExpired\nSuperseded",
+   "search_index": 1
+  },
+  {
+   "default": "Free",
+   "fieldname": "billing_cycle",
+   "fieldtype": "Select",
+   "label": "Billing Cycle",
+   "options": "Free\nMonthly\nQuarterly\nAnnual"
+  },
+  {
+   "fieldname": "cb_48",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price",
+   "options": "currency"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_renew",
+   "fieldtype": "Check",
+   "label": "Auto Renew"
+  },
+  {
+   "default": "0",
+   "fieldname": "cancel_at_period_end",
+   "fieldtype": "Check",
+   "label": "Cancel At Period End"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_dates",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trial_end",
+   "fieldtype": "Date",
+   "label": "Trial End"
+  },
+  {
+   "fieldname": "current_period_start",
+   "fieldtype": "Date",
+   "label": "Current Period Start"
+  },
+  {
+   "fieldname": "current_period_end",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Current Period End",
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_49",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "grace_until",
+   "fieldtype": "Date",
+   "label": "Grace Until"
+  },
+  {
+   "fieldname": "cancelled_on",
+   "fieldtype": "Datetime",
+   "label": "Cancelled On"
+  },
+  {
+   "fieldname": "ended_on",
+   "fieldtype": "Date",
+   "label": "Ended On"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_plan_change",
+   "fieldtype": "Section Break",
+   "label": "Plan Change"
+  },
+  {
+   "fieldname": "scheduled_plan",
+   "fieldtype": "Link",
+   "label": "Change to Plan at Period End",
+   "options": "Marketplace Subscription Plan"
+  },
+  {
+   "fieldname": "scheduled_cycle",
+   "fieldtype": "Select",
+   "label": "Scheduled Cycle",
+   "options": "\nMonthly\nQuarterly\nAnnual"
+  },
+  {
+   "fieldname": "previous_subscription",
+   "fieldtype": "Link",
+   "label": "Previous Subscription",
+   "options": "Marketplace Subscription",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_50",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "last_order",
+   "fieldtype": "Link",
+   "label": "Last Order",
+   "options": "Marketplace Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "renewal_count",
+   "fieldtype": "Int",
+   "label": "Renewal Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Subscriptions",
+ "name": "Marketplace Subscription",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Finance",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

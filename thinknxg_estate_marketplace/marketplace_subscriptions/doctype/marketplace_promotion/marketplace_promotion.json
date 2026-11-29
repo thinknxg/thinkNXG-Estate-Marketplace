@@ -1,0 +1,233 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MPP-{######}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "subject_type",
+  "subject",
+  "account",
+  "placement",
+  "package",
+  "cb_54",
+  "status",
+  "start_on",
+  "end_on",
+  "target_location",
+  "target_category",
+  "sb_funding",
+  "funded_by",
+  "credits_used",
+  "order",
+  "campaign",
+  "cb_55",
+  "impressions",
+  "clicks",
+  "leads"
+ ],
+ "fields": [
+  {
+   "default": "Marketplace Property Listing",
+   "fieldname": "subject_type",
+   "fieldtype": "Select",
+   "label": "Subject Type",
+   "options": "Marketplace Property Listing\nMarketplace Agent\nMarketplace Account\nMarketplace Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Subject",
+   "options": "subject_type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Account",
+   "options": "Marketplace Account",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Featured Listing",
+   "fieldname": "placement",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Placement",
+   "options": "Featured Listing\nPremium Listing\nSpotlight Listing\nTop Search Placement\nHomepage Featured\nLocation Promotion\nCategory Promotion\nFeatured Agent\nFeatured Agency\nFeatured Developer\nFeatured Project",
+   "search_index": 1
+  },
+  {
+   "fieldname": "package",
+   "fieldtype": "Link",
+   "label": "Package",
+   "options": "Marketplace Promotion Package"
+  },
+  {
+   "fieldname": "cb_54",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "Scheduled",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Scheduled\nActive\nExpired\nCancelled",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "start_on",
+   "fieldtype": "Datetime",
+   "label": "Start On",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_on",
+   "fieldtype": "Datetime",
+   "label": "End On",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "target_location",
+   "fieldtype": "Link",
+   "label": "Target Location",
+   "options": "Marketplace Location"
+  },
+  {
+   "fieldname": "target_category",
+   "fieldtype": "Link",
+   "label": "Target Category",
+   "options": "Marketplace Property Category"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_funding",
+   "fieldtype": "Section Break",
+   "label": "Funding"
+  },
+  {
+   "default": "Credits",
+   "fieldname": "funded_by",
+   "fieldtype": "Select",
+   "label": "Funded By",
+   "options": "Credits\nPayment\nAdministrator"
+  },
+  {
+   "fieldname": "credits_used",
+   "fieldtype": "Int",
+   "label": "Credits Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "order",
+   "fieldtype": "Link",
+   "label": "Order",
+   "options": "Marketplace Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "campaign",
+   "fieldtype": "Link",
+   "label": "Campaign",
+   "options": "Marketplace Campaign"
+  },
+  {
+   "fieldname": "cb_55",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "impressions",
+   "fieldtype": "Int",
+   "label": "Impressions",
+   "read_only": 1
+  },
+  {
+   "fieldname": "clicks",
+   "fieldtype": "Int",
+   "label": "Clicks",
+   "read_only": 1
+  },
+  {
+   "fieldname": "leads",
+   "fieldtype": "Int",
+   "label": "Leads",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Subscriptions",
+ "name": "Marketplace Promotion",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Finance",
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

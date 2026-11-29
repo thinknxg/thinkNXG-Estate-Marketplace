@@ -1,0 +1,445 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MPA-{#####}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "account_name",
+  "account_type",
+  "status",
+  "slug",
+  "cb_33",
+  "primary_user",
+  "email",
+  "phone",
+  "whatsapp",
+  "website",
+  "sb_public_profile",
+  "logo",
+  "cover_image",
+  "about",
+  "cb_34",
+  "country",
+  "location",
+  "address",
+  "public_profile",
+  "sb_business_registration",
+  "registration_number",
+  "license_number",
+  "cb_35",
+  "tax_id",
+  "established_year",
+  "sb_verification_and_trust",
+  "verification_status",
+  "verified_on",
+  "verified_by",
+  "cb_36",
+  "is_trusted",
+  "featured_until",
+  "sb_team",
+  "members",
+  "tab_subscription",
+  "current_subscription",
+  "current_plan",
+  "publishing_permission",
+  "sb_quota_overrides",
+  "override_max_listings",
+  "override_featured_credits",
+  "cb_37",
+  "override_api_requests",
+  "override_max_agents",
+  "override_max_installations",
+  "sb_billing_details",
+  "billing_name",
+  "billing_email",
+  "cb_38",
+  "billing_address",
+  "billing_tax_id",
+  "sb_notes",
+  "internal_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "account_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Account Name",
+   "reqd": 1
+  },
+  {
+   "default": "Individual",
+   "fieldname": "account_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Account Type",
+   "options": "Individual\nAgency\nDeveloper\nERP Customer\nBroker",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nSuspended\nClosed",
+   "search_index": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Slug",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "cb_33",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "primary_user",
+   "fieldtype": "Link",
+   "label": "Primary User",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_public_profile",
+   "fieldtype": "Section Break",
+   "label": "Public Profile"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "cover_image",
+   "fieldtype": "Attach Image",
+   "label": "Cover Image"
+  },
+  {
+   "fieldname": "about",
+   "fieldtype": "Text Editor",
+   "label": "About"
+  },
+  {
+   "fieldname": "cb_34",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "label": "Location",
+   "options": "Marketplace Location"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "default": "1",
+   "fieldname": "public_profile",
+   "fieldtype": "Check",
+   "label": "Public Profile"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_business_registration",
+   "fieldtype": "Section Break",
+   "label": "Business Registration"
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "label": "Commercial Registration Number"
+  },
+  {
+   "fieldname": "license_number",
+   "fieldtype": "Data",
+   "label": "Brokerage / RERA Licence"
+  },
+  {
+   "fieldname": "cb_35",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Tax ID"
+  },
+  {
+   "fieldname": "established_year",
+   "fieldtype": "Int",
+   "label": "Established Year"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_verification_and_trust",
+   "fieldtype": "Section Break",
+   "label": "Verification and Trust"
+  },
+  {
+   "default": "Unverified",
+   "fieldname": "verification_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Verification Status",
+   "options": "Unverified\nPending\nVerified\nRejected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Datetime",
+   "label": "Verified On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_by",
+   "fieldtype": "Link",
+   "label": "Verified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_36",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "0",
+   "description": "Listings from trusted accounts skip moderation (when enabled in settings).",
+   "fieldname": "is_trusted",
+   "fieldtype": "Check",
+   "label": "Is Trusted"
+  },
+  {
+   "fieldname": "featured_until",
+   "fieldtype": "Datetime",
+   "label": "Featured Until",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_team",
+   "fieldtype": "Section Break",
+   "label": "Team"
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "label": "Members",
+   "options": "Marketplace Account Member"
+  },
+  {
+   "fieldname": "tab_subscription",
+   "fieldtype": "Tab Break",
+   "label": "Subscription"
+  },
+  {
+   "fieldname": "current_subscription",
+   "fieldtype": "Link",
+   "label": "Current Subscription",
+   "options": "Marketplace Subscription",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_plan",
+   "fieldtype": "Link",
+   "label": "Current Plan",
+   "options": "Marketplace Subscription Plan",
+   "read_only": 1
+  },
+  {
+   "default": "Plan Default",
+   "description": "Granted lets the account publish even without a plan that allows it. Blocked stops all publishing.",
+   "fieldname": "publishing_permission",
+   "fieldtype": "Select",
+   "label": "Publishing Permission",
+   "options": "Plan Default\nGranted\nBlocked"
+  },
+  {
+   "collapsible": 1,
+   "description": "Set by an administrator. Blank uses the plan's value.",
+   "fieldname": "sb_quota_overrides",
+   "fieldtype": "Section Break",
+   "label": "Quota Overrides"
+  },
+  {
+   "fieldname": "override_max_listings",
+   "fieldtype": "Int",
+   "label": "Max Active Listings"
+  },
+  {
+   "fieldname": "override_featured_credits",
+   "fieldtype": "Int",
+   "label": "Featured Credits per Cycle"
+  },
+  {
+   "fieldname": "cb_37",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "override_api_requests",
+   "fieldtype": "Int",
+   "label": "API Requests per Day"
+  },
+  {
+   "fieldname": "override_max_agents",
+   "fieldtype": "Int",
+   "label": "Max Agents"
+  },
+  {
+   "fieldname": "override_max_installations",
+   "fieldtype": "Int",
+   "label": "Max ERP Installations"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_billing_details",
+   "fieldtype": "Section Break",
+   "label": "Billing Details"
+  },
+  {
+   "fieldname": "billing_name",
+   "fieldtype": "Data",
+   "label": "Billing Name"
+  },
+  {
+   "fieldname": "billing_email",
+   "fieldtype": "Data",
+   "label": "Billing Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "cb_38",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "billing_address",
+   "fieldtype": "Small Text",
+   "label": "Billing Address"
+  },
+  {
+   "fieldname": "billing_tax_id",
+   "fieldtype": "Data",
+   "label": "Billing Tax ID"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Small Text",
+   "label": "Internal Notes"
+  }
+ ],
+ "image_field": "logo",
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Accounts",
+ "name": "Marketplace Account",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Finance"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "account_name,account_type,email",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "account_name",
+ "track_changes": 1
+}

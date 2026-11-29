@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "category",
+  "bedrooms",
+  "area_from",
+  "area_to",
+  "price_from",
+  "available_units"
+ ],
+ "fields": [
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Marketplace Property Category"
+  },
+  {
+   "fieldname": "bedrooms",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Bedrooms"
+  },
+  {
+   "fieldname": "area_from",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Area From (sqm)"
+  },
+  {
+   "fieldname": "area_to",
+   "fieldtype": "Float",
+   "label": "Area To (sqm)"
+  },
+  {
+   "fieldname": "price_from",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Price From"
+  },
+  {
+   "fieldname": "available_units",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Available Units"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Core",
+ "name": "Marketplace Project Unit Type",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

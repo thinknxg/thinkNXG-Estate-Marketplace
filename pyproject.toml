@@ -1,0 +1,25 @@
+[project]
+name = "thinknxg_estate_marketplace"
+authors = [{ name = "Kreatao", email = "sales@kreatao.com" }]
+description = "thinkNXG Estate Marketplace: global property buy, sell, rent and lease marketplace and SaaS platform on thinkNXG ERP"
+requires-python = ">=3.14"
+readme = "README.md"
+license = { text = "MIT" }
+dynamic = ["version"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://thinknxg.com/estate"
+Repository = "https://github.com/thinknxg/thinkNXG-Estate-Marketplace"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0-dev,<17.0.0"
+erpnext = ">=16.0.0-dev,<17.0.0"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"

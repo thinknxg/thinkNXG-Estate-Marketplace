@@ -1,0 +1,994 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:MP-{#######}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_overview",
+  "title",
+  "status",
+  "is_public",
+  "transaction_type",
+  "rental_term",
+  "cb_14",
+  "category",
+  "segment",
+  "completion_status",
+  "handover_date",
+  "available_from",
+  "sb_publisher",
+  "account",
+  "agent",
+  "cb_15",
+  "branch",
+  "project",
+  "sb_price",
+  "price",
+  "currency",
+  "price_period",
+  "price_on_request",
+  "negotiable",
+  "cb_16",
+  "price_base",
+  "annual_price_base",
+  "service_charge",
+  "deposit",
+  "cheques",
+  "tab_location",
+  "location",
+  "location_label",
+  "country",
+  "city_name",
+  "area_name",
+  "cb_17",
+  "address",
+  "hide_exact_location",
+  "latitude",
+  "longitude",
+  "tab_details",
+  "bedrooms",
+  "bathrooms",
+  "built_up_area",
+  "plot_area",
+  "area_unit",
+  "area_sqm",
+  "plot_area_sqm",
+  "cb_18",
+  "furnishing",
+  "parking_spaces",
+  "floor_number",
+  "total_floors",
+  "year_built",
+  "ownership_type",
+  "view",
+  "permit_number",
+  "sb_features",
+  "balcony",
+  "swimming_pool",
+  "cb_19",
+  "garden",
+  "pet_friendly",
+  "cb_20",
+  "maid_room",
+  "study_room",
+  "sb_amenities_and_attributes",
+  "amenities",
+  "attributes",
+  "tab_description_and_media",
+  "description",
+  "translations",
+  "sb_media",
+  "images",
+  "cover_image",
+  "video_urls",
+  "virtual_tour_url",
+  "floor_plans",
+  "documents",
+  "tab_publishing",
+  "published_on",
+  "expires_on",
+  "last_renewed_on",
+  "off_market_reason",
+  "verification_status",
+  "is_verified",
+  "cb_21",
+  "moderation_notes",
+  "submitted_on",
+  "reviewed_by",
+  "reviewed_on",
+  "sb_promotion",
+  "featured_level",
+  "featured_until",
+  "top_search_until",
+  "cb_22",
+  "rank_score",
+  "sb_source_system",
+  "source_system",
+  "erp_installation",
+  "source_doctype",
+  "source_name",
+  "cb_23",
+  "source_key",
+  "sync_status",
+  "last_synced_on",
+  "source_payload_hash",
+  "sb_quality_and_trust",
+  "fingerprint",
+  "duplicate_of",
+  "is_suspicious",
+  "suspicion_reasons",
+  "cb_24",
+  "open_report_count",
+  "sb_seo",
+  "route",
+  "meta_title",
+  "meta_description",
+  "sb_counters",
+  "view_count",
+  "lead_count",
+  "cb_25",
+  "wishlist_count",
+  "impression_count"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_overview",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "length": 160,
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 0,
+   "default": "Draft",
+   "description": "Changed through the publishing actions, never by editing the field.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nPending Review\nPublished\nRejected\nSuspended\nUnpublished\nExpired\nArchived",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "description": "On the public website right now.",
+   "fieldname": "is_public",
+   "fieldtype": "Check",
+   "label": "Is Public",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Sale",
+   "fieldname": "transaction_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Transaction Type",
+   "options": "Sale\nRent\nLease",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval:doc.transaction_type!='Sale'",
+   "fieldname": "rental_term",
+   "fieldtype": "Select",
+   "label": "Rental Term",
+   "options": "\nLong Term\nShort Term\nVacation\nCo-Living\nShared Accommodation"
+  },
+  {
+   "fieldname": "cb_14",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Marketplace Property Category",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "category.segment",
+   "fieldname": "segment",
+   "fieldtype": "Data",
+   "label": "Segment",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Ready",
+   "fieldname": "completion_status",
+   "fieldtype": "Select",
+   "label": "Completion Status",
+   "options": "Ready\nUnder Construction\nOff-Plan",
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval:doc.completion_status!='Ready'",
+   "fieldname": "handover_date",
+   "fieldtype": "Date",
+   "label": "Handover Date"
+  },
+  {
+   "fieldname": "available_from",
+   "fieldtype": "Date",
+   "label": "Available From"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_publisher",
+   "fieldtype": "Section Break",
+   "label": "Publisher"
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Account",
+   "options": "Marketplace Account",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "agent",
+   "fieldtype": "Link",
+   "label": "Agent",
+   "options": "Marketplace Agent",
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_15",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Marketplace Agency Branch"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Marketplace Project",
+   "search_index": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_price",
+   "fieldtype": "Section Break",
+   "label": "Price"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price",
+   "options": "currency",
+   "reqd": 0
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "Total",
+   "fieldname": "price_period",
+   "fieldtype": "Select",
+   "label": "Price Period",
+   "options": "Total\nPer Year\nPer Month\nPer Week\nPer Night"
+  },
+  {
+   "default": "0",
+   "fieldname": "price_on_request",
+   "fieldtype": "Check",
+   "label": "Price On Request"
+  },
+  {
+   "default": "0",
+   "fieldname": "negotiable",
+   "fieldtype": "Check",
+   "label": "Negotiable"
+  },
+  {
+   "fieldname": "cb_16",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "price_base",
+   "fieldtype": "Float",
+   "label": "Price in Base Currency",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Rents normalised to a year so monthly and yearly rents sort together.",
+   "fieldname": "annual_price_base",
+   "fieldtype": "Float",
+   "label": "Yearly Price in Base Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "service_charge",
+   "fieldtype": "Currency",
+   "label": "Service Charge",
+   "options": "currency"
+  },
+  {
+   "fieldname": "deposit",
+   "fieldtype": "Currency",
+   "label": "Security Deposit",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cheques",
+   "fieldtype": "Int",
+   "label": "Number of Cheques / Payments"
+  },
+  {
+   "fieldname": "tab_location",
+   "fieldtype": "Tab Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "label": "Location",
+   "options": "Marketplace Location",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "location_label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Location Label",
+   "read_only": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Country",
+   "options": "Country",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "city_name",
+   "fieldtype": "Data",
+   "label": "City Name",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "area_name",
+   "fieldtype": "Data",
+   "label": "Area Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_17",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "default": "1",
+   "description": "Show an approximate area on the map instead of the exact pin.",
+   "fieldname": "hide_exact_location",
+   "fieldtype": "Check",
+   "label": "Hide Exact Location"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "7",
+   "search_index": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "7",
+   "search_index": 1
+  },
+  {
+   "fieldname": "tab_details",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "bedrooms",
+   "fieldtype": "Int",
+   "label": "Bedrooms",
+   "search_index": 1
+  },
+  {
+   "fieldname": "bathrooms",
+   "fieldtype": "Int",
+   "label": "Bathrooms"
+  },
+  {
+   "fieldname": "built_up_area",
+   "fieldtype": "Float",
+   "label": "Built Up Area"
+  },
+  {
+   "fieldname": "plot_area",
+   "fieldtype": "Float",
+   "label": "Plot Area"
+  },
+  {
+   "default": "sqm",
+   "fieldname": "area_unit",
+   "fieldtype": "Select",
+   "label": "Area Unit",
+   "options": "sqm\nsqft"
+  },
+  {
+   "fieldname": "area_sqm",
+   "fieldtype": "Float",
+   "label": "Built-up Area (sqm)",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "plot_area_sqm",
+   "fieldtype": "Float",
+   "label": "Plot Area (sqm)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_18",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "furnishing",
+   "fieldtype": "Select",
+   "label": "Furnishing",
+   "options": "\nUnfurnished\nSemi Furnished\nFully Furnished",
+   "search_index": 1
+  },
+  {
+   "fieldname": "parking_spaces",
+   "fieldtype": "Int",
+   "label": "Parking Spaces"
+  },
+  {
+   "fieldname": "floor_number",
+   "fieldtype": "Int",
+   "label": "Floor Number"
+  },
+  {
+   "fieldname": "total_floors",
+   "fieldtype": "Int",
+   "label": "Total Floors"
+  },
+  {
+   "fieldname": "year_built",
+   "fieldtype": "Int",
+   "label": "Year Built"
+  },
+  {
+   "fieldname": "ownership_type",
+   "fieldtype": "Select",
+   "label": "Ownership Type",
+   "options": "\nFreehold\nLeasehold\nUsufruct\nOther"
+  },
+  {
+   "fieldname": "view",
+   "fieldtype": "Data",
+   "label": "View"
+  },
+  {
+   "fieldname": "permit_number",
+   "fieldtype": "Data",
+   "label": "Advertising Permit / Licence Number"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_features",
+   "fieldtype": "Section Break",
+   "label": "Features"
+  },
+  {
+   "default": "0",
+   "fieldname": "balcony",
+   "fieldtype": "Check",
+   "label": "Balcony"
+  },
+  {
+   "default": "0",
+   "fieldname": "swimming_pool",
+   "fieldtype": "Check",
+   "label": "Swimming Pool"
+  },
+  {
+   "fieldname": "cb_19",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "0",
+   "fieldname": "garden",
+   "fieldtype": "Check",
+   "label": "Garden"
+  },
+  {
+   "default": "0",
+   "fieldname": "pet_friendly",
+   "fieldtype": "Check",
+   "label": "Pet Friendly"
+  },
+  {
+   "fieldname": "cb_20",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "0",
+   "fieldname": "maid_room",
+   "fieldtype": "Check",
+   "label": "Maid Room"
+  },
+  {
+   "default": "0",
+   "fieldname": "study_room",
+   "fieldtype": "Check",
+   "label": "Study Room"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_amenities_and_attributes",
+   "fieldtype": "Section Break",
+   "label": "Amenities and Attributes"
+  },
+  {
+   "fieldname": "amenities",
+   "fieldtype": "Table MultiSelect",
+   "label": "Amenities",
+   "options": "Marketplace Listing Amenity"
+  },
+  {
+   "fieldname": "attributes",
+   "fieldtype": "Table",
+   "label": "Attributes",
+   "options": "Marketplace Listing Attribute Value"
+  },
+  {
+   "fieldname": "tab_description_and_media",
+   "fieldtype": "Tab Break",
+   "label": "Description and Media"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "translations",
+   "fieldtype": "Table",
+   "label": "Translations",
+   "options": "Marketplace Listing Translation"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_media",
+   "fieldtype": "Section Break",
+   "label": "Media"
+  },
+  {
+   "fieldname": "images",
+   "fieldtype": "Table",
+   "label": "Images",
+   "options": "Marketplace Listing Image"
+  },
+  {
+   "fieldname": "cover_image",
+   "fieldtype": "Attach Image",
+   "label": "Cover Image",
+   "read_only": 1
+  },
+  {
+   "description": "YouTube or Vimeo links, one per line.",
+   "fieldname": "video_urls",
+   "fieldtype": "Small Text",
+   "label": "Video Links"
+  },
+  {
+   "fieldname": "virtual_tour_url",
+   "fieldtype": "Data",
+   "label": "Virtual Tour Link"
+  },
+  {
+   "fieldname": "floor_plans",
+   "fieldtype": "Table",
+   "label": "Floor Plans",
+   "options": "Marketplace Listing Floor Plan"
+  },
+  {
+   "description": "Private. Seen only by moderators and the publishing account.",
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Marketplace Listing Document"
+  },
+  {
+   "fieldname": "tab_publishing",
+   "fieldtype": "Tab Break",
+   "label": "Publishing"
+  },
+  {
+   "fieldname": "published_on",
+   "fieldtype": "Datetime",
+   "label": "Published On",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Date",
+   "label": "Expires On",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "last_renewed_on",
+   "fieldtype": "Date",
+   "label": "Last Renewed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "off_market_reason",
+   "fieldtype": "Select",
+   "label": "Off Market Reason",
+   "options": "\nSold\nRented\nWithdrawn\nQuota Exceeded\nSource Unavailable",
+   "read_only": 1
+  },
+  {
+   "default": "Unverified",
+   "fieldname": "verification_status",
+   "fieldtype": "Select",
+   "label": "Verification Status",
+   "options": "Unverified\nPending\nVerified\nRejected",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_verified",
+   "fieldtype": "Check",
+   "label": "Is Verified",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_21",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "moderation_notes",
+   "fieldtype": "Small Text",
+   "label": "Moderation Notes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_on",
+   "fieldtype": "Datetime",
+   "label": "Reviewed On",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_promotion",
+   "fieldtype": "Section Break",
+   "label": "Promotion"
+  },
+  {
+   "description": "0 standard, 1 featured, 2 premium, 3 spotlight. Set by active promotions.",
+   "fieldname": "featured_level",
+   "fieldtype": "Int",
+   "label": "Featured Level",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "featured_until",
+   "fieldtype": "Datetime",
+   "label": "Featured Until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "top_search_until",
+   "fieldtype": "Datetime",
+   "label": "Top Search Until",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_22",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "rank_score",
+   "fieldtype": "Float",
+   "label": "Rank Score",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_source_system",
+   "fieldtype": "Section Break",
+   "label": "Source System"
+  },
+  {
+   "default": "Marketplace",
+   "fieldname": "source_system",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Source System",
+   "options": "Marketplace\nthinkNXG Estate ERP\nAPI",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erp_installation",
+   "fieldtype": "Link",
+   "label": "Erp Installation",
+   "options": "Marketplace ERP Installation",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Data",
+   "label": "Source Doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_name",
+   "fieldtype": "Data",
+   "label": "Source Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_23",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "description": "installation:doctype:name. Stops a property being published twice.",
+   "fieldname": "source_key",
+   "fieldtype": "Data",
+   "label": "Source Key",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "Not Applicable",
+   "fieldname": "sync_status",
+   "fieldtype": "Select",
+   "label": "Sync Status",
+   "options": "Not Applicable\nIn Sync\nPending\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_synced_on",
+   "fieldtype": "Datetime",
+   "label": "Last Synced On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_payload_hash",
+   "fieldtype": "Data",
+   "label": "Source Payload Hash",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_quality_and_trust",
+   "fieldtype": "Section Break",
+   "label": "Quality and Trust"
+  },
+  {
+   "fieldname": "fingerprint",
+   "fieldtype": "Data",
+   "label": "Fingerprint",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "duplicate_of",
+   "fieldtype": "Link",
+   "label": "Duplicate Of",
+   "options": "Marketplace Property Listing",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_suspicious",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Is Suspicious",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suspicion_reasons",
+   "fieldtype": "Small Text",
+   "label": "Suspicion Reasons",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_24",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "open_report_count",
+   "fieldtype": "Int",
+   "label": "Open Report Count",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_seo",
+   "fieldtype": "Section Break",
+   "label": "SEO"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "meta_title",
+   "fieldtype": "Data",
+   "label": "Meta Title"
+  },
+  {
+   "fieldname": "meta_description",
+   "fieldtype": "Small Text",
+   "label": "Meta Description"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_counters",
+   "fieldtype": "Section Break",
+   "label": "Counters"
+  },
+  {
+   "fieldname": "view_count",
+   "fieldtype": "Int",
+   "label": "View Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lead_count",
+   "fieldtype": "Int",
+   "label": "Lead Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_25",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "wishlist_count",
+   "fieldtype": "Int",
+   "label": "Wishlist Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "impression_count",
+   "fieldtype": "Int",
+   "label": "Impression Count",
+   "read_only": 1
+  }
+ ],
+ "image_field": "cover_image",
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Core",
+ "name": "Marketplace Property Listing",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Finance"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "title,location_label,status",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

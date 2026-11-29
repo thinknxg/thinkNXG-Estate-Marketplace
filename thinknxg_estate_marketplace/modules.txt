@@ -1,0 +1,6 @@
+thinkNXG Estate Marketplace
+Marketplace Core
+Marketplace Accounts
+Marketplace Subscriptions
+Marketplace Leads
+Marketplace Integrations

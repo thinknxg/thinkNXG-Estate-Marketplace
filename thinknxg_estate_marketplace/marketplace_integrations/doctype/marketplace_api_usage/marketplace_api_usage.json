@@ -1,0 +1,112 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "installation",
+  "account",
+  "usage_date",
+  "cb_78",
+  "requests",
+  "rejected"
+ ],
+ "fields": [
+  {
+   "fieldname": "installation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Installation",
+   "options": "Marketplace ERP Installation",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "options": "Marketplace Account",
+   "search_index": 1
+  },
+  {
+   "fieldname": "usage_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Usage Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_78",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "requests",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Requests"
+  },
+  {
+   "fieldname": "rejected",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Rejected"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Integrations",
+ "name": "Marketplace API Usage",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

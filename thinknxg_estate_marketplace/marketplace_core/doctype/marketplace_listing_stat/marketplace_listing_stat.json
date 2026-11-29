@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "listing",
+  "stat_date",
+  "account",
+  "cb_30",
+  "impressions",
+  "views",
+  "contact_clicks",
+  "call_clicks",
+  "whatsapp_clicks",
+  "wishlist_adds",
+  "shares",
+  "leads"
+ ],
+ "fields": [
+  {
+   "fieldname": "listing",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Listing",
+   "options": "Marketplace Property Listing",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "stat_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Stat Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "options": "Marketplace Account",
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_30",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "impressions",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Impressions"
+  },
+  {
+   "fieldname": "views",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Views"
+  },
+  {
+   "fieldname": "contact_clicks",
+   "fieldtype": "Int",
+   "label": "Contact Clicks"
+  },
+  {
+   "fieldname": "call_clicks",
+   "fieldtype": "Int",
+   "label": "Call Clicks"
+  },
+  {
+   "fieldname": "whatsapp_clicks",
+   "fieldtype": "Int",
+   "label": "WhatsApp Clicks"
+  },
+  {
+   "fieldname": "wishlist_adds",
+   "fieldtype": "Int",
+   "label": "Wishlist Adds"
+  },
+  {
+   "fieldname": "shares",
+   "fieldtype": "Int",
+   "label": "Shares"
+  },
+  {
+   "fieldname": "leads",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Leads"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Core",
+ "name": "Marketplace Listing Stat",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

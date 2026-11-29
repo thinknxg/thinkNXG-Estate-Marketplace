@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:gateway_name",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "gateway_name",
+  "provider",
+  "is_enabled",
+  "is_test_mode",
+  "sort_order",
+  "cb_57",
+  "publishable_key",
+  "secret_key",
+  "webhook_secret",
+  "sb_availability",
+  "supported_currencies",
+  "countries",
+  "cb_58",
+  "instructions"
+ ],
+ "fields": [
+  {
+   "fieldname": "gateway_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Gateway Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Manual",
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Provider",
+   "options": "Manual\nStripe\nRazorpay",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Enabled"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_test_mode",
+   "fieldtype": "Check",
+   "label": "Is Test Mode"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "cb_57",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "depends_on": "eval:doc.provider!='Manual'",
+   "fieldname": "publishable_key",
+   "fieldtype": "Data",
+   "label": "Publishable / Key ID"
+  },
+  {
+   "depends_on": "eval:doc.provider!='Manual'",
+   "fieldname": "secret_key",
+   "fieldtype": "Password",
+   "label": "Secret Key"
+  },
+  {
+   "depends_on": "eval:doc.provider!='Manual'",
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook Secret"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_availability",
+   "fieldtype": "Section Break",
+   "label": "Availability"
+  },
+  {
+   "description": "Currency codes, one per line. Blank = any.",
+   "fieldname": "supported_currencies",
+   "fieldtype": "Small Text",
+   "label": "Supported Currencies"
+  },
+  {
+   "description": "Country names, one per line. Blank = any.",
+   "fieldname": "countries",
+   "fieldtype": "Small Text",
+   "label": "Countries"
+  },
+  {
+   "fieldname": "cb_58",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "description": "Shown to the buyer for manual payments (bank transfer details).",
+   "fieldname": "instructions",
+   "fieldtype": "Text Editor",
+   "label": "Payment Instructions"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Marketplace Subscriptions",
+ "name": "Marketplace Payment Gateway",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Finance",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
