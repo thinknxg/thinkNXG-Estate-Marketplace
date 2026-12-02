@@ -1,7 +1,7 @@
 Starting test run with parameters: site=erp.test, app=thinknxg_estate, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
 View detailed logs (using --verbose): /home/frappe/work/frappe-bench/logs/frappe.testing.log
 
-Running 139 integration tests for thinknxg_estate
+Running 148 integration tests for thinknxg_estate
 
 thinknxg_estate.tests.test_estate_integration.TestCompatibilityAndCRM
     ✔  test_commission_plans
@@ -10,7 +10,7 @@ thinknxg_estate.tests.test_estate_integration.TestCompatibilityAndCRM
     ✔  test_voice_command_handlers_resolve
 
 thinknxg_estate.tests.test_estate_integration.TestLeasingLifecycle
-    ✔  test_cancel_releases_unit_and_cancels_open_installments  (2.04s)
+    ✔  test_cancel_releases_unit_and_cancels_open_installments  (2.1s)
     ✔  test_pdc_submit_creates_payment_entry
     ✔  test_second_draft_on_same_unit_is_blocked
     ✔  test_submit_creates_schedule_deposit_and_occupies_unit
@@ -28,13 +28,12 @@ thinknxg_estate.tests.test_estate_integration.TestTenantSecurity
     ✔  test_access_code_portal_is_off_by_default
     ✔  test_tenant_cannot_record_own_payment
     ✔  test_tenant_cannot_run_finance_actions_on_own_documents
-       ▸  /home/frappe/work/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
-       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
-       ▸  
-       ▸    deprecation_warning(
     ✔  test_tenant_only_sees_own_leases
     ✔  test_tenant_termination_is_a_request_by_default
     ✔  test_website_users_cannot_call_staff_apis
+
+thinknxg_estate.tests.test_marketplace_connector.TestClientNonce
+    ✔  test_every_request_has_its_own_nonce
 
 thinknxg_estate.tests.test_marketplace_connector.TestConnectorIntake
     ✔  test_bad_signature_is_refused
@@ -44,6 +43,16 @@ thinknxg_estate.tests.test_marketplace_connector.TestConnectorIntake
     ✔  test_replayed_nonce_returns_first_response
     ✔  test_stale_timestamp_is_refused
     ✔  test_wrong_installation_is_refused
+
+thinknxg_estate.tests.test_marketplace_connector.TestRepublication
+    ✔  test_identical_content_after_rented_does_not_replay_a_stale_published
+    ✔  test_publish_after_unseen_archive_keeps_history
+    ✔  test_publishing_a_rented_record_opens_nothing_new
+    ✔  test_rented_then_new_rental
+    ✔  test_repeated_publish_does_not_duplicate
+    ✔  test_sold_then_new_sale
+    ✔  test_status_comes_from_the_marketplace_answer
+    ✔  test_status_webhook_updates_the_right_publication
 
 thinknxg_estate.tests.test_marketplace_connector.TestSigningVector
     ✔  test_matches_marketplace
@@ -184,10 +193,6 @@ thinknxg_estate.tests.test_lease_termination_settlement.TestLeaseTerminationSett
     ✔  test_context_requires_write_permission
     ✔  test_deposit_refund_pays_out_the_balance_only
     ✔  test_different_posting_date
-       ▸  /home/frappe/work/frappe-bench/apps/frappe/frappe/utils/redis_wrapper.py:53: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2026-11-20) deprecated for removal (from v17 onwards); note:
-       ▸   `frappe.cache()` is deprecated, use `frappe.cache` instead.
-       ▸  
-       ▸    deprecation_warning(
     ✔  test_duplicate_submission_is_refused
     ✔  test_early_termination_deposit_refund_with_charges_payable
     ✔  test_failed_accounting_leaves_no_partial_termination
@@ -210,6 +215,6 @@ thinknxg_estate.tests.test_lease_termination_settlement.TestLeaseTerminationSett
 
 
 ----------------------------------------------------------------------
-Ran 139 tests in 18.194s
+Ran 148 tests in 19.333s
 
 OK (skipped=9)

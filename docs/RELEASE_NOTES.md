@@ -29,6 +29,11 @@
 * Moderation, verification with private documents, reports with auto-suspend, duplicate/photo/scam/price
   signals, account controls, logs, five reports, workspace.
 
+### Republishing
+* A property that was Rented or Sold and is offered again gets a **new listing**; the archived listing stays as
+  history with its enquiries, views and analytics (`previous_listing` links them). Status calls list every
+  listing of a source and mark the current one (`is_current`).
+
 ### Known limitations
 * Renewals are paid through a payment link (no stored cards / automatic charging).
 * Plan upgrades are charged at the full price of the new plan (no proration).

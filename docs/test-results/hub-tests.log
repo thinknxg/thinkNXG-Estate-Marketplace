@@ -1,10 +1,10 @@
 Starting test run with parameters: site=hub.test, app=thinknxg_estate_marketplace, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
 View detailed logs (using --verbose): /home/frappe/work/frappe-bench/logs/frappe.testing.log
 
-Running 65 integration tests for thinknxg_estate_marketplace
+Running 72 integration tests for thinknxg_estate_marketplace
 
 thinknxg_estate_marketplace.tests.test_monetisation.TestCredits
-    ✔  test_cannot_promote_others_or_unpublished  (2.36s)
+    ✔  test_cannot_promote_others_or_unpublished  (2.1s)
     ✔  test_promotion_expiry_clears_featured_level
     ✔  test_spend_and_insufficient
     ✔  test_unspent_plan_credits_expire_fifo
@@ -56,6 +56,15 @@ thinknxg_estate_marketplace.tests.test_integration_api.TestLeadDelivery
     ✔  test_pull_and_ack
     ✔  test_webhook_is_signed_and_marks_lead_synced
 
+thinknxg_estate_marketplace.tests.test_integration_api.TestRepublication
+    ✔  test_identical_content_after_explicit_rented_unpublish_still_gets_a_new_listing
+    ✔  test_rented_then_new_rental_creates_new_published_listing
+    ✔  test_repeated_publish_does_not_duplicate
+    ✔  test_second_cycle_archives_again_and_history_stays
+    ✔  test_sold_then_new_sale_creates_new_published_listing
+    ✔  test_status_endpoint_lists_every_cycle_with_the_current_one_marked
+    ✔  test_unavailable_property_does_not_create_a_listing_when_archived
+
 thinknxg_estate_marketplace.tests.test_marketplace.TestAccounts
     ✔  test_admin_override_and_block
     ✔  test_new_account_starts_on_free_plan
@@ -82,10 +91,6 @@ thinknxg_estate_marketplace.tests.test_marketplace.TestListings
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestPortalIsolation
     ✔  test_portal_apis_never_cross_accounts
-       ▸  /home/frappe/work/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
-       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
-       ▸  
-       ▸    deprecation_warning(
     ✔  test_portal_writes_only_whitelisted_fields
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestSearch
@@ -102,7 +107,7 @@ thinknxg_estate_marketplace.tests.test_marketplace.TestTrust
 
 
 ----------------------------------------------------------------------
-Ran 65 tests in 23.775s
+Ran 72 tests in 27.014s
 
 OK
 
@@ -121,6 +126,6 @@ thinknxg_estate_marketplace.tests.unit.test_pure.TestSigning
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.016s
+Ran 5 tests in 0.011s
 
 OK

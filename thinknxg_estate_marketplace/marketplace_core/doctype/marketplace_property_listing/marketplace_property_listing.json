@@ -111,6 +111,7 @@
   "source_name",
   "cb_23",
   "source_key",
+  "previous_listing",
   "sync_status",
   "last_synced_on",
   "source_payload_hash",
@@ -794,12 +795,20 @@
    "label": ""
   },
   {
-   "description": "installation:doctype:name. Stops a property being published twice.",
+   "description": "installation:doctype:name for the current listing of a property. An archived (Sold or Rented) listing keeps a distinct key so the property can be listed again.",
    "fieldname": "source_key",
    "fieldtype": "Data",
    "label": "Source Key",
    "read_only": 1,
    "unique": 1
+  },
+  {
+   "description": "The earlier, archived listing of the same property.",
+   "fieldname": "previous_listing",
+   "fieldtype": "Link",
+   "label": "Previous Listing",
+   "options": "Marketplace Property Listing",
+   "read_only": 1
   },
   {
    "default": "Not Applicable",

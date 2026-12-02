@@ -36,7 +36,7 @@ def listing_state():
 	inst = _state()["creds"]["installation"]
 	rows = frappe.get_all("Marketplace Property Listing", filters={"erp_installation": inst},
 	                      fields=["name", "status", "is_public", "price", "currency", "source_key", "off_market_reason",
-	                              "featured_level", "title", "route"])
+	                              "featured_level", "title", "route", "previous_listing"], order_by="creation asc")
 	images = frappe.get_all("Marketplace Listing Image", filters={"parent": ["in", [r.name for r in rows] or ["-"]]},
 	                        fields=["image", "source_url", "processing_status", "thumbnail"])
 	print(json.dumps({"listings": rows, "images": images}, default=str))
@@ -57,6 +57,19 @@ def approve(listing):
 		listings.approve(doc, "Administrator")
 	frappe.db.commit()
 	print(json.dumps({"status": doc.status, "suspicion": doc.suspicion_reasons}))
+
+
+def approve_all():
+	"""Approve every listing of the installation that waits in the moderation queue."""
+	from thinknxg_estate_marketplace.services import listings
+	inst = _state()["creds"]["installation"]
+	done = []
+	for name in frappe.get_all("Marketplace Property Listing", {"erp_installation": inst, "status": "Pending Review"},
+	                           pluck="name"):
+		listings.approve(frappe.get_doc("Marketplace Property Listing", name), "Administrator")
+		done.append(name)
+	frappe.db.commit()
+	print(json.dumps({"approved": done}))
 
 
 def enquire(listing):

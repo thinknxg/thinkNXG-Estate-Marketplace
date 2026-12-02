@@ -25,7 +25,13 @@ would publish to a portal feed, and receive marketplace leads in their Estate CR
    quotas and moderation, downloads the photos, and returns the listing status and URL.
 6. When the source changes (`on_update` of Unit/Property with *auto sync*), the connector re-sends the
    payload if its hash changed. Price, details and photos update in place — no duplicate listing.
-   A unit that becomes Occupied takes the listing off the website (*Rented*); a sold property → *Sold*.
+   A unit that becomes Occupied takes the listing off the website and **archives** it (*Rented*, or *Sold* for a
+   sale offer); a sold property → *Sold*.
+   **Offering the property again** (a new rental, a new sale) starts a **new listing**: an archived listing is
+   history and is never reactivated. It keeps its enquiries, views, promotions and analytics, and the new
+   listing links back to it (*Previous Listing*). Repeated publish clicks never create a second new listing.
+   The ERP shows the status the marketplace reports for each listing, and keeps one *Marketplace Publication*
+   per listing, so every earlier offer stays visible on the Property or Unit.
 7. Enquiries, viewing requests and rental applications on ERP listings become **Marketplace Leads**, are
    delivered to the ERP by signed webhook (`lead.created`) and become **RE Leads**.
    If webhooks cannot reach the ERP (firewall), the connector pulls leads every 15 minutes and acknowledges them.

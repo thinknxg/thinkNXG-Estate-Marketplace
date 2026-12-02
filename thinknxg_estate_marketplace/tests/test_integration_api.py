@@ -265,3 +265,104 @@ class TestLeadDelivery(ERPCase):
 		self.assertEqual(out["message"]["acknowledged"], 1)
 		_s, out = call("pull_leads", self.creds, {})
 		self.assertNotIn(lead.lead_uid, [l["lead_uid"] for l in out["message"]["leads"]])
+
+
+class TestRepublication(ERPCase):
+	"""A property that was Rented or Sold and is then offered again gets its own, new listing."""
+
+	def _publish(self, name, **kw):
+		_s, out = call("upsert_listing", self.creds, payload(name, **kw))
+		return out["message"]
+
+	def _off_market(self, name, reason, **kw):
+		return self._publish(name, available=False, off_market_reason=reason, **kw)
+
+	def test_rented_then_new_rental_creates_new_published_listing(self):
+		first = self._publish("UNIT-R1")
+		old = first["listing"]
+		self.assertEqual(first["status"], "Published")
+		# an enquiry and some views on the first rental
+		lead = leads.create(listing=old, full_name="Omar Buyer", email="omar@example.com", phone="+96891234567",
+		                    message="Is it available?", consent=1)
+		frappe.db.set_value("Marketplace Property Listing", old, "view_count", 17)
+		self.assertEqual(self._off_market("UNIT-R1", "Rented")["status"], "Archived")
+		self.assertEqual(frappe.db.get_value("Marketplace Property Listing", old, "status"), "Archived")
+
+		again = self._publish("UNIT-R1", price=520)
+		self.assertTrue(again["created"], again)
+		self.assertNotEqual(again["listing"], old)
+		self.assertEqual(again["status"], "Published")
+		self.assertTrue(again["is_public"])
+		# the first rental is intact: archived, same price, its views and its lead
+		o = frappe.db.get_value("Marketplace Property Listing", old,
+		                        ["status", "price", "view_count", "off_market_reason", "is_public"], as_dict=True)
+		self.assertEqual((o.status, o.price, o.view_count, o.off_market_reason, o.is_public), ("Archived", 480, 17,
+		                                                                                      "Rented", 0))
+		self.assertEqual(frappe.db.get_value("Marketplace Lead", lead.name, "listing"), old)
+		self.assertEqual(frappe.db.count("Marketplace Property Listing", {"erp_installation": self.inst.name}), 2)
+		# the current listing owns the source key; the old one keeps a distinct archived key
+		key = f"{self.inst.installation_id}:Unit:UNIT-R1"
+		self.assertEqual(frappe.db.get_value("Marketplace Property Listing", {"source_key": key}), again["listing"])
+		self.assertNotEqual(frappe.db.get_value("Marketplace Property Listing", old, "source_key"), key)
+
+	def test_sold_then_new_sale_creates_new_published_listing(self):
+		first = self._publish("UNIT-R2", transaction_type="Sale", price=250000, price_period=None)
+		self.assertEqual(self._off_market("UNIT-R2", "Sold", transaction_type="Sale", price=250000,
+		                                  price_period=None)["status"], "Archived")
+		again = self._publish("UNIT-R2", transaction_type="Sale", price=265000, price_period=None)
+		self.assertTrue(again["created"])
+		self.assertNotEqual(again["listing"], first["listing"])
+		self.assertEqual(again["status"], "Published")
+		self.assertEqual(frappe.db.get_value("Marketplace Property Listing", first["listing"], "status"), "Archived")
+		self.assertEqual(frappe.db.get_value("Marketplace Property Listing", first["listing"], "price"), 250000)
+
+	def test_repeated_publish_does_not_duplicate(self):
+		self._publish("UNIT-R3")
+		self._off_market("UNIT-R3", "Rented")
+		a = self._publish("UNIT-R3", price=530)
+		b = self._publish("UNIT-R3", price=530)          # same content again
+		c = self._publish("UNIT-R3", price=530)
+		self.assertEqual({a["listing"], b["listing"], c["listing"]}, {a["listing"]})
+		self.assertFalse(b["changed"])
+		self.assertEqual(frappe.db.count("Marketplace Property Listing", {"erp_installation": self.inst.name}), 2)
+
+	def test_second_cycle_archives_again_and_history_stays(self):
+		l1 = self._publish("UNIT-R4")["listing"]
+		self._off_market("UNIT-R4", "Rented")
+		l2 = self._publish("UNIT-R4", price=500)["listing"]
+		self._off_market("UNIT-R4", "Rented")
+		l3 = self._publish("UNIT-R4", price=510)["listing"]
+		self.assertEqual(len({l1, l2, l3}), 3)
+		self.assertEqual([frappe.db.get_value("Marketplace Property Listing", n, "status") for n in (l1, l2, l3)],
+		                 ["Archived", "Archived", "Published"])
+		self.assertEqual(len({frappe.db.get_value("Marketplace Property Listing", n, "source_key")
+		                      for n in (l1, l2, l3)}), 3)
+
+	def test_unavailable_property_does_not_create_a_listing_when_archived(self):
+		self._publish("UNIT-R5")
+		self._off_market("UNIT-R5", "Sold")
+		out = self._off_market("UNIT-R5", "Sold")        # still unavailable: nothing new
+		self.assertFalse(out.get("created"))
+		self.assertEqual(frappe.db.count("Marketplace Property Listing", {"erp_installation": self.inst.name}), 1)
+
+	def test_status_endpoint_lists_every_cycle_with_the_current_one_marked(self):
+		l1 = self._publish("UNIT-R6")["listing"]
+		self._off_market("UNIT-R6", "Rented")
+		l2 = self._publish("UNIT-R6", price=505)["listing"]
+		_s, out = call("listing_status", self.creds, {"sources": [{"doctype": "Unit", "name": "UNIT-R6"}]})
+		rows = {r["name"]: r for r in out["message"]["listings"]}
+		self.assertEqual(set(rows), {l1, l2})
+		self.assertEqual(rows[l2]["is_current"], 1)
+		self.assertEqual(rows[l1]["is_current"], 0)
+		self.assertEqual((rows[l1]["status"], rows[l2]["status"]), ("Archived", "Published"))
+
+	def test_identical_content_after_explicit_rented_unpublish_still_gets_a_new_listing(self):
+		first = self._publish("UNIT-R7")
+		status, out = call("unpublish", self.creds, {"source": {"doctype": "Unit", "name": "UNIT-R7"}, "reason": "Rented"})
+		self.assertEqual(out["message"]["status"], "Archived")
+		again = self._publish("UNIT-R7")      # byte-identical payload to the first publication
+		self.assertTrue(again["created"])
+		self.assertNotEqual(again["listing"], first["listing"])
+		self.assertEqual(again["status"], "Published")
+		self.assertEqual(frappe.db.get_value("Marketplace Property Listing", again["listing"], "previous_listing"),
+		                 first["listing"])

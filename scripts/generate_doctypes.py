@@ -386,7 +386,10 @@ doctype("Marketplace Property Listing", CORE, autoname="format:MP-{#######}", ti
 	L("erp_installation", "Marketplace ERP Installation", ro=True, idx=True),
 	F("source_doctype", ro=True), F("source_name", ro=True),
 	C(),
-	F("source_key", ro=True, unique=1, description="installation:doctype:name. Stops a property being published twice."),
+	F("source_key", ro=True, unique=1, description="installation:doctype:name for the current listing of a property. "
+	  "An archived (Sold or Rented) listing keeps a distinct key so the property can be listed again."),
+	L("previous_listing", "Marketplace Property Listing", ro=True,
+	  description="The earlier, archived listing of the same property."),
 	Sel("sync_status", ["Not Applicable", "In Sync", "Pending", "Failed"], ro=True),
 	F("last_synced_on", "Datetime", ro=True), F("source_payload_hash", ro=True),
 	S("Quality and Trust", collapsible=True),

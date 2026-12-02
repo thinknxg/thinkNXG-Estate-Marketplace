@@ -1,6 +1,8 @@
 """Arabic translations merged into locale/ar.po by scripts/merge_ar.py. Keys must match msgids exactly."""
 
 AR = {
+	"Offered again as {0}": "عُرض مجددًا بإعلان جديد {0}",
+	"New listing for a property that was {0} ({1})": "إعلان جديد لعقار كان {0} ({1})",
 	"A property marketplace built on thinkNXG: one place to discover homes and commercial space, and one platform for the professionals who market them.": "سوق عقاري مبني على thinkNXG: مكان واحد لاكتشاف المنازل والمساحات التجارية، ومنصة واحدة للمحترفين الذين يسوّقونها.",
 	"About": "نبذة", "About the project": "عن المشروع", "About this property": "عن هذا العقار", "About us": "من نحن",
 	"About {0}": "عن {0}", "Add your property": "أضف عقارك", "Agencies": "الوكالات",

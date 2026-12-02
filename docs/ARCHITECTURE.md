@@ -92,7 +92,12 @@ JSON on disk drifts from the generator. Controllers are hand-written.
 ## 5. Listing ownership and the source key
 
 ERP listings carry `source_key = <installation>:<doctype>:<name>` (unique index). Re-publishing updates the
-same listing; changing the source unit's availability takes it off the site with an `off_market_reason`;
+current listing of that property; changing the source unit's availability takes it off the site with an
+`off_market_reason`. A *Sold* or *Rented* listing is **Archived**, which is final: when the property is offered
+again the archived listing gives up the source key (it becomes `<key>#<listing>`), a new listing is created and
+linked to it through `previous_listing`, and everything that belongs to the old listing (leads, views, promotions,
+analytics, comments) stays with it. The row lock on the current key serialises concurrent requests, and the unique
+index guarantees one current listing per property;
 revoking an installation unpublishes its listings ("Source Unavailable"). Leads, viewings, stats and
 invoices are never deleted with a listing; published listings cannot be deleted at all (archive instead).
 

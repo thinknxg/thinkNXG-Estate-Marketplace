@@ -55,7 +55,7 @@ in **Marketplace API Usage** (per installation per day).
 | `bulk_upsert` | `{"items": [payload, …]}` (≤ *Max Items per Bulk Request*, plan needs bulk publishing) | `{results: [...], ok, failed}` |
 | `unpublish` | `{"source": {"doctype", "name"}, "reason"?}` | listing status |
 | `feature_listing` | `{"source": {...}, "package": "<Promotion Package>"}` | promotion, credits spent, featured level |
-| `listing_status` | `{"sources": [{"doctype","name"}, …]}` | `{listings: [...]}` |
+| `listing_status` | `{"sources": [{"doctype","name"}, …]}` | `{listings: [...]}`: every listing of each source (history included) with `status`, `is_current`, `off_market_reason`, `previous_listing`, `url` |
 | `pull_leads` | `{"limit"?}` | `{leads: [...]}` not yet acknowledged |
 | `ack_leads` | `{"acks": [{"lead_uid", "erp_lead"}]}` | `{acknowledged: n}` |
 

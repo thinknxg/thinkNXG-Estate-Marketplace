@@ -1644,6 +1644,10 @@ msgstr ""
 msgid "New developments"
 msgstr ""
 
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "New listing for a property that was {0} ({1})"
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/marketplace.html
 msgid "New listings are moderated and duplicates or suspicious adverts are flagged before they go live."
 msgstr ""
@@ -1758,6 +1762,10 @@ msgstr ""
 
 #: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_report/marketplace_listing_report.json
 msgid "Offensive Content"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/erp_sync.py
+msgid "Offered again as {0}"
 msgstr ""
 
 #: thinknxg_estate_marketplace/www/mp/profile.py

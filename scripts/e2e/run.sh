@@ -32,3 +32,14 @@ echo "== 15. pull mode: new lead, erp pulls";      x $HUB $H.set_delivery "['Pul
 echo "== 16. erp: unit occupied -> off market";    x $ERP $E.set_occupied; x $HUB $H.listing_state
 echo "== 17. erp: publications";                   x $ERP $E.publication_state
 echo "== 18. hub: sync log";                       x $HUB $H.sync_logs
+echo "== 19. erp: new rental (unit vacant again, same content) -> new listing"
+x $ERP $E.set_vacant; x $ERP $E.publish_as "['Rent', 1]"; x $HUB $H.approve_all; x $HUB $H.listing_state
+echo "== 20. erp: repeated publish clicks -> no duplicates"
+x $ERP $E.publish_as "['Rent', 3]"; x $HUB $H.listing_state
+echo "== 21. erp: status shown is the marketplace's answer"
+x $ERP $E.refresh; x $ERP $E.publication_state
+echo "== 22. erp: rented again -> archived; sale offer -> new listing"
+x $ERP $E.set_occupied; x $ERP $E.set_vacant; x $ERP $E.publish_as "['Sale', 1]"; x $HUB $H.approve_all; x $HUB $H.listing_state
+echo "== 23. erp: sold -> archived; new sale -> new listing; history intact"
+x $ERP $E.set_occupied; x $ERP $E.set_vacant; x $ERP $E.publish_as "['Sale', 2]"; x $HUB $H.approve_all
+x $HUB $H.listing_state; x $ERP $E.publication_state

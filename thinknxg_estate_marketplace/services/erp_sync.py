@@ -2,7 +2,12 @@
 
 The marketplace keeps its own listing record. An ERP property is identified by
 `source_key = <installation_id>:<source doctype>:<source name>`, which is unique, so publishing
-the same property twice updates one listing instead of creating a duplicate. The ERP's database
+the same property twice updates one listing instead of creating a duplicate.
+
+A listing that ended as Sold or Rented is Archived and is history: it is never reactivated. When the same
+property is offered again (a new rental, a new sale) the archived listing gives up the source key
+(`<key>#<listing>`) and a new listing is created for the new offer, linked to the old one through
+`previous_listing`. Enquiries, views, promotions and analytics stay with the listing they belong to. The ERP's database
 is never read and its records are never exposed: the connector sends a payload, the marketplace
 validates it and owns the result.
 
@@ -131,14 +136,22 @@ def upsert(inst, payload):
 		raise PayloadError(_("source.doctype and source.name are required"))
 	key = source_key(inst, cstr(src["doctype"])[:140], cstr(src["name"])[:140])
 	digest = listings.payload_hash(payload)
-	name = frappe.db.get_value("Marketplace Property Listing", {"source_key": key})
+	# the row lock serialises concurrent requests for one property: the second one sees the first one's result
+	name = frappe.db.get_value("Marketplace Property Listing", {"source_key": key}, "name", for_update=True)
 	doc = frappe.get_doc("Marketplace Property Listing", name) if name else None
 	if doc and doc.account != inst.account:
 		raise frappe.PermissionError(_("This listing belongs to another account."))
+	available = payload.get("available", True) not in (False, 0, "0", "false")
+	previous = None
+	if doc and doc.status == "Archived":
+		# Sold / Rented is the end of that listing. Still unavailable: nothing to do. Offered again: new listing.
+		if not available:
+			return _result(doc, created=False, changed=False, warnings=warnings)
+		previous = retire(doc, key)
+		doc = None
 	if doc and doc.source_payload_hash == digest:
 		return _result(doc, created=False, changed=False, warnings=warnings)
 
-	available = payload.get("available", True) not in (False, 0, "0", "false")
 	if not doc and not available:
 		return {"ok": True, "listing": None, "status": "Not Published", "created": False, "changed": False,
 		        "warnings": [_("The property is not available, so nothing was published.")]}
@@ -156,7 +169,7 @@ def upsert(inst, payload):
 		doc = frappe.new_doc("Marketplace Property Listing")
 		doc.update({"account": inst.account, "status": "Draft", "source_system": "thinkNXG Estate ERP",
 		            "erp_installation": inst.name, "source_doctype": src["doctype"], "source_name": src["name"],
-		            "source_key": key})
+		            "source_key": key, "previous_listing": previous.name if previous else None})
 	doc.title = cstr(payload["title"])[:160]
 	doc.description = cstr(payload.get("description"))[:20000]
 	doc.transaction_type = payload["transaction_type"]
@@ -195,6 +208,10 @@ def upsert(inst, payload):
 	doc.flags.ignore_permissions = True
 	if created:
 		doc.insert(ignore_permissions=True)
+		if previous:
+			previous.add_comment("Info", _("Offered again as {0}").format(doc.name))
+			doc.add_comment("Info", _("New listing for a property that was {0} ({1})").format(
+				(previous.off_market_reason or "off the market").lower(), previous.name))
 	else:
 		doc.save(ignore_permissions=True)
 
@@ -216,6 +233,14 @@ def upsert(inst, payload):
 	elif doc.status == "Published" and doc.is_suspicious and listings.needs_review(doc):
 		listings._set_status(doc, "Pending Review", _("Changed content needs review"))
 	return _result(doc, created, True, warnings)
+
+
+def retire(doc, key):
+	"""Free the source key of an archived listing (kept as history) so the property can be listed again."""
+	retired = f"{key[:110]}#{doc.name}"
+	frappe.db.set_value("Marketplace Property Listing", doc.name, "source_key", retired, update_modified=False)
+	doc.source_key = retired
+	return doc
 
 
 def _sync_images(doc, images, warnings):
@@ -286,17 +311,22 @@ def feature(inst, doctype, name, package):
 
 
 def status(inst, refs):
-	keys = [source_key(inst, r.get("doctype"), r.get("name")) for r in refs or [] if r.get("doctype") and r.get("name")]
-	if not keys:
-		rows = frappe.get_all("Marketplace Property Listing", filters={"erp_installation": inst.name},
-		                      fields=["name", "status", "is_public", "source_doctype", "source_name", "route",
-		                              "featured_level", "expires_on", "moderation_notes", "view_count", "lead_count"],
-		                      limit=1000)
+	"""The state of the installation's listings. A property that was listed more than once has one row per
+	listing; `is_current` marks the one that owns the property today (the others are history)."""
+	fields = ["name", "status", "is_public", "source_doctype", "source_name", "source_key", "route", "featured_level",
+	          "expires_on", "moderation_notes", "off_market_reason", "previous_listing", "view_count", "lead_count"]
+	refs = [r for r in refs or [] if r.get("doctype") and r.get("name")]
+	if not refs:
+		rows = frappe.get_all("Marketplace Property Listing", filters={"erp_installation": inst.name}, fields=fields,
+		                      limit=1000, order_by="creation desc")
 	else:
-		rows = frappe.get_all("Marketplace Property Listing", filters={"source_key": ["in", keys[:500]]},
-		                      fields=["name", "status", "is_public", "source_doctype", "source_name", "route",
-		                              "featured_level", "expires_on", "moderation_notes", "view_count", "lead_count"])
+		conditions = [{"erp_installation": inst.name, "source_doctype": cstr(r["doctype"]), "source_name": cstr(r["name"])}
+		              for r in refs[:200]]
+		rows = []
+		for cond in conditions:
+			rows += frappe.get_all("Marketplace Property Listing", filters=cond, fields=fields, order_by="creation desc")
 	for r in rows:
+		r["is_current"] = 1 if r.pop("source_key") == source_key(inst, r["source_doctype"], r["source_name"]) else 0
 		r["url"] = frappe.utils.get_url(f"/listing/{r.pop('route')}")
 	return rows
 
