@@ -257,3 +257,128 @@ class TestPaymentProviders(MarketplaceTestCase):
 		order = orders.create_order(acc, [{"item_type": "Credit Pack", "credit_pack": "5 Featured Credits"}])
 		frappe.get_doc("Marketplace Order", order).mp_confirm_manual_payment(reference="BANK-123")
 		self.assertEqual(frappe.db.get_value("Marketplace Order", order, "status"), "Paid")
+
+
+def set_settings(**values):
+	for k, v in values.items():
+		frappe.db.set_single_value("Marketplace Settings", k, v)
+	frappe.clear_document_cache("Marketplace Settings", "Marketplace Settings")
+
+
+class TestTaxBasis(MarketplaceTestCase):
+	"""Tax follows the marketplace company's country, not the buyer's."""
+
+	def order(self, acc):
+		return frappe.get_doc("Marketplace Order", orders.create_order(
+			acc, [{"item_type": "Credit Pack", "credit_pack": "5 Featured Credits"}]))
+
+	def test_company_country_tax_applies_to_foreign_buyer(self):
+		acc, _ = make_account()
+		frappe.db.set_value("Marketplace Account", acc, "country", "India")
+		set_settings(tax_country="Oman", tax_basis="Marketplace company country")
+		o = self.order(acc)
+		self.assertEqual((o.tax_label, o.tax_rate), ("VAT", 5))
+		self.assertAlmostEqual(o.tax_amount, round(o.subtotal * 0.05, 2))
+		q = orders.tax_for(acc, "USD", 100)
+		self.assertEqual(q, ("VAT", 5, 5))
+
+	def test_default_country_is_used_when_tax_country_is_empty(self):
+		acc, _ = make_account()
+		frappe.db.set_value("Marketplace Account", acc, "country", "India")
+		set_settings(tax_country=None, default_country="United Arab Emirates", tax_basis="Marketplace company country")
+		self.assertEqual(orders.tax_for(acc, "USD", 100), ("VAT", 5, 5))
+
+	def test_buyer_country_basis_still_available(self):
+		acc, _ = make_account()
+		frappe.db.set_value("Marketplace Account", acc, "country", "India")
+		set_settings(tax_country="Oman", tax_basis="Buyer account country")
+		self.assertEqual(orders.tax_for(acc, "USD", 100), ("GST", 18, 18))
+
+	def test_no_company_country_falls_back_to_buyer(self):
+		acc, _ = make_account()
+		set_settings(tax_country=None, default_country=None, tax_basis="Marketplace company country")
+		self.assertEqual(orders.tax_for(acc, "USD", 100)[1], 5)  # buyer is Oman
+
+	def test_reverse_charge_only_for_foreign_business(self):
+		acc, _ = make_account()
+		frappe.db.set_value("Marketplace Account", acc, {"country": "India", "billing_tax_id": "29ABCDE1234F1Z5"})
+		set_settings(tax_country="Oman", tax_basis="Marketplace company country")
+		frappe.db.set_value("Marketplace Tax Rule", "Oman", "reverse_charge_for_business", 1)
+		try:
+			self.assertEqual(orders.tax_for(acc, "USD", 100), ("VAT (reverse charge)", 0, 0))
+			frappe.db.set_value("Marketplace Account", acc, "country", "Oman")
+			self.assertEqual(orders.tax_for(acc, "USD", 100), ("VAT", 5, 5))
+		finally:
+			frappe.db.set_value("Marketplace Tax Rule", "Oman", "reverse_charge_for_business", 0)
+
+
+class TestListingRenewalPayment(MarketplaceTestCase):
+	def setUp(self):
+		super().setUp()
+		set_settings(listing_renewal_fee=5, tax_country="Oman", tax_basis="Marketplace company country")
+
+	def tearDown(self):
+		set_settings(listing_renewal_fee=5, tax_country=None)
+		super().tearDown()
+
+	def setup_listing(self):
+		acc, user = make_account(plan="PROFESSIONAL")
+		frappe.db.set_value("Marketplace Account", acc, "is_trusted", 1)
+		doc = make_listing(acc, publish=True)
+		frappe.db.set_value("Marketplace Property Listing", doc.name, "expires_on", add_days(nowdate(), 3))
+		doc.reload()
+		return acc, doc
+
+	def test_direct_renewal_is_refused_when_a_fee_applies(self):
+		from thinknxg_estate_marketplace.services import listings
+		acc, doc = self.setup_listing()
+		with self.assertRaises(frappe.ValidationError):
+			listings.renew(doc)
+
+	def test_portal_renew_returns_checkout_item_and_does_not_extend(self):
+		from thinknxg_estate_marketplace.api import portal
+		acc, doc = self.setup_listing()
+		before = str(doc.expires_on)
+		frappe.set_user(frappe.db.get_value("Marketplace Account", acc, "primary_user"))
+		out = portal.listing_action(doc.name, "renew", account=acc)
+		self.assertTrue(out["payment_required"])
+		self.assertEqual(out["items"][0]["item_type"], "Listing Renewal")
+		self.assertEqual(out["items"][0]["subject"], doc.name)
+		self.assertEqual(str(frappe.db.get_value("Marketplace Property Listing", doc.name, "expires_on")), before)
+
+	def test_paid_renewal_extends_once_with_company_tax(self):
+		acc, doc = self.setup_listing()
+		frappe.db.set_value("Marketplace Account", acc, "country", "India")
+		before = getdate(doc.expires_on)
+		name = orders.create_order(acc, [{"item_type": "Listing Renewal", "subject": doc.name}])
+		order = frappe.get_doc("Marketplace Order", name)
+		self.assertEqual(order.order_type, "Renewal")
+		self.assertEqual(order.subtotal, 5)
+		self.assertEqual((order.tax_label, order.tax_rate), ("VAT", 5))
+		self.assertEqual(order.status, "Pending Payment")
+		self.assertEqual(getdate(frappe.db.get_value("Marketplace Property Listing", doc.name, "expires_on")), before)
+		orders.mark_paid(name, via="test")
+		orders.mark_paid(name, via="test")  # payment webhook and return redirect arriving together
+		after = getdate(frappe.db.get_value("Marketplace Property Listing", doc.name, "expires_on"))
+		self.assertGreater(after, before)
+		days = (after - before).days
+		orders.mark_paid(name, via="test")
+		self.assertEqual(getdate(frappe.db.get_value("Marketplace Property Listing", doc.name, "expires_on")), after)
+		self.assertEqual(frappe.db.get_value("Marketplace Property Listing", doc.name, "last_renewal_order"), name)
+		self.assertGreater(days, 0)
+
+	def test_cannot_pay_to_renew_someone_elses_listing(self):
+		acc, doc = self.setup_listing()
+		other, _ = make_account()
+		with self.assertRaises(frappe.PermissionError):
+			orders.create_order(other, [{"item_type": "Listing Renewal", "subject": doc.name}])
+
+	def test_free_renewal_when_fee_is_zero(self):
+		from thinknxg_estate_marketplace.services import listings
+		acc, doc = self.setup_listing()
+		set_settings(listing_renewal_fee=0)
+		before = getdate(doc.expires_on)
+		with self.assertRaises(frappe.ValidationError):
+			orders.create_order(acc, [{"item_type": "Listing Renewal", "subject": doc.name}])
+		listings.renew(doc)
+		self.assertGreater(getdate(doc.expires_on), before)

@@ -285,8 +285,30 @@ def unpublish(doc, reason="Withdrawn", note=None):
 	return _set_status(doc, target, note)
 
 
-def renew(doc):
-	"""Extend a published or expired listing by the plan's listing duration."""
+def renewal_fee():
+	"""(fee, currency) charged to renew one listing; a fee of 0 means renewals are free."""
+	s = settings()
+	return flt(s.listing_renewal_fee), s.base_currency
+
+
+def renew_paid(name, order):
+	"""Renew after the renewal order was paid. Safe to call again for the same order."""
+	doc = frappe.get_doc("Marketplace Property Listing", name)
+	if cstr(doc.last_renewal_order) == order:
+		return doc.name
+	renew(doc, paid=True)
+	frappe.db.set_value("Marketplace Property Listing", doc.name, "last_renewal_order", order, update_modified=False)
+	return doc.name
+
+
+def renew(doc, paid=False):
+	"""Extend a published or expired listing by the plan's listing duration.
+
+	When the marketplace charges a renewal fee the extension is applied only after the order is paid
+	(`paid=True`, from order fulfilment); the portal sends the owner to checkout instead.
+	"""
+	if not paid and renewal_fee()[0] > 0:
+		frappe.throw(_("Renewing this listing requires payment. Use the Renew button to pay."))
 	if doc.status not in ("Published", "Expired"):
 		frappe.throw(_("Only published or expired listings can be renewed."))
 	ent = entitlements.assert_can_publish(doc.account, listing=doc.name)

@@ -132,6 +132,8 @@ class TestListings(MarketplaceTestCase):
 		self.assertEqual(doc.status, "Expired")
 		self.assertFalse(doc.is_public)
 		frappe.db.set_value("Marketplace Account", acc, "is_trusted", 1)
+		frappe.db.set_single_value("Marketplace Settings", "listing_renewal_fee", 0)
+		frappe.clear_document_cache("Marketplace Settings", "Marketplace Settings")
 		listings.renew(doc)
 		self.assertEqual(doc.status, "Published")
 		self.assertEqual(str(doc.expires_on), add_days(nowdate(), 30))

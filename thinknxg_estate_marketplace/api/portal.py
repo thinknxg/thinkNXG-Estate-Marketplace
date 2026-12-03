@@ -164,6 +164,13 @@ def listing_action(name, action, account=None, reason=None):
 	elif action == "unpublish":
 		listings.unpublish(doc, reason or "Withdrawn")
 	elif action == "renew":
+		fee, currency = listings.renewal_fee()
+		if fee > 0:
+			# A paid renewal: the browser opens checkout with this item; the listing is extended only
+			# once the order is paid.
+			return {"name": doc.name, "status": doc.status, "expires_on": doc.expires_on, "payment_required": True,
+			        "items": [{"item_type": "Listing Renewal", "subject_type": "Marketplace Property Listing",
+			                   "subject": doc.name}]}
 		listings.renew(doc)
 	elif action == "mark_sold":
 		listings.unpublish(doc, "Sold")

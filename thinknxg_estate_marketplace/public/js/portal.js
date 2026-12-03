@@ -92,7 +92,7 @@
   window.addEventListener("popstate", () => render(location.pathname.replace(/^\/portal\/?/, "") || "overview"));
 
   async function render(section) {
-    section = section || "overview";
+    section = (section || "overview").split("?")[0];
     const [base, sub] = section.split("/");
     $$("a[data-s]", side).forEach((a) => a.classList.toggle("is-on", a.dataset.s === base));
     root.innerHTML = `<p class="mp-muted">${esc(window.MP.T.loading)}</p>`;
@@ -238,7 +238,11 @@
     const b = e.target.closest("[data-la]"); if (!b) return;
     if (b.dataset.la === "promote") { go("promote?listing=" + b.dataset.n); return; }
     if (b.dataset.la === "delete" && !confirm("Delete this draft?")) return;
-    await act(() => api("portal.listing_action", { name: b.dataset.n, action: b.dataset.la }), "Done");
+    const r = await act(() => api("portal.listing_action", { name: b.dataset.n, action: b.dataset.la }), b.dataset.la === "renew" ? "" : "Done");
+    if (r && r.payment_required) {
+      if (!isAdmin()) { toast("Only an account admin can pay for a renewal."); return; }
+      checkout(r.items); return;
+    }
     await loadContext(); render("listings");
   }
 
@@ -419,7 +423,9 @@
   };
 
   // ------------------------------------------------------------------ billing and checkout
+  let afterPay = "billing";
   async function checkout(items, coupon) {
+    afterPay = items.some((i) => i.item_type === "Listing Renewal") ? "listings" : "billing";
     const q = await act(() => api("billing.quote", { items, coupon: coupon || "" }));
     const m = modal(`<div class="mp-modal-head"><h3>Checkout</h3><button class="mp-iconbtn" data-close>×</button></div>
       ${table([{ label: "Item", key: "description" }, { label: "Amount", render: (r) => esc(money(r.amount, q.currency)), num: true }], q.items)}
@@ -440,13 +446,13 @@
   window.mpCheckout = checkout;
   function handlePayment(r, m) {
     const out = m ? $("[data-out]", m) : root;
-    if (r.status === "Paid" || r.redirect && r.status === "Paid") { toast("Paid"); if (m) m.remove(); loadContext().then(() => render("billing")); return; }
+    if (r.status === "Paid" || r.redirect && r.status === "Paid") { toast("Paid"); if (m) m.remove(); loadContext().then(() => render(afterPay)); return; }
     if (r.redirect) { location.href = r.redirect; return; }
     if (r.razorpay) {
       const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js";
       s.onload = () => { const rz = new window.Razorpay(Object.assign({}, r.razorpay, { handler: async (resp) => {
         const done = await act(() => call("billing.confirm_payment", Object.assign({ payment: r.payment }, resp)));
-        toast(done.status === "Succeeded" ? "Payment received" : "Payment " + done.status); if (m) m.remove(); loadContext().then(() => render("billing")); } })); rz.open(); };
+        toast(done.status === "Succeeded" ? "Payment received" : "Payment " + done.status); if (m) m.remove(); loadContext().then(() => render(afterPay)); } })); rz.open(); };
       document.body.appendChild(s); return;
     }
     if (r.instructions) { out.innerHTML = `<div class="mp-alert warn" style="margin-top:12px"><b>Reference: ${esc(r.reference)}</b><div>${r.instructions}</div></div>`; return; }

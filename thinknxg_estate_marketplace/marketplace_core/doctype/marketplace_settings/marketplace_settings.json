@@ -10,6 +10,8 @@
   "tagline",
   "base_currency",
   "default_country",
+  "tax_country",
+  "tax_basis",
   "cb_1",
   "enabled_languages",
   "support_email",
@@ -38,6 +40,7 @@
   "auto_suspend_report_count",
   "tab_subscriptions",
   "free_plan",
+  "listing_renewal_fee",
   "grace_days",
   "renewal_notice_days",
   "cb_4",
@@ -113,6 +116,21 @@
    "fieldtype": "Link",
    "label": "Default Country",
    "options": "Country"
+  },
+  {
+   "description": "Country of the company that sells plans, promotions and renewals. Its tax rule is charged on every order. Leave empty to use the Default Country.",
+   "fieldname": "tax_country",
+   "fieldtype": "Link",
+   "label": "Tax Country",
+   "options": "Country"
+  },
+  {
+   "default": "Marketplace company country",
+   "description": "Marketplace company country: every order carries the tax of the Tax Country (for example VAT 5%). Buyer account country: the tax rule of the buyer's own country.",
+   "fieldname": "tax_basis",
+   "fieldtype": "Select",
+   "label": "Charge Tax By",
+   "options": "Marketplace company country\nBuyer account country"
   },
   {
    "fieldname": "cb_1",
@@ -277,6 +295,14 @@
    "fieldtype": "Link",
    "label": "Free Plan",
    "options": "Marketplace Subscription Plan"
+  },
+  {
+   "default": "5",
+   "description": "Charged in the base currency each time a published or expired listing is renewed, before tax. 0 renews listings without payment.",
+   "fieldname": "listing_renewal_fee",
+   "fieldtype": "Currency",
+   "label": "Listing Renewal Fee",
+   "options": "base_currency"
   },
   {
    "default": "7",

@@ -287,4 +287,8 @@ AR.update({
 	"Uses the same photo as listing {0} from another publisher.": "يستخدم نفس صورة الإعلان {0} من ناشر آخر.",
 	"Find your next property, anywhere.": "اعثر على عقارك القادم، في أي مكان.",
 	"Most popular": "الأكثر طلبًا",
+	"Listing renewal · {0}": "تجديد الإعلان · {0}",
+	"You can only renew your own listings.": "يمكنك تجديد إعلاناتك فقط.",
+	"Listing renewal is free; no payment is needed.": "تجديد الإعلان مجاني ولا حاجة إلى دفع.",
+	"Renewing this listing requires payment. Use the Renew button to pay.": "يتطلب تجديد هذا الإعلان الدفع. استخدم زر التجديد للدفع.",
 })

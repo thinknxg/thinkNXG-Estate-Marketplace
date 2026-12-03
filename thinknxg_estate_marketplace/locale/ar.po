@@ -436,6 +436,10 @@ msgstr "شراء أو استئجار عقار"
 msgid "Buy, rent and lease property"
 msgstr "شراء العقارات واستئجارها وتأجيرها"
 
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_settings/marketplace_settings.json
+msgid "Buyer account country"
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/mp/profile.html
 msgid "Call"
 msgstr "اتصال"
@@ -1408,6 +1412,18 @@ msgstr "الإعلان"
 msgid "Listing period ended"
 msgstr "انتهت فترة الإعلان"
 
+#: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_order_item/marketplace_order_item.json
+msgid "Listing Renewal"
+msgstr ""
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "Listing renewal is free; no payment is needed."
+msgstr "تجديد الإعلان مجاني ولا حاجة إلى دفع."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "Listing renewal · {0}"
+msgstr "تجديد الإعلان · {0}"
+
 #: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_advertisement/marketplace_advertisement.json
 msgid "Listing Sidebar"
 msgstr ""
@@ -1506,6 +1522,10 @@ msgstr ""
 
 #: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_request/marketplace_verification_request.json
 msgid "Marketplace Agent"
+msgstr ""
+
+#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_settings/marketplace_settings.json
+msgid "Marketplace company country"
 msgstr ""
 
 #: thinknxg_estate_marketplace/www/mp/pricing.html
@@ -2423,6 +2443,10 @@ msgstr ""
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "Renewed"
 msgstr "مجدد"
+
+#: thinknxg_estate_marketplace/services/listings.py
+msgid "Renewing this listing requires payment. Use the Renew button to pay."
+msgstr "يتطلب تجديد هذا الإعلان الدفع. استخدم زر التجديد للدفع."
 
 #: thinknxg_estate_marketplace/www/marketplace.html
 msgid "Rent"
@@ -3431,6 +3455,10 @@ msgstr "يمكنك حفظ حتى {0} عمليات بحث."
 #: thinknxg_estate_marketplace/services/promotions.py
 msgid "You can only promote your own records."
 msgstr "يمكنك ترويج سجلاتك فقط."
+
+#: thinknxg_estate_marketplace/services/orders.py
+msgid "You can only renew your own listings."
+msgstr "يمكنك تجديد إعلاناتك فقط."
 
 #: thinknxg_estate_marketplace/services/verification.py
 msgid "You can only verify your own records."

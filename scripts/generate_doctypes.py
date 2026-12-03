@@ -147,6 +147,13 @@ doctype("Marketplace Settings", CORE, issingle=1, permissions=perms(manager=FULL
 	L("base_currency", "Currency", default="USD", reqd=1,
 	  description="Prices in other currencies are converted to this currency for price filters and sorting."),
 	L("default_country", "Country"),
+	L("tax_country", "Country", label="Tax Country",
+	  description="Country of the company that sells plans, promotions and renewals. Its tax rule is charged on every order. "
+	              "Leave empty to use the Default Country."),
+	Sel("tax_basis", ["Marketplace company country", "Buyer account country"], default="Marketplace company country",
+	    label="Charge Tax By",
+	    description="Marketplace company country: every order carries the tax of the Tax Country (for example VAT 5%). "
+	                "Buyer account country: the tax rule of the buyer's own country."),
 	C(),
 	F("enabled_languages", "Small Text", default="en\nar", description="Language codes offered on the website, one per line."),
 	F("support_email", options="Email"), F("sales_email", options="Email"),
@@ -177,6 +184,9 @@ doctype("Marketplace Settings", CORE, issingle=1, permissions=perms(manager=FULL
 	T("Subscriptions"),
 	L("free_plan", "Marketplace Subscription Plan",
 	  description="Plan every new account starts on, and the fallback when a paid plan lapses."),
+	F("listing_renewal_fee", "Currency", default="5", opts="base_currency",
+	  description="Charged in the base currency each time a published or expired listing is renewed, before tax. "
+	              "0 renews listings without payment."),
 	F("grace_days", "Int", default="7", label="Grace Period (days)"),
 	F("renewal_notice_days", "Int", default="7"),
 	C(),
@@ -370,7 +380,7 @@ doctype("Marketplace Property Listing", CORE, autoname="format:MP-{#######}", ti
 	  description="Private. Seen only by moderators and the publishing account."),
 	T("Publishing"),
 	F("published_on", "Datetime", ro=True, idx=True), F("expires_on", "Date", ro=True, idx=True),
-	F("last_renewed_on", "Date", ro=True),
+	F("last_renewed_on", "Date", ro=True), F("last_renewal_order", ro=True),
 	Sel("off_market_reason", ["", "Sold", "Rented", "Withdrawn", "Quota Exceeded", "Source Unavailable"], ro=True),
 	Sel("verification_status", VERIFICATION, ro=True), Chk("is_verified", ro=True, idx=True),
 	C(),
@@ -744,7 +754,7 @@ doctype("Marketplace Payment Gateway", SUB, autoname="field:gateway_name",
 ])
 
 child("Marketplace Order Item", SUB, [
-	Sel("item_type", ["Subscription Plan", "Promotion Package", "Credit Pack"], lv=True),
+	Sel("item_type", ["Subscription Plan", "Promotion Package", "Credit Pack", "Listing Renewal"], lv=True),
 	F("description", lv=True), L("plan", "Marketplace Subscription Plan"), Sel("billing_cycle", [""] + CYCLES),
 	L("package", "Marketplace Promotion Package"), L("credit_pack", "Marketplace Credit Pack"),
 	F("subject_type"), F("subject"), L("target_location", "Marketplace Location"),

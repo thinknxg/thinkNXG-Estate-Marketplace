@@ -50,6 +50,19 @@ def price_items(account, items, currency=None):
 				frappe.throw(_("This credit pack is no longer offered."))
 			rate, cur = flt(pack.price), pack.currency
 			row.update(credit_pack=pack.name, rate=rate, description=_("{0} featured credits").format(pack.credits))
+		elif kind == "Listing Renewal":
+			from thinknxg_estate_marketplace.services.listings import renewal_fee
+			listing = frappe.db.get_value("Marketplace Property Listing", item.get("subject"),
+			                              ["account", "status", "title"], as_dict=True)
+			if not listing or listing.account != account:
+				frappe.throw(_("You can only renew your own listings."), frappe.PermissionError)
+			if listing.status not in ("Published", "Expired"):
+				frappe.throw(_("Only published or expired listings can be renewed."))
+			rate, cur = renewal_fee()
+			if rate <= 0:
+				frappe.throw(_("Listing renewal is free; no payment is needed."))
+			row.update(subject_type="Marketplace Property Listing", subject=item.get("subject"), qty=1, rate=rate,
+			           description=_("Listing renewal · {0}").format(item.get("subject")))
 		else:
 			frappe.throw(_("Unknown item."))
 		if order_currency and cur != order_currency:
@@ -105,13 +118,29 @@ def validate_coupon(code, account, items, subtotal, currency):
 	return coupon.name, _round(discount, currency)
 
 
+def tax_country(account):
+	"""Country whose tax rule applies to an order.
+
+	By default it is the country of the company that runs the marketplace (Settings > Tax Country, then
+	Default Country), so every order carries that company's tax. Settings can switch to the buyer's own
+	country. If the company country is not set, the buyer's country is the fallback.
+	"""
+	s = frappe.get_cached_doc("Marketplace Settings")
+	buyer = frappe.db.get_value("Marketplace Account", account, "country")
+	if s.tax_basis == "Buyer account country":
+		return buyer, buyer
+	return (s.tax_country or s.default_country or buyer), buyer
+
+
 def tax_for(account, currency, taxable):
-	acc = frappe.db.get_value("Marketplace Account", account, ["country", "billing_tax_id"], as_dict=True)
-	rule = frappe.db.get_value("Marketplace Tax Rule", acc.country, ["tax_label", "rate", "reverse_charge_for_business"],
-	                           as_dict=True) if acc.country else None
+	country, buyer = tax_country(account)
+	billing_tax_id = frappe.db.get_value("Marketplace Account", account, "billing_tax_id")
+	rule = frappe.db.get_value("Marketplace Tax Rule", country, ["tax_label", "rate", "reverse_charge_for_business"],
+	                           as_dict=True) if country else None
 	if not rule:
 		return None, 0, 0
-	if rule.reverse_charge_for_business and acc.billing_tax_id:
+	# Reverse charge is a cross-border rule: a business in the seller's own country still pays the local tax.
+	if rule.reverse_charge_for_business and billing_tax_id and (not buyer or buyer != country):
 		return f"{rule.tax_label} (reverse charge)", 0, 0
 	return rule.tax_label, flt(rule.rate), _round(taxable * flt(rule.rate) / 100, currency)
 
@@ -123,8 +152,8 @@ def create_order(account, items, coupon=None, gateway=None, order_type=None, cur
 	tax_label, tax_rate, tax = tax_for(account, cur, subtotal - discount)
 	if not order_type:
 		kinds = {i["item_type"] for i in priced}
-		order_type = "Subscription" if "Subscription Plan" in kinds else ("Promotion" if "Promotion Package" in kinds
-		                                                                   else "Credits")
+		order_type = "Subscription" if "Subscription Plan" in kinds else (
+			"Promotion" if "Promotion Package" in kinds else ("Renewal" if "Listing Renewal" in kinds else "Credits"))
 	if gateway and not frappe.db.get_value("Marketplace Payment Gateway", gateway, "is_enabled"):
 		frappe.throw(_("This payment method is not available."))
 	order = frappe.get_doc({
@@ -178,6 +207,9 @@ def mark_paid(order_name, payment=None, via=None):
 			                                            "Payment", order=order.name,
 			                                            target_location=item.target_location,
 			                                            target_category=item.target_category))
+		elif item.item_type == "Listing Renewal":
+			from thinknxg_estate_marketplace.services import listings
+			log.append("listing renewed " + listings.renew_paid(item.subject, order.name))
 		elif item.item_type == "Credit Pack":
 			credits = cint(frappe.db.get_value("Marketplace Credit Pack", item.credit_pack, "credits")) * cint(item.qty)
 			log.append("credits " + entitlements.add_credits(order.account, credits, "Purchase", "Marketplace Order",

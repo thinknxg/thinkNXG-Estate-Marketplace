@@ -90,6 +90,7 @@
   "published_on",
   "expires_on",
   "last_renewed_on",
+  "last_renewal_order",
   "off_market_reason",
   "verification_status",
   "is_verified",
@@ -661,6 +662,12 @@
    "fieldname": "last_renewed_on",
    "fieldtype": "Date",
    "label": "Last Renewed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_renewal_order",
+   "fieldtype": "Data",
+   "label": "Last Renewal Order",
    "read_only": 1
   },
   {

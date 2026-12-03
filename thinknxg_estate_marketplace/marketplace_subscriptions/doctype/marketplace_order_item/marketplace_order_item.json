@@ -27,7 +27,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Item Type",
-   "options": "Subscription Plan\nPromotion Package\nCredit Pack"
+   "options": "Subscription Plan\nPromotion Package\nCredit Pack\nListing Renewal"
   },
   {
    "fieldname": "description",

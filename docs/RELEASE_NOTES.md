@@ -29,6 +29,16 @@
 * Moderation, verification with private documents, reports with auto-suspend, duplicate/photo/scam/price
   signals, account controls, logs, five reports, workspace.
 
+### Portal: Promote, Renew and tax
+* **Promote** on My listings opens the Promote page with that listing selected (the router no longer treats
+  `promote?listing=…` as an unknown section).
+* **Renew** opens checkout when Marketplace Settings > Subscriptions > *Listing Renewal Fee* is above 0; the
+  listing is extended only after the order is paid, once per order (a fee of 0 renews without payment).
+  Existing sites get a fee of 5 (base currency) from the `v1_1` patch; change it in Settings.
+* **Tax** now follows the company that runs the marketplace: Settings > General > *Tax Country* (falls back to
+  *Default Country*), for example Oman VAT 5%, on every order. *Charge Tax By* can switch back to the buyer's
+  own country. Reverse charge applies only to buyers outside the Tax Country. Set the Tax Country after upgrading.
+
 ### Republishing
 * A property that was Rented or Sold and is offered again gets a **new listing**; the archived listing stays as
   history with its enquiries, views and analytics (`previous_listing` links them). Status calls list every
