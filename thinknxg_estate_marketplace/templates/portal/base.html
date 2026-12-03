@@ -15,7 +15,7 @@
 {% if meta.image %}<meta property="og:image" content="{{ meta.image }}"><meta name="twitter:image" content="{{ meta.image }}">{% endif %}
 <meta name="twitter:card" content="summary_large_image">
 {% if site.favicon %}<link rel="icon" href="{{ site.favicon }}">{% elif site.logo %}<link rel="icon" href="{{ site.logo }}">{% endif %}
-<link rel="stylesheet" href="/assets/thinknxg_estate_marketplace/css/portal.css">
+<link rel="stylesheet" href="/assets/thinknxg_estate_marketplace/css/portal.css?v={{ asset_v }}">
 <style>:root{--pp-primary:{{ theme.primary }};--pp-secondary:{{ theme.secondary }};--pp-font:{{ theme.font | safe }};}</style>
 {% for block in meta.json_ld or [] %}<script type="application/ld+json">{{ block | safe }}</script>{% endfor %}
 </head>
@@ -52,6 +52,6 @@
 </footer>
 {% if whatsapp %}<a class="pp-wa" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener" data-pp-click="whatsapp" aria-label="WhatsApp">WhatsApp</a>{% endif %}
 <script>window.PP={site:{{ site.subdomain | tojson }},viaPath:{{ (prefix != '') | tojson }},api:"/api/method/thinknxg_estate_marketplace.public_portal.api.portal."};</script>
-<script src="/assets/thinknxg_estate_marketplace/js/portal_site.js" defer></script>
+<script src="/assets/thinknxg_estate_marketplace/js/portal_site.js?v={{ asset_v }}" defer></script>
 </body>
 </html>

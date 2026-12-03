@@ -3,7 +3,7 @@
 {% extends "templates/base.html" %}
 {% block head_include %}
 {{ super() }}
-<link rel="stylesheet" href="/assets/thinknxg_estate_marketplace/css/marketplace.css">
+<link rel="stylesheet" href="/assets/thinknxg_estate_marketplace/css/marketplace.css?v={{ asset_v }}">
 <link rel="preload" href="/assets/frappe/css/fonts/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 {% if mp_canonical %}<link rel="canonical" href="{{ mp_canonical }}">{% endif %}
 {% if mp_noindex or mp.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
@@ -87,6 +87,6 @@
 {{ super() }}
 <script>window.MP = {{ {"lang": mp.lang, "rtl": mp.rtl, "user": mp.user.email if mp.user else None, "map": mp.map, "T": mp_t} | tojson }};</script>
 {% block mp_preload %}{% endblock %}
-<script src="/assets/thinknxg_estate_marketplace/js/marketplace.js"></script>
+<script src="/assets/thinknxg_estate_marketplace/js/marketplace.js?v={{ asset_v }}"></script>
 {% block mp_script %}{% endblock %}
 {% endblock %}

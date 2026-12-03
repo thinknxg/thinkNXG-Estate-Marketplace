@@ -16,6 +16,7 @@ from thinknxg_estate_marketplace.public_portal.services import (
 	domain_router, features, listing_aggregator, participant_resolver, portal_analytics, seo_manager,
 )
 from thinknxg_estate_marketplace.services.accounts import slugify
+from thinknxg_estate_marketplace.services.site import asset_version
 
 HEX = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 FONTS = {
@@ -269,7 +270,7 @@ class PortalPageRenderer(BaseRenderer):
 		if self.via_path:
 			meta.canonical = seo_manager.base_url(site, None) + path if seo_manager.primary_host(site) else None
 		wa = re.sub(r"\D", "", cstr(site.contact_whatsapp))
-		return frappe._dict(
+		return frappe._dict(asset_v=asset_version(),
 			site=site, acc=acc, agent=agent, prefix=self.prefix, base=base, meta=meta, theme=self._theme(),
 			menu=self._menu(), whatsapp=wa, about_html=sanitize_html(site.about or ""),
 			hero_heading=(site.hero_heading if customised and site.hero_heading else site.website_name),

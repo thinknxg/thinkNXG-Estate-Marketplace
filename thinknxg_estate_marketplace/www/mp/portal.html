@@ -33,5 +33,5 @@
 {% endblock %}
 {% block mp_script %}
 <script>window.MP_PORTAL = {{ {"section": section, "T": portal_t, "memberships": memberships} | tojson }};</script>
-<script src="/assets/thinknxg_estate_marketplace/js/portal.js"></script>
+<script src="/assets/thinknxg_estate_marketplace/js/portal.js?v={{ asset_v }}"></script>
 {% endblock %}

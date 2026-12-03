@@ -19,7 +19,32 @@ NAV = [
 ]
 
 
+_ASSET_V = {}
+
+
+def asset_version():
+	"""Cache-busting token that changes whenever a shipped CSS/JS file changes (file size + mtime)."""
+	import os
+	root = os.path.join(os.path.dirname(os.path.dirname(__file__)), "public")
+	sig = []
+	for sub in ("css", "js"):
+		d = os.path.join(root, sub)
+		if os.path.isdir(d):
+			for n in sorted(os.listdir(d)):
+				try:
+					st = os.stat(os.path.join(d, n))
+					sig.append((n, st.st_size, int(st.st_mtime)))
+				except OSError:
+					pass
+	key = hash(tuple(sig))
+	if _ASSET_V.get("key") != key:
+		import hashlib
+		_ASSET_V.update(key=key, v=hashlib.md5(repr(sig).encode()).hexdigest()[:10])
+	return _ASSET_V["v"]
+
+
 def site_context(context, active=None):
+	context.asset_v = asset_version()
 	s = frappe.get_cached_doc("Marketplace Settings")
 	user = frappe.session.user
 	context.no_cache = 1
