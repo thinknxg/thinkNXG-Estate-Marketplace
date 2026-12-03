@@ -1,0 +1,510 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:PW-{#####}",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "account",
+  "website_type",
+  "agent",
+  "status",
+  "cb_81",
+  "website_name",
+  "subdomain",
+  "tagline",
+  "theme",
+  "sb_branding",
+  "logo",
+  "favicon",
+  "banner_image",
+  "cb_82",
+  "primary_color",
+  "secondary_color",
+  "font_family",
+  "sb_content",
+  "hero_heading",
+  "hero_subheading",
+  "about",
+  "cb_83",
+  "contact_email",
+  "contact_phone",
+  "contact_whatsapp",
+  "contact_address",
+  "sb_social_links",
+  "facebook_url",
+  "instagram_url",
+  "x_url",
+  "cb_84",
+  "linkedin_url",
+  "youtube_url",
+  "sb_display",
+  "listing_layout",
+  "listings_per_page",
+  "default_sort",
+  "cb_85",
+  "show_search",
+  "show_featured",
+  "show_projects",
+  "show_agents",
+  "featured_limit",
+  "tab_seo",
+  "seo_title",
+  "seo_description",
+  "seo_keywords",
+  "og_image",
+  "noindex",
+  "robots_txt",
+  "tab_listings",
+  "listing_settings",
+  "tab_administration",
+  "override_max_domains",
+  "customization_override",
+  "premium_themes_override",
+  "analytics_override",
+  "cb_86",
+  "activated_on",
+  "cache_version",
+  "total_visits",
+  "total_property_views",
+  "total_enquiries",
+  "admin_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Account",
+   "options": "Marketplace Account",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Agent",
+   "fieldname": "website_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Website Type",
+   "options": "Agent\nAgency\nDeveloper\nERP Customer",
+   "read_only": 1
+  },
+  {
+   "description": "Agent websites show this agent's listings. Leave empty for agency, developer and ERP websites.",
+   "fieldname": "agent",
+   "fieldtype": "Link",
+   "label": "Agent",
+   "options": "Marketplace Agent",
+   "search_index": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nActive\nSuspended\nDisabled",
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_81",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "website_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Website Name",
+   "reqd": 1
+  },
+  {
+   "description": "Lower case letters, digits and hyphens.",
+   "fieldname": "subdomain",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Subdomain",
+   "reqd": 1,
+   "search_index": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "fieldname": "theme",
+   "fieldtype": "Link",
+   "label": "Theme",
+   "options": "Public Portal Theme"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_branding",
+   "fieldtype": "Section Break",
+   "label": "Branding"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Attach Image",
+   "label": "Favicon"
+  },
+  {
+   "fieldname": "banner_image",
+   "fieldtype": "Attach Image",
+   "label": "Banner Image"
+  },
+  {
+   "fieldname": "cb_82",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Color"
+  },
+  {
+   "fieldname": "secondary_color",
+   "fieldtype": "Color",
+   "label": "Secondary Color"
+  },
+  {
+   "fieldname": "font_family",
+   "fieldtype": "Select",
+   "label": "Font Family",
+   "options": "\nModern Sans\nClassic Serif\nHumanist Sans"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_content",
+   "fieldtype": "Section Break",
+   "label": "Content"
+  },
+  {
+   "fieldname": "hero_heading",
+   "fieldtype": "Data",
+   "label": "Hero Heading"
+  },
+  {
+   "fieldname": "hero_subheading",
+   "fieldtype": "Small Text",
+   "label": "Hero Subheading"
+  },
+  {
+   "fieldname": "about",
+   "fieldtype": "Text Editor",
+   "label": "About"
+  },
+  {
+   "fieldname": "cb_83",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "fieldname": "contact_whatsapp",
+   "fieldtype": "Data",
+   "label": "Contact Whatsapp"
+  },
+  {
+   "fieldname": "contact_address",
+   "fieldtype": "Small Text",
+   "label": "Contact Address"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_social_links",
+   "fieldtype": "Section Break",
+   "label": "Social Links"
+  },
+  {
+   "fieldname": "facebook_url",
+   "fieldtype": "Data",
+   "label": "Facebook Url"
+  },
+  {
+   "fieldname": "instagram_url",
+   "fieldtype": "Data",
+   "label": "Instagram Url"
+  },
+  {
+   "fieldname": "x_url",
+   "fieldtype": "Data",
+   "label": "X (Twitter) URL"
+  },
+  {
+   "fieldname": "cb_84",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "linkedin_url",
+   "fieldtype": "Data",
+   "label": "Linkedin Url"
+  },
+  {
+   "fieldname": "youtube_url",
+   "fieldtype": "Data",
+   "label": "Youtube Url"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_display",
+   "fieldtype": "Section Break",
+   "label": "Display"
+  },
+  {
+   "default": "Grid",
+   "fieldname": "listing_layout",
+   "fieldtype": "Select",
+   "label": "Listing Layout",
+   "options": "Grid\nList"
+  },
+  {
+   "default": "12",
+   "fieldname": "listings_per_page",
+   "fieldtype": "Int",
+   "label": "Listings Per Page"
+  },
+  {
+   "default": "Curated",
+   "fieldname": "default_sort",
+   "fieldtype": "Select",
+   "label": "Default Sort",
+   "options": "Curated\nNewest\nPrice: Low to High\nPrice: High to Low"
+  },
+  {
+   "fieldname": "cb_85",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "1",
+   "fieldname": "show_search",
+   "fieldtype": "Check",
+   "label": "Show Search"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_featured",
+   "fieldtype": "Check",
+   "label": "Show Featured"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_projects",
+   "fieldtype": "Check",
+   "label": "Show Projects"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_agents",
+   "fieldtype": "Check",
+   "label": "Show Agents"
+  },
+  {
+   "default": "6",
+   "fieldname": "featured_limit",
+   "fieldtype": "Int",
+   "label": "Featured Limit"
+  },
+  {
+   "fieldname": "tab_seo",
+   "fieldtype": "Tab Break",
+   "label": "SEO"
+  },
+  {
+   "fieldname": "seo_title",
+   "fieldtype": "Data",
+   "label": "Seo Title"
+  },
+  {
+   "fieldname": "seo_description",
+   "fieldtype": "Small Text",
+   "label": "Seo Description"
+  },
+  {
+   "fieldname": "seo_keywords",
+   "fieldtype": "Data",
+   "label": "Seo Keywords"
+  },
+  {
+   "fieldname": "og_image",
+   "fieldtype": "Attach Image",
+   "label": "Og Image"
+  },
+  {
+   "default": "0",
+   "fieldname": "noindex",
+   "fieldtype": "Check",
+   "label": "Ask search engines not to index this website"
+  },
+  {
+   "description": "Leave empty for the standard robots.txt.",
+   "fieldname": "robots_txt",
+   "fieldtype": "Small Text",
+   "label": "Robots Txt"
+  },
+  {
+   "fieldname": "tab_listings",
+   "fieldtype": "Tab Break",
+   "label": "Listings"
+  },
+  {
+   "description": "Presentation only. Ownership, approval and publication always come from the marketplace.",
+   "fieldname": "listing_settings",
+   "fieldtype": "Table",
+   "label": "Listing Settings",
+   "options": "Public Portal Listing Setting"
+  },
+  {
+   "fieldname": "tab_administration",
+   "fieldtype": "Tab Break",
+   "label": "Administration"
+  },
+  {
+   "description": "0 = use the subscription plan.",
+   "fieldname": "override_max_domains",
+   "fieldtype": "Int",
+   "label": "Override Max Domains"
+  },
+  {
+   "default": "Plan Default",
+   "fieldname": "customization_override",
+   "fieldtype": "Select",
+   "label": "Customization Override",
+   "options": "Plan Default\nGranted\nBlocked"
+  },
+  {
+   "default": "Plan Default",
+   "fieldname": "premium_themes_override",
+   "fieldtype": "Select",
+   "label": "Premium Themes Override",
+   "options": "Plan Default\nGranted\nBlocked"
+  },
+  {
+   "default": "Plan Default",
+   "fieldname": "analytics_override",
+   "fieldtype": "Select",
+   "label": "Analytics Override",
+   "options": "Plan Default\nGranted\nBlocked"
+  },
+  {
+   "fieldname": "cb_86",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "activated_on",
+   "fieldtype": "Datetime",
+   "label": "Activated On",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "cache_version",
+   "fieldtype": "Int",
+   "label": "Cache Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_visits",
+   "fieldtype": "Int",
+   "label": "Total Visits",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_property_views",
+   "fieldtype": "Int",
+   "label": "Total Property Views",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_enquiries",
+   "fieldtype": "Int",
+   "label": "Total Enquiries",
+   "read_only": 1
+  },
+  {
+   "fieldname": "admin_notes",
+   "fieldtype": "Small Text",
+   "label": "Admin Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Public Portal",
+ "name": "Participant Website",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "website_name,subdomain,account",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "website_name",
+ "track_changes": 1
+}

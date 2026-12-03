@@ -9,7 +9,7 @@
   "installation",
   "account",
   "usage_date",
-  "cb_78",
+  "cb_79",
   "requests",
   "rejected"
  ],
@@ -39,7 +39,7 @@
    "search_index": 1
   },
   {
-   "fieldname": "cb_78",
+   "fieldname": "cb_79",
    "fieldtype": "Column Break",
    "label": ""
   },

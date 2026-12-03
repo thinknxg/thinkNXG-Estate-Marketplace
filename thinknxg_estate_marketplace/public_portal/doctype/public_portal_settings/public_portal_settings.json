@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "root_domain",
+  "cname_target",
+  "server_ips",
+  "default_theme",
+  "cb_90",
+  "reserved_subdomains",
+  "allow_path_access",
+  "cache_ttl_seconds",
+  "analytics_retention_days",
+  "sb_ssl_and_domain_monitoring",
+  "ssl_mode",
+  "ssl_webhook_url",
+  "monitor_ssl",
+  "cb_91",
+  "domain_check_interval_hours",
+  "ssl_expiry_warning_days"
+ ],
+ "fields": [
+  {
+   "description": "Participant subdomains are created under this domain, e.g. thinknxg.estate.",
+   "fieldname": "root_domain",
+   "fieldtype": "Data",
+   "label": "Root Domain"
+  },
+  {
+   "description": "Host name customers point their CNAME record at, e.g. sites.thinknxg.estate.",
+   "fieldname": "cname_target",
+   "fieldtype": "Data",
+   "label": "Cname Target"
+  },
+  {
+   "description": "IPv4 addresses for A records, one per line.",
+   "fieldname": "server_ips",
+   "fieldtype": "Small Text",
+   "label": "Server Ips"
+  },
+  {
+   "fieldname": "default_theme",
+   "fieldtype": "Link",
+   "label": "Default Theme",
+   "options": "Public Portal Theme"
+  },
+  {
+   "fieldname": "cb_90",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "www\napi\napp\nadmin\nmail\nsites\nportal\nsupport\nshop\nblog\nhelp\nstatic\nassets\ncdn",
+   "fieldname": "reserved_subdomains",
+   "fieldtype": "Small Text",
+   "label": "Reserved Subdomains"
+  },
+  {
+   "default": "1",
+   "description": "Also serve each website at /sites/<subdomain> (preview and fallback; never indexed).",
+   "fieldname": "allow_path_access",
+   "fieldtype": "Check",
+   "label": "Allow Path Access"
+  },
+  {
+   "default": "300",
+   "fieldname": "cache_ttl_seconds",
+   "fieldtype": "Int",
+   "label": "Cache Ttl Seconds"
+  },
+  {
+   "default": "400",
+   "fieldname": "analytics_retention_days",
+   "fieldtype": "Int",
+   "label": "Analytics Retention Days"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_ssl_and_domain_monitoring",
+   "fieldtype": "Section Break",
+   "label": "SSL and domain monitoring"
+  },
+  {
+   "default": "Managed by hosting",
+   "description": "Managed by hosting: the platform (reverse proxy, thinkNXG Cloud) issues and renews certificates. Webhook: the URL below is called when a custom domain is verified.",
+   "fieldname": "ssl_mode",
+   "fieldtype": "Select",
+   "label": "Ssl Mode",
+   "options": "Managed by hosting\nWebhook\nManual"
+  },
+  {
+   "fieldname": "ssl_webhook_url",
+   "fieldtype": "Data",
+   "label": "Ssl Webhook Url"
+  },
+  {
+   "default": "1",
+   "fieldname": "monitor_ssl",
+   "fieldtype": "Check",
+   "label": "Check certificates on a schedule"
+  },
+  {
+   "fieldname": "cb_91",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "6",
+   "fieldname": "domain_check_interval_hours",
+   "fieldtype": "Int",
+   "label": "Domain Check Interval Hours"
+  },
+  {
+   "default": "14",
+   "fieldname": "ssl_expiry_warning_days",
+   "fieldtype": "Int",
+   "label": "Ssl Expiry Warning Days"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Public Portal",
+ "name": "Public Portal Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

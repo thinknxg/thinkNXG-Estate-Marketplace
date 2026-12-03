@@ -1,0 +1,41 @@
+{% extends "templates/portal/base.html" %}
+{% from "templates/portal/macros.html" import card, enquiry_form with context %}
+{% block content %}
+<section class="pp-section"><div class="pp-wrap">
+  <nav class="pp-crumbs" aria-label="{{ _('Breadcrumb') }}"><a href="{{ prefix or '/' }}">{{ _("Home") }}</a> / <a href="{{ prefix }}/properties">{{ _("Properties") }}</a> / <span>{{ doc.title }}</span></nav>
+  <div class="pp-detail">
+    <div>
+      <div class="pp-gallery">
+        {% if images %}<img class="pp-gallery-main" id="pp-main-img" src="{{ images[0] }}" alt="{{ doc.title }}" width="1200" height="800">
+          {% if images | length > 1 %}<div class="pp-thumbs">{% for i in images[:12] %}<button type="button" data-pp-thumb="{{ i }}"><img src="{{ i }}" alt="" loading="lazy" width="120" height="80"></button>{% endfor %}</div>{% endif %}
+        {% else %}<img class="pp-gallery-main" src="{{ thumb(doc.cover_image) }}" alt="{{ doc.title }}" width="1200" height="800">{% endif %}
+      </div>
+      <h1>{{ doc.title }}</h1>
+      <p class="pp-muted">{{ doc.location_label }}</p>
+      <p class="pp-price pp-price--lg">{{ format_price(doc.price, doc.currency, doc.price_period, doc.price_on_request) }}</p>
+      <ul class="pp-keyfacts">
+        <li><span>{{ _("Type") }}</span><strong>{{ category_label(doc.category) }}</strong></li>
+        <li><span>{{ _("Purpose") }}</span><strong>{{ _(doc.transaction_type) }}</strong></li>
+        {% if doc.bedrooms is not none %}<li><span>{{ _("Bedrooms") }}</span><strong>{{ doc.bedrooms or _("Studio") }}</strong></li>{% endif %}
+        {% if doc.bathrooms %}<li><span>{{ _("Bathrooms") }}</span><strong>{{ doc.bathrooms }}</strong></li>{% endif %}
+        {% if doc.area_sqm %}<li><span>{{ _("Area") }}</span><strong>{{ format_area(doc.area_sqm) }}</strong></li>{% endif %}
+        {% if doc.furnishing %}<li><span>{{ _("Furnishing") }}</span><strong>{{ _(doc.furnishing) }}</strong></li>{% endif %}
+        <li><span>{{ _("Reference") }}</span><strong>{{ doc.name }}</strong></li>
+      </ul>
+      {% if description_html %}<h2>{{ _("Description") }}</h2><div class="pp-prose">{{ description_html | safe }}</div>{% endif %}
+      {% if amenities %}<h2>{{ _("Amenities") }}</h2><ul class="pp-chips">{% for a in amenities %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <aside class="pp-side">
+      {% if listing_agent %}<div class="pp-agent">
+        <img src="{{ listing_agent.photo or '/assets/thinknxg_estate_marketplace/images/placeholder.svg' }}" alt="" width="64" height="64">
+        <div><strong>{{ listing_agent.full_name }}</strong><span class="pp-muted">{{ listing_agent.designation or "" }}</span></div></div>
+      <p class="pp-actions">{% if listing_agent.phone %}<a class="pp-btn pp-btn--ghost" href="tel:{{ listing_agent.phone }}" data-pp-click="phone" data-listing="{{ doc.name }}">{{ _("Call") }}</a>{% endif %}
+        {% if listing_agent.whatsapp %}<a class="pp-btn pp-btn--ghost" href="https://wa.me/{{ listing_agent.whatsapp | replace('+','') | replace(' ','') }}?text={{ (doc.title ~ ' ' ~ doc.name) | urlencode }}" target="_blank" rel="noopener" data-pp-click="whatsapp" data-listing="{{ doc.name }}">WhatsApp</a>{% endif %}</p>{% endif %}
+      <h2>{{ _("Enquire about this property") }}</h2>
+      {{ enquiry_form("listing", listing=doc.name, agent=(listing_agent.name if listing_agent else None), show_date=True,
+                      subject=_("I'm interested in {0} ({1}).").format(doc.title, doc.name)) }}
+    </aside>
+  </div>
+  {% if related %}<h2>{{ _("More from") }} {{ site.website_name }}</h2><div class="pp-grid">{% for r in related %}{{ card(r, prefix) }}{% endfor %}</div>{% endif %}
+</div></section>
+{% endblock %}

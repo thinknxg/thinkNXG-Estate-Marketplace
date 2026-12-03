@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ meta.title }}</title>
+<meta name="description" content="{{ meta.description }}">
+{% if meta.robots %}<meta name="robots" content="{{ meta.robots }}">{% endif %}
+{% if meta.canonical %}<link rel="canonical" href="{{ meta.canonical }}">{% endif %}
+<meta property="og:title" content="{{ meta.title }}">
+<meta property="og:description" content="{{ meta.description }}">
+<meta property="og:type" content="{{ meta.og_type }}">
+<meta property="og:site_name" content="{{ site.website_name }}">
+{% if meta.canonical %}<meta property="og:url" content="{{ meta.canonical }}">{% endif %}
+{% if meta.image %}<meta property="og:image" content="{{ meta.image }}"><meta name="twitter:image" content="{{ meta.image }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+{% if site.favicon %}<link rel="icon" href="{{ site.favicon }}">{% elif site.logo %}<link rel="icon" href="{{ site.logo }}">{% endif %}
+<link rel="stylesheet" href="/assets/thinknxg_estate_marketplace/css/portal.css">
+<style>:root{--pp-primary:{{ theme.primary }};--pp-secondary:{{ theme.secondary }};--pp-font:{{ theme.font | safe }};}</style>
+{% for block in meta.json_ld or [] %}<script type="application/ld+json">{{ block | safe }}</script>{% endfor %}
+</head>
+<body class="pp pp-layout-{{ theme.layout }}">
+<a class="pp-skip" href="#pp-main">{{ _("Skip to content") }}</a>
+<header class="pp-header">
+  <div class="pp-wrap pp-header-in">
+    <a class="pp-brand" href="{{ prefix or '/' }}">
+      {% if site.logo %}<img src="{{ site.logo }}" alt="" width="40" height="40">{% endif %}
+      <span>{{ site.website_name }}</span>
+    </a>
+    <button class="pp-burger" type="button" aria-expanded="false" aria-controls="pp-nav" data-pp-burger>
+      <span class="pp-sr">{{ _("Menu") }}</span><i></i></button>
+    <nav class="pp-nav" id="pp-nav" aria-label="{{ _('Main') }}">
+      {% for m in menu %}<a href="{{ m.url }}">{{ _(m.label) }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+<main id="pp-main">{% block content %}{% endblock %}</main>
+<footer class="pp-footer">
+  <div class="pp-wrap pp-footer-in">
+    <div>
+      <strong>{{ site.website_name }}</strong>
+      {% if site.contact_address %}<p>{{ site.contact_address }}</p>{% endif %}
+      {% if site.contact_phone %}<p><a href="tel:{{ site.contact_phone }}">{{ site.contact_phone }}</a></p>{% endif %}
+      {% if site.contact_email %}<p><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
+    </div>
+    <div class="pp-social">
+      {% for n, u in socials %}<a href="{{ u }}" rel="noopener noreferrer nofollow" target="_blank">{{ n }}</a>{% endfor %}
+    </div>
+  </div>
+  <div class="pp-wrap pp-legal"><span>© {{ year }} {{ site.website_name }}</span>
+    <span>{{ _("Powered by") }} <a href="https://thinknxg.com" rel="noopener">thinkNXG Estate</a></span></div>
+</footer>
+{% if whatsapp %}<a class="pp-wa" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener" data-pp-click="whatsapp" aria-label="WhatsApp">WhatsApp</a>{% endif %}
+<script>window.PP={site:{{ site.subdomain | tojson }},viaPath:{{ (prefix != '') | tojson }},api:"/api/method/thinknxg_estate_marketplace.public_portal.api.portal."};</script>
+<script src="/assets/thinknxg_estate_marketplace/js/portal_site.js" defer></script>
+</body>
+</html>

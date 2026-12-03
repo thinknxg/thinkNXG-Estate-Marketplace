@@ -9,7 +9,7 @@
   "country",
   "tax_label",
   "rate",
-  "cb_66",
+  "cb_67",
   "reverse_charge_for_business"
  ],
  "fields": [
@@ -37,7 +37,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "cb_66",
+   "fieldname": "cb_67",
    "fieldtype": "Column Break",
    "label": ""
   },

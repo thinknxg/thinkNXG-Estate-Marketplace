@@ -1,0 +1,37 @@
+{% macro card(r, prefix, listlayout=False) %}
+<article class="pp-card{{ ' pp-card--list' if listlayout }}">
+  <a class="pp-card-media" href="{{ prefix }}/properties/{{ r.route }}" aria-label="{{ r.title }}">
+    <img src="{{ thumb(r.cover_image) }}" alt="{{ r.title }}" loading="lazy" width="640" height="440">
+    <span class="pp-tag">{{ _(r.transaction_type) }}</span>
+    {% if r.site_featured or r.featured_level %}<span class="pp-tag pp-tag--featured">{{ _("Featured") }}</span>{% endif %}
+  </a>
+  <div class="pp-card-body">
+    <p class="pp-price">{{ format_price(r.price, r.currency, r.price_period, r.price_on_request) }}</p>
+    <h3 class="pp-card-title"><a href="{{ prefix }}/properties/{{ r.route }}">{{ r.title }}</a></h3>
+    <p class="pp-muted">{{ r.location_label }}</p>
+    <ul class="pp-facts">
+      {% if r.bedrooms is not none and r.bedrooms != "" %}<li>{{ r.bedrooms or _("Studio") }} {{ _("Beds") if r.bedrooms else "" }}</li>{% endif %}
+      {% if r.bathrooms %}<li>{{ r.bathrooms }} {{ _("Baths") }}</li>{% endif %}
+      {% if r.area_sqm %}<li>{{ format_area(r.area_sqm) }}</li>{% endif %}
+    </ul>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro enquiry_form(kind, listing=None, project=None, agent=None, button=None, subject=None, show_date=False) %}
+<form class="pp-form" data-pp-enquiry data-kind="{{ kind }}" {% if listing %}data-listing="{{ listing }}"{% endif %}
+      {% if project %}data-project="{{ project }}"{% endif %} {% if agent %}data-agent="{{ agent }}"{% endif %} novalidate>
+  <div class="pp-field"><label>{{ _("Full name") }}<input name="full_name" required maxlength="140" autocomplete="name"></label></div>
+  <div class="pp-row">
+    <div class="pp-field"><label>{{ _("Email") }}<input name="email" type="email" maxlength="140" autocomplete="email"></label></div>
+    <div class="pp-field"><label>{{ _("Phone") }}<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label></div>
+  </div>
+  {% if show_date %}<div class="pp-field"><label>{{ _("Preferred viewing date") }}<input name="preferred_date" type="date"></label></div>{% endif %}
+  <div class="pp-field"><label>{{ _("Message") }}<textarea name="message" rows="4" maxlength="1500">{{ subject or "" }}</textarea></label></div>
+  <div class="pp-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="pp-check"><input type="checkbox" name="consent" value="1" required>
+    <span>{{ _("I agree to be contacted about this enquiry.") }}</span></label>
+  <button class="pp-btn" type="submit">{{ button or _("Send enquiry") }}</button>
+  <p class="pp-form-msg" role="status" aria-live="polite" hidden></p>
+</form>
+{% endmacro %}

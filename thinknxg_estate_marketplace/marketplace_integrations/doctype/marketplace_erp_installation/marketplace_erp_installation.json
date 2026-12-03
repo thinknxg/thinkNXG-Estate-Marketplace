@@ -10,7 +10,7 @@
   "account",
   "status",
   "site_url",
-  "cb_74",
+  "cb_75",
   "installation_id",
   "api_key",
   "api_secret",
@@ -23,7 +23,7 @@
   "health",
   "last_seen_on",
   "connector_version",
-  "cb_75",
+  "cb_76",
   "consecutive_failures",
   "last_error",
   "allowed_ips"
@@ -62,7 +62,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "cb_74",
+   "fieldname": "cb_75",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -145,7 +145,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_75",
+   "fieldname": "cb_76",
    "fieldtype": "Column Break",
    "label": ""
   },

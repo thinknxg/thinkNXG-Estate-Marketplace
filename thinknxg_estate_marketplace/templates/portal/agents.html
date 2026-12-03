@@ -1,0 +1,13 @@
+{% extends "templates/portal/base.html" %}
+{% from "templates/portal/macros.html" import card, enquiry_form with context %}
+{% block content %}
+<section class="pp-section"><div class="pp-wrap"><h1>{{ _("Our team") }}</h1>
+<div class="pp-people pp-people--lg">{% for a in agents %}<article class="pp-person pp-person--card">
+  <img src="{{ a.photo or '/assets/thinknxg_estate_marketplace/images/placeholder.svg' }}" alt="" width="120" height="120" loading="lazy">
+  <strong><a href="{{ prefix }}/agents/{{ a.slug }}">{{ a.full_name }}</a></strong><span class="pp-muted">{{ a.designation or "" }}</span>
+  {% if a.languages %}<span class="pp-muted">{{ a.languages }}</span>{% endif %}
+  <p class="pp-actions">{% if a.phone %}<a href="tel:{{ a.phone }}" data-pp-click="phone">{{ _("Call") }}</a>{% endif %}{% if a.email %}<a href="mailto:{{ a.email }}">{{ _("Email") }}</a>{% endif %}</p></article>{% endfor %}</div>
+{% if single and listings %}<h2>{{ _("Listings") }}</h2><div class="pp-grid">{% for r in listings %}{{ card(r, prefix) }}{% endfor %}</div>
+<h2>{{ _("Contact") }} {{ agents[0].full_name }}</h2><div class="pp-narrow">{{ enquiry_form("contact", agent=agents[0].name) }}</div>{% endif %}
+</div></section>
+{% endblock %}

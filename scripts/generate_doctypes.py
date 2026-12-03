@@ -25,6 +25,7 @@ MODULES = {
 	"Marketplace Subscriptions": "marketplace_subscriptions",
 	"Marketplace Leads": "marketplace_leads",
 	"Marketplace Integrations": "marketplace_integrations",
+	"Public Portal": "public_portal",
 }
 
 # ----------------------------------------------------------------------------- roles
@@ -651,6 +652,15 @@ doctype("Marketplace Subscription Plan", SUB, autoname="field:plan_code", title_
 	F("api_requests_per_day", "Int", default="0"),
 	F("sync_interval_minutes", "Int", default="60", label="Minimum Sync Interval (minutes)"),
 	F("max_connected_agencies", "Int"),
+	S("Public Portal"),
+	Chk("portal_website", label="Public Portal Website",
+	    description="The participant can activate a branded public website on a thinkNXG subdomain."),
+	Chk("portal_customization", label="Website Branding and Pages",
+	    description="Colours, fonts, hero text, social links and custom pages."),
+	Chk("portal_premium_themes", label="Premium Themes"), Chk("portal_analytics", label="Website Analytics"),
+	C(),
+	F("portal_max_domains", "Int", label="Custom Domains", default="0",
+	  description="Own domains that can point at the website. 0 = subdomain only."),
 	T("Marketing"),
 	F("features", "Table", opts="Marketplace Plan Feature"),
 ])
@@ -849,7 +859,11 @@ doctype("Marketplace Lead", LEADS, autoname="format:MPLD-{YYYY}-{######}", title
 	C(), F("message", "Small Text"), F("preferred_date", "Date"), Sel("preferred_time", TIME_SLOTS),
 	Chk("consent", label="Agreed to be Contacted"),
 	S("Source", collapsible=True),
-	Sel("source_channel", ["Website", "WhatsApp", "Phone", "API"]), F("utm_source"), F("utm_medium"),
+	Sel("source_channel", ["Website", "WhatsApp", "Phone", "API"]),
+	L("portal_website", "Participant Website", ro=True, idx=True, label="Public Portal Website"),
+	F("portal_domain", ro=True, label="Public Portal Domain"),
+	Sel("portal_source", ["", "Property Enquiry Form", "Project Enquiry Form", "Contact Form", "Viewing Request",
+	                      "WhatsApp", "Phone"], ro=True, label="Public Portal Source"), F("utm_source"), F("utm_medium"),
 	F("utm_campaign"), C(), F("ip_hash", hidden=1, ro=True), F("page_url", "Small Text", ro=True),
 	S("ERP Synchronization"),
 	L("erp_installation", "Marketplace ERP Installation", ro=True, idx=True),
@@ -945,6 +959,138 @@ doctype("Marketplace API Usage", INTEG, autoname="hash", in_create=1, permission
 # ----------------------------------------------------------------------------- writer
 def scrub(name):
 	return name.lower().replace(" ", "_").replace("-", "_")
+
+
+# ----------------------------------------------------------------------------- Public Portal
+PORTAL = "Public Portal"
+PORTAL_TYPES = ["Agent", "Agency", "Developer", "ERP Customer"]
+PORTAL_FONTS = ["Modern Sans", "Classic Serif", "Humanist Sans"]
+PORTAL_PERMS = perms(manager=FULL, support=READ, moderator=READ)
+
+doctype("Public Portal Theme", PORTAL, autoname="field:theme_name", permissions=perms(manager=FULL, support=READ),
+        fields=[
+	F("theme_name", reqd=1, unique=1, lv=True),
+	Sel("website_type", ["All"] + PORTAL_TYPES, lv=True, sf=True),
+	Sel("layout", ["Showcase", "Classic", "Minimal"], lv=True),
+	Chk("is_premium", lv=True), Chk("is_active", default=1, lv=True),
+	C(),
+	F("default_primary", "Color"), F("default_secondary", "Color"), Sel("default_font", PORTAL_FONTS),
+	F("preview_image", "Attach Image"), F("description", "Small Text"),
+])
+
+child("Public Portal Listing Setting", PORTAL, [
+	L("listing", "Marketplace Property Listing", reqd=1, lv=True),
+	Chk("enabled", default=1, lv=True), Chk("featured", lv=True), F("sort_order", "Int", lv=True),
+])
+
+doctype("Participant Website", PORTAL, autoname="format:PW-{#####}", title_field="website_name", track_changes=1,
+        search_fields="website_name,subdomain,account", permissions=PORTAL_PERMS, fields=[
+	L("account", "Marketplace Account", reqd=1, lv=True, sf=True, idx=True),
+	Sel("website_type", PORTAL_TYPES, lv=True, sf=True, ro=True),
+	L("agent", "Marketplace Agent", idx=True,
+	  description="Agent websites show this agent's listings. Leave empty for agency, developer and ERP websites."),
+	Sel("status", ["Draft", "Active", "Suspended", "Disabled"], lv=True, sf=True, idx=True),
+	C(),
+	F("website_name", reqd=1, lv=True), F("subdomain", reqd=1, unique=1, idx=True, lv=True,
+	                                       description="Lower case letters, digits and hyphens."),
+	F("tagline"), L("theme", "Public Portal Theme"),
+	S("Branding"),
+	F("logo", "Attach Image"), F("favicon", "Attach Image"), F("banner_image", "Attach Image"),
+	C(),
+	F("primary_color", "Color"), F("secondary_color", "Color"), Sel("font_family", [""] + PORTAL_FONTS),
+	S("Content"),
+	F("hero_heading"), F("hero_subheading", "Small Text"), F("about", "Text Editor"),
+	C(),
+	F("contact_email", options="Email"), F("contact_phone"), F("contact_whatsapp"), F("contact_address", "Small Text"),
+	S("Social Links", collapsible=True),
+	F("facebook_url"), F("instagram_url"), F("x_url", label="X (Twitter) URL"),
+	C(),
+	F("linkedin_url"), F("youtube_url"),
+	S("Display"),
+	Sel("listing_layout", ["Grid", "List"]), F("listings_per_page", "Int", default="12"),
+	Sel("default_sort", ["Curated", "Newest", "Price: Low to High", "Price: High to Low"]),
+	C(),
+	Chk("show_search", default=1), Chk("show_featured", default=1), Chk("show_projects", default=1),
+	Chk("show_agents", default=1), F("featured_limit", "Int", default="6"),
+	T("SEO"),
+	F("seo_title"), F("seo_description", "Small Text"), F("seo_keywords"), F("og_image", "Attach Image"),
+	Chk("noindex", label="Ask search engines not to index this website"),
+	F("robots_txt", "Small Text", description="Leave empty for the standard robots.txt."),
+	T("Listings"),
+	F("listing_settings", "Table", opts="Public Portal Listing Setting",
+	  description="Presentation only. Ownership, approval and publication always come from the marketplace."),
+	T("Administration"),
+	F("override_max_domains", "Int", description="0 = use the subscription plan."),
+	Sel("customization_override", ["Plan Default", "Granted", "Blocked"]),
+	Sel("premium_themes_override", ["Plan Default", "Granted", "Blocked"]),
+	Sel("analytics_override", ["Plan Default", "Granted", "Blocked"]),
+	C(),
+	F("activated_on", "Datetime", ro=True), F("cache_version", "Int", ro=True, default="0"),
+	F("total_visits", "Int", ro=True), F("total_property_views", "Int", ro=True), F("total_enquiries", "Int", ro=True),
+	F("admin_notes", "Small Text"),
+])
+
+doctype("Public Portal Domain", PORTAL, autoname="field:domain", track_changes=1, permissions=PORTAL_PERMS, fields=[
+	F("domain", reqd=1, unique=1, lv=True), L("website", "Participant Website", reqd=1, lv=True, sf=True, idx=True),
+	Sel("kind", ["Subdomain", "Custom"], lv=True, ro=True),
+	Sel("status", ["Pending Verification", "Active", "Failed", "Disabled"], lv=True, sf=True, idx=True),
+	Chk("is_primary", lv=True),
+	C(),
+	Sel("redirect_mode", ["None", "Redirect www to apex", "Redirect apex to www"]),
+	F("verification_token", ro=True), F("verified_on", "Datetime", ro=True), F("last_checked_on", "Datetime", ro=True),
+	F("last_error", "Small Text", ro=True),
+	S("SSL"),
+	Sel("ssl_status", ["Not Required", "Pending", "Issued", "Failed", "Expired", "Unknown"], lv=True, sf=True),
+	F("ssl_expires_on", "Datetime", ro=True), F("ssl_checked_on", "Datetime", ro=True),
+])
+
+doctype("Public Portal Page", PORTAL, autoname="format:PPG-{#####}", title_field="title", permissions=PORTAL_PERMS,
+        fields=[
+	L("website", "Participant Website", reqd=1, lv=True, sf=True, idx=True),
+	Sel("page_type", ["About", "Contact", "Services", "Team", "Privacy Policy", "Terms and Conditions", "Custom"],
+	    lv=True, sf=True),
+	F("title", reqd=1, lv=True), F("slug", idx=True, lv=True),
+	C(),
+	Chk("is_published", default=1, lv=True), Chk("show_in_menu", default=1), F("sort_order", "Int"),
+	F("meta_description", "Small Text"),
+	F("content", "Text Editor"),
+])
+
+doctype("Public Portal Publish Log", PORTAL, autoname="format:PPL-{YYYY}-{#######}", sort_field="creation",
+        permissions=perms(manager=FULL, support=READ), fields=[
+	L("website", "Participant Website", lv=True, sf=True, idx=True),
+	Sel("event", ["Website", "Activated", "Deactivated", "Listing Added", "Listing Updated", "Listing Removed", "Domain",
+	              "Cache", "Render", "Enquiry", "Aggregation"], lv=True, sf=True),
+	Sel("status", ["Success", "Failed", "Info"], lv=True, sf=True),
+	F("reference_doctype"), F("reference_name"), F("message", "Small Text", lv=True),
+])
+
+doctype("Public Portal Daily Stat", PORTAL, autoname="hash", permissions=perms(manager=FULL, support=READ), fields=[
+	L("website", "Participant Website", reqd=1, lv=True, idx=True), F("stat_date", "Date", reqd=1, lv=True, idx=True),
+	C(),
+	F("visits", "Int", lv=True), F("property_views", "Int", lv=True), F("project_views", "Int"),
+	F("searches", "Int"), F("enquiries", "Int", lv=True), F("contact_clicks", "Int"),
+])
+
+doctype("Public Portal Settings", PORTAL, issingle=1, permissions=perms(manager=FULL, support=READ), fields=[
+	F("root_domain", description="Participant subdomains are created under this domain, e.g. thinknxg.estate."),
+	F("cname_target", description="Host name customers point their CNAME record at, e.g. sites.thinknxg.estate."),
+	F("server_ips", "Small Text", description="IPv4 addresses for A records, one per line."),
+	L("default_theme", "Public Portal Theme"),
+	C(),
+	F("reserved_subdomains", "Small Text",
+	  default="www\napi\napp\nadmin\nmail\nsites\nportal\nsupport\nshop\nblog\nhelp\nstatic\nassets\ncdn"),
+	Chk("allow_path_access", default=1,
+	    description="Also serve each website at /sites/<subdomain> (preview and fallback; never indexed)."),
+	F("cache_ttl_seconds", "Int", default="300"), F("analytics_retention_days", "Int", default="400"),
+	S("SSL and domain monitoring"),
+	Sel("ssl_mode", ["Managed by hosting", "Webhook", "Manual"],
+	    description="Managed by hosting: the platform (reverse proxy, thinkNXG Cloud) issues and renews certificates. "
+	                "Webhook: the URL below is called when a custom domain is verified."),
+	F("ssl_webhook_url"), Chk("monitor_ssl", default=1, label="Check certificates on a schedule"),
+	C(),
+	F("domain_check_interval_hours", "Int", default="6"), F("ssl_expiry_warning_days", "Int", default="14"),
+])
 
 
 def build(d):

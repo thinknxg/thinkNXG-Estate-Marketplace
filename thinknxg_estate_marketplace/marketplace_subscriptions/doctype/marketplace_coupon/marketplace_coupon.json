@@ -11,7 +11,7 @@
   "discount_type",
   "discount_value",
   "currency",
-  "cb_56",
+  "cb_57",
   "applies_to",
   "plan",
   "valid_from",
@@ -58,7 +58,7 @@
    "options": "Currency"
   },
   {
-   "fieldname": "cb_56",
+   "fieldname": "cb_57",
    "fieldtype": "Column Break",
    "label": ""
   },

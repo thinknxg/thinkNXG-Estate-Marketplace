@@ -23,12 +23,17 @@ def _raw():
 	return redis.Redis
 
 
+def _str(key):
+	# newer frameworks return the namespaced key as bytes
+	return key.decode() if isinstance(key, bytes) else key
+
+
 def _key(day=None):
-	return frappe.cache.make_key(f"mp_stats:{day or nowdate()}")
+	return _str(frappe.cache.make_key(f"mp_stats:{day or nowdate()}"))
 
 
 def _days_key():
-	return frappe.cache.make_key("mp_stats_days")
+	return _str(frappe.cache.make_key("mp_stats_days"))
 
 
 def track(listing, event, amount=1):

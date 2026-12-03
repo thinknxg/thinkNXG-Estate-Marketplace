@@ -11,7 +11,7 @@
   "status",
   "listing",
   "project",
-  "cb_67",
+  "cb_68",
   "account",
   "agent",
   "user",
@@ -19,23 +19,26 @@
   "full_name",
   "email",
   "phone",
-  "cb_68",
+  "cb_69",
   "message",
   "preferred_date",
   "preferred_time",
   "consent",
   "sb_source",
   "source_channel",
+  "portal_website",
+  "portal_domain",
+  "portal_source",
   "utm_source",
   "utm_medium",
   "utm_campaign",
-  "cb_69",
+  "cb_70",
   "ip_hash",
   "page_url",
   "sb_erp_synchronization",
   "erp_installation",
   "erp_sync_status",
-  "cb_70",
+  "cb_71",
   "erp_reference",
   "erp_synced_on",
   "sb_notes",
@@ -83,7 +86,7 @@
    "options": "Marketplace Project"
   },
   {
-   "fieldname": "cb_67",
+   "fieldname": "cb_68",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -136,7 +139,7 @@
    "label": "Phone"
   },
   {
-   "fieldname": "cb_68",
+   "fieldname": "cb_69",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -176,6 +179,27 @@
    "options": "Website\nWhatsApp\nPhone\nAPI"
   },
   {
+   "fieldname": "portal_website",
+   "fieldtype": "Link",
+   "label": "Public Portal Website",
+   "options": "Participant Website",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "portal_domain",
+   "fieldtype": "Data",
+   "label": "Public Portal Domain",
+   "read_only": 1
+  },
+  {
+   "fieldname": "portal_source",
+   "fieldtype": "Select",
+   "label": "Public Portal Source",
+   "options": "\nProperty Enquiry Form\nProject Enquiry Form\nContact Form\nViewing Request\nWhatsApp\nPhone",
+   "read_only": 1
+  },
+  {
    "fieldname": "utm_source",
    "fieldtype": "Data",
    "label": "Utm Source"
@@ -191,7 +215,7 @@
    "label": "Utm Campaign"
   },
   {
-   "fieldname": "cb_69",
+   "fieldname": "cb_70",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -233,7 +257,7 @@
    "search_index": 1
   },
   {
-   "fieldname": "cb_70",
+   "fieldname": "cb_71",
    "fieldtype": "Column Break",
    "label": ""
   },

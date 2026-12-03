@@ -11,7 +11,7 @@
   "gateway",
   "provider",
   "status",
-  "cb_61",
+  "cb_62",
   "amount",
   "currency",
   "gateway_order_id",
@@ -65,7 +65,7 @@
    "options": "Initiated\nSucceeded\nFailed\nCancelled\nRefunded"
   },
   {
-   "fieldname": "cb_61",
+   "fieldname": "cb_62",
    "fieldtype": "Column Break",
    "label": ""
   },

@@ -11,7 +11,7 @@
   "account",
   "agent",
   "user",
-  "cb_71",
+  "cb_72",
   "scheduled_on",
   "duration_minutes",
   "mode",
@@ -58,7 +58,7 @@
    "search_index": 1
   },
   {
-   "fieldname": "cb_71",
+   "fieldname": "cb_72",
    "fieldtype": "Column Break",
    "label": ""
   },

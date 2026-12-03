@@ -1,0 +1,12 @@
+{% extends "templates/portal/base.html" %}
+{% from "templates/portal/macros.html" import card, enquiry_form with context %}
+{% block content %}
+<section class="pp-section"><div class="pp-wrap"><h1>{{ _("Projects") }}</h1>
+{% if projects %}<div class="pp-grid">{% for p in projects %}
+  <article class="pp-card"><a class="pp-card-media" href="{{ prefix }}/projects/{{ p.route }}"><img src="{{ thumb(p.cover_image) }}" alt="{{ p.project_name }}" loading="lazy" width="640" height="440"><span class="pp-tag">{{ _(p.project_status) }}</span></a>
+    <div class="pp-card-body"><h3 class="pp-card-title"><a href="{{ prefix }}/projects/{{ p.route }}">{{ p.project_name }}</a></h3>
+      <p class="pp-muted">{{ p.location_label }}</p>
+      {% if p.starting_price %}<p class="pp-price">{{ _("From") }} {{ format_price(p.starting_price, p.currency) }}</p>{% endif %}
+      {% if p.handover_date %}<p class="pp-muted">{{ _("Handover") }} {{ p.handover_date }}</p>{% endif %}</div></article>{% endfor %}</div>
+{% else %}<p class="pp-empty">{{ _("No projects to show yet.") }}</p>{% endif %}</div></section>
+{% endblock %}

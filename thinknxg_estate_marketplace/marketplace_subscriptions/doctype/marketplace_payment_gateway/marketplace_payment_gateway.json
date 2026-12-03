@@ -11,14 +11,14 @@
   "is_enabled",
   "is_test_mode",
   "sort_order",
-  "cb_57",
+  "cb_58",
   "publishable_key",
   "secret_key",
   "webhook_secret",
   "sb_availability",
   "supported_currencies",
   "countries",
-  "cb_58",
+  "cb_59",
   "instructions"
  ],
  "fields": [
@@ -58,7 +58,7 @@
    "label": "Sort Order"
   },
   {
-   "fieldname": "cb_57",
+   "fieldname": "cb_58",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -99,7 +99,7 @@
    "label": "Countries"
   },
   {
-   "fieldname": "cb_58",
+   "fieldname": "cb_59",
    "fieldtype": "Column Break",
    "label": ""
   },

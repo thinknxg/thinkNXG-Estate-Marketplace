@@ -643,6 +643,181 @@
     m.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) render("integrations"); });
   }
 
+  // ------------------------------------------------------------------ My Public Portal
+  const PP_TABS = [["overview", "Overview"], ["branding", "Branding"], ["appearance", "Appearance"], ["pages", "Content pages"],
+    ["listings", "Listings"], ["domains", "Domains"], ["seo", "SEO and marketing"], ["analytics", "Analytics"]];
+  const plain = (html) => String(html || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>\s*<p>/gi, "\n\n").replace(/<[^>]+>/g, "");
+  const toHtml = (text) => String(text || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+  const siteLink = (u) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : "—");
+
+  SECTIONS.publicportal = async (tab) => {
+    tab = PP_TABS.some((t) => t[0] === tab) ? tab : "overview";
+    const d = await get("public_portal.overview", { website: window.__ppSite || "" });
+    if (!d.eligible) {
+      root.innerHTML = head("My Public Portal") + `<div class="mp-cta gold"><div><h2>Your own website, included with your listings</h2><p>Your current plan does not include a public website. Choose a plan with My Public Portal to get a branded website with your listings, enquiry forms and your own domain.</p></div>
+        <div class="mp-row" style="justify-content:flex-end"><a class="mp-btn mp-btn-gold" href="/portal/billing" data-go="billing">See plans</a></div></div>`;
+      return;
+    }
+    if (!d.site) {
+      root.innerHTML = head("My Public Portal", "A dedicated website for your listings") + `<div class="mp-panel"><h3 style="margin:0 0 8px">Create your website</h3>
+        <p class="mp-muted">Your published listings appear on your website automatically. You can brand it, add pages and connect your own domain.</p>
+        ${d.can_create || ctx.agent ? `<button class="mp-btn mp-btn-primary" data-create>Create my website</button>` : `<p class="mp-muted">Ask an account admin to create the website.</p>`}</div>`;
+      const b = $("[data-create]", root);
+      if (b) b.addEventListener("click", async () => { const r = await act(() => api("public_portal.create", {}), "Website created"); window.__ppSite = r.name; render("publicportal/branding"); });
+      return;
+    }
+    const site = d.site, f = site.features, custom = !!f.customization;
+    window.__ppSite = site.name;
+    const nav = `<div class="mp-subtabs">${PP_TABS.map(([k, l]) => `<a href="/portal/publicportal/${k}" data-go="publicportal/${k}" class="${k === tab ? "is-on" : ""}">${esc(l)}</a>`).join("")}</div>`;
+    const url = site.urls.primary || site.urls.preview;
+    const actions = `${isAdmin() ? `<button class="mp-btn ${site.status === "Active" ? "mp-btn-ghost" : "mp-btn-primary"}" data-toggle>${site.status === "Active" ? "Take offline" : "Publish website"}</button>` : ""}`;
+    const header = head(site.website_name || "My Public Portal", `${badge(site.status)} ${url ? siteLink(url) : ""}`, actions);
+    const gate = (what) => custom ? "" : `<div class="mp-alert warn" style="margin-bottom:12px">${esc(what)} are not included in your plan. <a href="/portal/billing" data-go="billing">See plans</a></div>`;
+    const dis = custom ? "" : "disabled";
+    const reload = () => render("publicportal/" + tab);
+    const save = async (form, extra) => { await act(() => api("public_portal.save_settings", { website: site.name, values: Object.assign(formData(form), extra || {}) }), "Saved"); reload(); };
+    const imageField = (name, label, value, needsCustom) => `<div class="mp-field"><label>${esc(label)}</label>${value ? `<img src="${esc(value)}" alt="" style="max-height:56px;border-radius:8px;margin-bottom:6px">` : ""}
+      <input type="file" accept="image/*" data-img="${name}" ${needsCustom && !custom ? "disabled" : ""}></div>`;
+    const bindImages = () => $$("[data-img]", root).forEach((i) => i.addEventListener("change", async () => {
+      if (!i.files[0]) return; await act(() => upload("public_portal.upload_image", { website: site.name, field: i.dataset.img }, i.files[0]), "Uploaded"); reload(); }));
+    let body = "";
+
+    if (tab === "overview") {
+      const live = site.live_listings;
+      body = `<div class="mp-kpis">${kpi("Status", site.status)}${kpi("Listings shown", live == null ? "—" : live)}${kpi("Visits", site.total_visits || 0)}${kpi("Enquiries", site.total_enquiries || 0)}${kpi("Plan", f.plan || "—")}</div>
+        <div class="mp-panel" style="margin-top:14px"><b>Your addresses</b><p>${site.urls.primary ? siteLink(site.urls.primary) : "Connect a domain to use your own address."}</p>
+        ${site.urls.preview ? `<p class="mp-muted">Preview link: ${siteLink(site.urls.preview)} (not indexed by search engines)</p>` : ""}</div>
+        <div class="mp-panel" style="margin-top:14px"><b>What your plan includes</b><ul class="mp-muted"><li>Branding and appearance: ${custom ? "included" : "not included"}</li>
+        <li>Premium themes: ${f.premium_themes ? "included" : "not included"}</li><li>Custom domains: ${f.max_domains || 0}</li><li>Website analytics: ${f.analytics ? "included" : "not included"}</li></ul></div>
+        <p class="mp-muted" style="margin-top:12px">Your published marketplace listings appear on your website automatically. Use the Listings tab to hide, feature or reorder them.</p>`;
+    } else if (tab === "branding") {
+      body = `<form class="mp-panel" data-form><div class="mp-formgrid">
+        ${field("website_name", "Website name", input("website_name", site.website_name, "required"))}${field("tagline", "Tagline", input("tagline", site.tagline))}
+        ${field("subdomain", "Web address", input("subdomain", site.subdomain, `required pattern="[a-z0-9\\-]+"`) + `<small class="mp-muted">.${esc(d.root_domain || "")}</small>`)}
+        ${imageField("logo", "Logo", site.logo, false)}
+        ${field("contact_email", "Contact email", input("contact_email", site.contact_email, 'type="email"'))}${field("contact_phone", "Phone", input("contact_phone", site.contact_phone))}
+        ${field("contact_whatsapp", "WhatsApp number", input("contact_whatsapp", site.contact_whatsapp, 'placeholder="+968…"'))}${field("contact_address", "Address", input("contact_address", site.contact_address))}
+        ${field("about", "About", `<textarea class="mp-textarea" name="about" rows="6">${esc(plain(site.about))}</textarea>`, true)}
+        <b class="wide">Social links</b>
+        ${["facebook_url", "instagram_url", "x_url", "linkedin_url", "youtube_url"].map((k) => field(k, k.replace("_url", "").replace(/^./, (c) => c.toUpperCase()), input(k, site[k], 'type="url" placeholder="https://"'))).join("")}
+        <div class="wide"><button class="mp-btn mp-btn-primary">Save</button></div></div></form>`;
+    } else if (tab === "appearance") {
+      const themes = d.themes || [];
+      body = gate("Custom branding and appearance controls") + `<div class="mp-panel" style="margin-bottom:14px"><b>Theme</b><div class="mp-grid" style="margin-top:10px">${themes.map((t) => `
+        <label class="mp-panel" style="cursor:pointer;border:2px solid ${t.name === site.theme ? "var(--mp-teal)" : "transparent"}">
+        <input type="radio" name="theme" value="${esc(t.name)}" ${t.name === site.theme ? "checked" : ""} ${t.locked ? "disabled" : ""}>
+        <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${esc(t.default_primary)};vertical-align:middle"></span> <b>${esc(t.theme_name)}</b> ${t.is_premium ? badge("Premium") : ""}
+        <div class="mp-muted">${esc(t.description || "")}</div>${t.locked ? `<div class="mp-muted">Not included in your plan</div>` : ""}</label>`).join("")}</div></div>
+        <form class="mp-panel" data-form><div class="mp-formgrid">
+        ${field("primary_color", "Primary colour", input("primary_color", site.primary_color || "#0F766E", `type="color" ${dis}`))}${field("secondary_color", "Secondary colour", input("secondary_color", site.secondary_color || "#0F172A", `type="color" ${dis}`))}
+        ${field("font_family", "Font", select("font_family", ["Modern Sans", "Classic Serif", "Humanist Sans"], site.font_family || "Modern Sans", dis))}
+        ${field("hero_heading", "Headline", input("hero_heading", site.hero_heading, dis), false)}${field("hero_subheading", "Sub-headline", input("hero_subheading", site.hero_subheading, dis))}
+        ${imageField("banner_image", "Banner image", site.banner_image, true)}${imageField("favicon", "Favicon", site.favicon, true)}
+        ${field("listing_layout", "Listing layout", select("listing_layout", ["Grid", "List"], site.listing_layout || "Grid", dis))}${field("listings_per_page", "Listings per page", input("listings_per_page", site.listings_per_page || 12, `type="number" min="3" max="48" ${dis}`))}
+        ${field("default_sort", "Default order", select("default_sort", ["Curated", "Newest", "Price: Low to High", "Price: High to Low"], site.default_sort || "Curated", dis))}
+        ${field("featured_limit", "Featured on home page", input("featured_limit", site.featured_limit || 6, `type="number" min="0" max="24" ${dis}`))}
+        <div class="mp-checks wide"><label><input type="checkbox" name="show_search" ${site.show_search ? "checked" : ""} ${dis}> Search bar</label><label><input type="checkbox" name="show_featured" ${site.show_featured ? "checked" : ""} ${dis}> Featured properties</label>
+        ${d.website_type !== "Agent" ? `<label><input type="checkbox" name="show_projects" ${site.show_projects ? "checked" : ""} ${dis}> Projects</label><label><input type="checkbox" name="show_agents" ${site.show_agents ? "checked" : ""} ${dis}> Team</label>` : ""}</div>
+        <div class="wide"><button class="mp-btn mp-btn-primary" ${dis}>Save appearance</button></div></div></form>`;
+    } else if (tab === "pages") {
+      const rows = await get("public_portal.pages", { website: site.name });
+      body = gate("Content pages") + head2("Pages on your website", `<button class="mp-btn mp-btn-primary" data-newpage ${dis}>+ New page</button>`) +
+        table([{ label: "Title", render: (r) => `<b>${esc(r.title)}</b><div class="mp-muted">/${esc(r.slug)}</div>` }, { label: "Type", key: "page_type" },
+          { label: "Status", render: (r) => badge(r.is_published ? "Published" : "Draft") }, { label: "Menu", render: (r) => (r.show_in_menu ? "Yes" : "No") },
+          { label: "", render: (r) => `<div class="mp-row" style="gap:4px"><button class="mp-btn mp-btn-ghost mp-btn-sm" data-editpage="${esc(r.name)}">Edit</button><button class="mp-btn mp-btn-ghost mp-btn-sm" data-delpage="${esc(r.name)}">Delete</button></div>` }], rows, "No extra pages yet. About and Contact are always available.");
+      root.__pages = rows;
+    } else if (tab === "listings") {
+      const r = await get("public_portal.site_listings", { website: site.name });
+      body = `<p class="mp-muted">Your published listings appear here automatically. Hiding, featuring or reordering only changes your website; it never changes your listing in the marketplace.</p>` +
+        table([{ label: "Listing", render: (x) => `<b>${esc(x.title)}</b><div class="mp-muted">${esc(x.location_label || "")}</div>` }, { label: "Status", render: (x) => badge(x.status) },
+          { label: "On website", render: (x) => `<input type="checkbox" data-on="${esc(x.name)}" ${x.enabled ? "checked" : ""}>` },
+          { label: "Featured", render: (x) => `<input type="checkbox" data-feat="${esc(x.name)}" ${x.featured ? "checked" : ""}>` },
+          { label: "Order", render: (x) => `<input class="mp-input" style="width:70px" type="number" min="0" data-ord="${esc(x.name)}" value="${x.sort_order}">` }], r.rows, "No listings yet. Publish a listing and it appears here.");
+    } else if (tab === "domains") {
+      const dm = await get("public_portal.domains", { website: site.name });
+      body = `<div class="mp-alert info" style="margin-bottom:12px">Your free address is always available. ${dm.custom_domains ? `Your plan includes ${dm.max_domains} custom domain${dm.max_domains > 1 ? "s" : ""}.` : "Custom domains are not included in your plan."}</div>` +
+        table([{ label: "Domain", render: (x) => `<b>${esc(x.domain)}</b> ${x.is_primary ? badge("Primary") : ""}<div class="mp-muted">${esc(x.kind)}${x.last_error ? " · " + esc(x.last_error) : ""}</div>` }, { label: "Status", render: (x) => badge(x.status) },
+          { label: "SSL", render: (x) => badge(x.ssl_status || "—") + (x.ssl_expires_on ? `<div class="mp-muted">until ${esc(date(x.ssl_expires_on))}</div>` : "") },
+          { label: "", render: (x) => x.kind === "Subdomain" ? "" : `<div class="mp-row" style="gap:4px">${x.status !== "Active" ? `<button class="mp-btn mp-btn-primary mp-btn-sm" data-verify="${esc(x.domain)}">Verify</button><button class="mp-btn mp-btn-ghost mp-btn-sm" data-how="${esc(x.domain)}">DNS setup</button>` : `<button class="mp-btn mp-btn-ghost mp-btn-sm" data-ssl="${esc(x.domain)}">Check SSL</button>${x.is_primary ? "" : `<button class="mp-btn mp-btn-ghost mp-btn-sm" data-primary="${esc(x.domain)}">Make primary</button>`}`}<button class="mp-btn mp-btn-ghost mp-btn-sm" data-rmdom="${esc(x.domain)}">Remove</button></div>` }], dm.rows, "No domains yet.") +
+        (dm.custom_domains ? `<form class="mp-panel mp-formgrid" style="margin-top:14px" data-adddom><b class="wide">Connect your own domain</b>${field("domain", "Domain name", input("domain", "", 'required placeholder="www.yourcompany.com"'), true)}
+          <div class="wide"><button class="mp-btn mp-btn-primary">Add domain</button></div></form>` : `<div class="mp-cta gold" style="margin-top:14px"><div><h2>Use your own domain</h2><p>Upgrade your plan to connect a domain such as www.yourcompany.com.</p></div><div class="mp-row" style="justify-content:flex-end"><a class="mp-btn mp-btn-gold" href="/portal/billing" data-go="billing">See plans</a></div></div>`);
+    } else if (tab === "seo") {
+      const base = site.urls.primary || site.urls.preview || "";
+      body = gate("Advanced SEO settings") + `<form class="mp-panel" data-form><div class="mp-formgrid">
+        ${field("seo_title", "Page title", input("seo_title", site.seo_title, 'maxlength="70"'))}${field("seo_keywords", "Keywords", input("seo_keywords", site.seo_keywords, dis))}
+        ${field("seo_description", "Description", `<textarea class="mp-textarea" name="seo_description" rows="3" maxlength="160">${esc(site.seo_description || "")}</textarea>`, true)}
+        ${imageField("og_image", "Social sharing image", site.og_image, true)}
+        ${field("robots_txt", "Custom robots.txt (optional)", `<textarea class="mp-textarea" name="robots_txt" rows="4" ${dis}>${esc(site.robots_txt || "")}</textarea>`, true)}
+        <div class="mp-checks wide"><label><input type="checkbox" name="noindex" ${site.noindex ? "checked" : ""}> Ask search engines not to index my website</label></div>
+        <div class="wide"><button class="mp-btn mp-btn-primary">Save</button></div></div></form>
+        <div class="mp-panel" style="margin-top:14px"><b>Built for search</b><p class="mp-muted">Canonical addresses, Open Graph tags, structured data, a sitemap and robots.txt are generated for you.</p>
+        <p>${site.urls.primary ? `${siteLink(base + "/sitemap.xml")}<br>${siteLink(base + "/robots.txt")}` : "Connect and verify a domain to publish a sitemap on your own address."}</p></div>`;
+    } else if (tab === "analytics") {
+      if (!f.analytics) body = `<div class="mp-cta gold"><div><h2>Website analytics</h2><p>Visits, property views, searches and enquiries by source are included with higher plans.</p></div><div class="mp-row" style="justify-content:flex-end"><a class="mp-btn mp-btn-gold" href="/portal/billing" data-go="billing">See plans</a></div></div>`;
+      else {
+        const a = await get("public_portal.analytics", { website: site.name, days: 30 });
+        const t = a.totals;
+        body = `<div class="mp-kpis">${kpi("Visits", t.visits)}${kpi("Property views", t.property_views)}${kpi("Searches", t.searches)}${kpi("Enquiries", t.enquiries)}${kpi("Contact clicks", t.contact_clicks)}</div>
+          <h2 style="font-size:17px;margin:20px 0 10px">Enquiries by source</h2>` + table([{ label: "Source", key: "k" }, { label: "Enquiries", key: "v", num: true }], Object.entries(a.enquiries_by_source).map(([k, v]) => ({ k, v })), "No enquiries yet.") +
+          `<h2 style="font-size:17px;margin:20px 0 10px">Last 30 days</h2>` + table([{ label: "Date", key: "stat_date" }, { label: "Visits", key: "visits", num: true }, { label: "Property views", key: "property_views", num: true },
+            { label: "Searches", key: "searches", num: true }, { label: "Enquiries", key: "enquiries", num: true }], a.series.slice().reverse(), "No traffic recorded yet.");
+      }
+    }
+    root.innerHTML = header + nav + `<div style="margin-top:14px">${body}</div>`;
+
+    // wiring
+    const tg = $("[data-toggle]", root);
+    if (tg) tg.addEventListener("click", async () => { await act(() => api("public_portal.set_status", { website: site.name, active: site.status === "Active" ? 0 : 1 }), site.status === "Active" ? "Website is offline" : "Website is live"); reload(); });
+    bindImages();
+    const form = $("[data-form]", root);
+    if (form) form.addEventListener("submit", async (ev) => {
+      ev.preventDefault(); const extra = {};
+      if (tab === "branding") extra.about = toHtml(form.elements.about.value);
+      if (tab === "appearance") { const t = $("input[name=theme]:checked", root); if (t) extra.theme = t.value; }
+      await save(form, extra);
+    });
+    if (tab === "appearance") $$("input[name=theme]", root).forEach((r) => r.addEventListener("change", async () => { await act(() => api("public_portal.save_settings", { website: site.name, values: { theme: r.value } }), "Theme applied"); reload(); }));
+    if (tab === "pages") {
+      const editor = (row) => {
+        const m = modal(`<div class="mp-modal-head"><h3>${row ? "Edit page" : "New page"}</h3><button class="mp-iconbtn" data-close>×</button></div><form class="mp-formgrid" data-pageform>
+          ${field("title", "Title", input("title", row ? row.title : "", "required"))}${field("slug", "Address", input("slug", row ? row.slug : "", 'placeholder="auto"'))}
+          ${field("page_type", "Type", select("page_type", ["About", "Contact", "Services", "Team", "Privacy Policy", "Terms and Conditions", "Custom"], row ? row.page_type : "Custom"))}${field("sort_order", "Order", input("sort_order", row ? row.sort_order : 0, 'type="number"'))}
+          ${field("content", "Content", `<textarea class="mp-textarea" name="content" rows="10">${esc(plain(row ? row.content : ""))}</textarea>`, true)}
+          ${field("meta_description", "Search description", input("meta_description", row ? row.meta_description : ""), true)}
+          <div class="mp-checks wide"><label><input type="checkbox" name="is_published" ${!row || row.is_published ? "checked" : ""}> Published</label><label><input type="checkbox" name="show_in_menu" ${!row || row.show_in_menu ? "checked" : ""}> Show in menu</label></div>
+          <div class="wide"><button class="mp-btn mp-btn-primary">Save page</button></div></form>`);
+        $("[data-pageform]", m).addEventListener("submit", async (ev) => { ev.preventDefault(); const v = formData(ev.target); v.content = toHtml(v.content);
+          await act(() => api("public_portal.save_page", Object.assign({ website: site.name, values: v }, row ? { name: row.name } : {})), "Saved"); m.remove(); reload(); });
+      };
+      const np = $("[data-newpage]", root); if (np) np.addEventListener("click", () => editor(null));
+      $$("[data-editpage]", root).forEach((b) => b.addEventListener("click", () => editor((root.__pages || []).find((x) => x.name === b.dataset.editpage))));
+      $$("[data-delpage]", root).forEach((b) => b.addEventListener("click", async () => { if (confirm("Delete this page?")) { await act(() => api("public_portal.delete_page", { website: site.name, name: b.dataset.delpage }), "Deleted"); reload(); } }));
+    }
+    if (tab === "listings") {
+      const upd = async (name) => { await act(() => api("public_portal.save_listing_setting", { website: site.name, listing: name, enabled: $(`[data-on="${name}"]`, root).checked ? 1 : 0,
+        featured: $(`[data-feat="${name}"]`, root).checked ? 1 : 0, sort_order: $(`[data-ord="${name}"]`, root).value || 0 }), "Saved"); };
+      $$("[data-on],[data-feat],[data-ord]", root).forEach((el) => el.addEventListener("change", () => upd(el.dataset.on || el.dataset.feat || el.dataset.ord)));
+    }
+    if (tab === "domains") {
+      const show = (ins, domain) => {
+        const m = modal(`<div class="mp-modal-head"><h3>Connect ${esc(domain)}</h3><button class="mp-iconbtn" data-close>×</button></div>
+          <p>Add one of these DNS records at your domain provider, then press Verify.</p>
+          ${table([{ label: "Type", key: "type" }, { label: "Name", key: "host" }, { label: "Value", render: (r) => `<code>${esc(r.value)}</code>` }], ins.records, "Ask your administrator for the platform DNS target.")}
+          <p class="mp-muted" style="margin-top:10px">Alternatively, prove ownership with a TXT record <code>${esc(ins.txt.host)}</code> = <code>${esc(ins.txt.value)}</code>. The platform also checks <code>${esc(ins.challenge.url)}</code>.</p>
+          <p class="mp-muted">${esc(ins.note)} A free SSL certificate is arranged automatically once the domain is verified.</p>`);
+        return m;
+      };
+      const ad = $("[data-adddom]", root);
+      if (ad) ad.addEventListener("submit", async (ev) => { ev.preventDefault(); const r = await act(() => api("public_portal.add_domain", { website: site.name, domain: ev.target.elements.domain.value })); show(r.instructions, r.domain).addEventListener("click", (e) => { if (e.target.closest("[data-close]")) reload(); }); });
+      $$("[data-how]", root).forEach((b) => b.addEventListener("click", async () => show(await get("public_portal.domain_instructions", { website: site.name, domain: b.dataset.how }), b.dataset.how)));
+      $$("[data-verify]", root).forEach((b) => b.addEventListener("click", async () => { const r = await act(() => api("public_portal.verify_domain", { website: site.name, domain: b.dataset.verify })); toast(r.status === "Active" ? "Domain verified" : (r.last_error || "Not verified yet")); reload(); }));
+      $$("[data-ssl]", root).forEach((b) => b.addEventListener("click", async () => { const r = await act(() => api("public_portal.check_ssl", { website: site.name, domain: b.dataset.ssl })); toast("SSL: " + r.ssl_status); reload(); }));
+      $$("[data-primary]", root).forEach((b) => b.addEventListener("click", async () => { await act(() => api("public_portal.make_primary", { website: site.name, domain: b.dataset.primary }), "Primary domain set"); reload(); }));
+      $$("[data-rmdom]", root).forEach((b) => b.addEventListener("click", async () => { if (confirm("Remove this domain from your website?")) { await act(() => api("public_portal.remove_domain", { website: site.name, domain: b.dataset.rmdom }), "Removed"); reload(); } }));
+    }
+  };
+  function head2(title, actions) { return `<div class="mp-row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="font-size:17px;margin:0">${esc(title)}</h2><div>${actions || ""}</div></div>`; }
+
   // ------------------------------------------------------------------ profile
   SECTIONS.profile = async () => {
     const p = await get("portal.profile");

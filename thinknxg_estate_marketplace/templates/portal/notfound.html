@@ -1,0 +1,5 @@
+{% extends "templates/portal/base.html" %}
+{% from "templates/portal/macros.html" import card, enquiry_form with context %}
+{% block content %}
+<section class="pp-section"><div class="pp-wrap pp-narrow pp-center"><h1>{{ _("Page not found") }}</h1><p>{{ _("The page you are looking for is not available.") }}</p><a class="pp-btn" href="{{ prefix or '/' }}">{{ _("Back to home") }}</a></div></section>
+{% endblock %}

@@ -11,13 +11,13 @@
   "order",
   "invoice_date",
   "status",
-  "cb_62",
+  "cb_63",
   "currency",
   "sales_invoice",
   "sb_bill_to",
   "billing_name",
   "billing_email",
-  "cb_63",
+  "cb_64",
   "billing_address",
   "billing_tax_id",
   "sb_items",
@@ -25,7 +25,7 @@
   "sb_totals",
   "subtotal",
   "discount_amount",
-  "cb_64",
+  "cb_65",
   "tax_label",
   "tax_rate",
   "tax_amount",
@@ -33,7 +33,7 @@
   "sb_seller",
   "seller_name",
   "seller_tax_id",
-  "cb_65",
+  "cb_66",
   "seller_address"
  ],
  "fields": [
@@ -78,7 +78,7 @@
    "options": "Paid\nUnpaid\nCancelled\nRefunded"
   },
   {
-   "fieldname": "cb_62",
+   "fieldname": "cb_63",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -114,7 +114,7 @@
    "options": "Email"
   },
   {
-   "fieldname": "cb_63",
+   "fieldname": "cb_64",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -159,7 +159,7 @@
    "options": "currency"
   },
   {
-   "fieldname": "cb_64",
+   "fieldname": "cb_65",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -203,7 +203,7 @@
    "label": "Seller Tax Id"
   },
   {
-   "fieldname": "cb_65",
+   "fieldname": "cb_66",
    "fieldtype": "Column Break",
    "label": ""
   },

@@ -25,7 +25,7 @@ def get_context(context):
 		"leads": _("Leads"), "viewings": _("Viewings"), "applications": _("Rental applications"),
 		"analytics": _("Analytics"), "promote": _("Promote"), "billing": _("Plan and billing"),
 		"team": _("Team"), "projects": _("Projects"), "verification": _("Verification"),
-		"integrations": _("ERP integration"), "profile": _("Business profile"), "business": _("Start publishing"),
+		"integrations": _("ERP integration"), "publicportal": _("My Public Portal"), "profile": _("Business profile"), "business": _("Start publishing"),
 		"apply": _("Rental application"),
 	}
 	seo.apply(context, _("My account"), noindex=True)

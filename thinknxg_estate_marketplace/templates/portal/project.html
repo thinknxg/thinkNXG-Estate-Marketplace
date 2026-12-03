@@ -1,0 +1,28 @@
+{% extends "templates/portal/base.html" %}
+{% from "templates/portal/macros.html" import card, enquiry_form with context %}
+{% block content %}
+<section class="pp-section"><div class="pp-wrap">
+  <nav class="pp-crumbs"><a href="{{ prefix or '/' }}">{{ _("Home") }}</a> / <a href="{{ prefix }}/projects">{{ _("Projects") }}</a> / <span>{{ doc.project_name }}</span></nav>
+  <div class="pp-detail"><div>
+    <div class="pp-gallery">{% if images %}<img class="pp-gallery-main" id="pp-main-img" src="{{ images[0] }}" alt="{{ doc.project_name }}" width="1200" height="800">
+      {% if images | length > 1 %}<div class="pp-thumbs">{% for i in images[:12] %}<button type="button" data-pp-thumb="{{ i }}"><img src="{{ i }}" alt="" loading="lazy" width="120" height="80"></button>{% endfor %}</div>{% endif %}
+      {% else %}<img class="pp-gallery-main" src="{{ thumb(doc.cover_image) }}" alt="{{ doc.project_name }}" width="1200" height="800">{% endif %}</div>
+    <h1>{{ doc.project_name }}</h1><p class="pp-muted">{{ doc.location_label }} · {{ _(doc.project_status) }}</p>
+    {% if doc.starting_price %}<p class="pp-price pp-price--lg">{{ _("From") }} {{ format_price(doc.starting_price, doc.currency) }}</p>{% endif %}
+    <ul class="pp-keyfacts">
+      {% if doc.handover_date %}<li><span>{{ _("Handover") }}</span><strong>{{ doc.handover_date }}</strong></li>{% endif %}
+      {% if doc.launch_date %}<li><span>{{ _("Launch") }}</span><strong>{{ doc.launch_date }}</strong></li>{% endif %}
+      {% if doc.total_units %}<li><span>{{ _("Units") }}</span><strong>{{ doc.total_units }}</strong></li>{% endif %}
+      {% if doc.available_units %}<li><span>{{ _("Available") }}</span><strong>{{ doc.available_units }}</strong></li>{% endif %}
+    </ul>
+    {% if description_html %}<h2>{{ _("About the project") }}</h2><div class="pp-prose">{{ description_html | safe }}</div>{% endif %}
+    {% if doc.payment_plan %}<h2>{{ _("Payment plan") }}</h2><p>{{ doc.payment_plan }}</p>{% endif %}
+    {% if doc.unit_types %}<h2>{{ _("Unit types") }}</h2><div class="pp-tablewrap"><table class="pp-table"><thead><tr><th>{{ _("Type") }}</th><th>{{ _("Beds") }}</th><th>{{ _("Area (sqm)") }}</th><th>{{ _("From") }}</th></tr></thead><tbody>
+      {% for u in doc.unit_types %}<tr><td>{{ category_label(u.category) if u.category else "" }}</td><td>{{ u.bedrooms }}</td><td>{{ u.area_from|int }}{% if u.area_to %}–{{ u.area_to|int }}{% endif %}</td><td>{% if u.price_from %}{{ format_price(u.price_from, doc.currency) }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+    {% if doc.brochure %}<p><a class="pp-btn pp-btn--ghost" href="{{ doc.brochure }}" data-pp-click="brochure" download>{{ _("Download brochure") }}</a></p>{% endif %}
+    {% if units %}<h2>{{ _("Available units") }}</h2><div class="pp-grid">{% for r in units %}{{ card(r, prefix) }}{% endfor %}</div>{% endif %}
+  </div>
+  <aside class="pp-side"><h2>{{ _("Register your interest") }}</h2>
+    {{ enquiry_form("project", project=doc.name, button=_("Request details"), subject=_("I'd like more information about {0}.").format(doc.project_name)) }}</aside></div>
+</div></section>
+{% endblock %}

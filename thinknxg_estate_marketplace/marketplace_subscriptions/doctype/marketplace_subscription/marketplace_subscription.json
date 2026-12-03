@@ -10,7 +10,7 @@
   "plan",
   "status",
   "billing_cycle",
-  "cb_48",
+  "cb_49",
   "currency",
   "price",
   "auto_renew",
@@ -20,7 +20,7 @@
   "trial_end",
   "current_period_start",
   "current_period_end",
-  "cb_49",
+  "cb_50",
   "grace_until",
   "cancelled_on",
   "ended_on",
@@ -28,7 +28,7 @@
   "scheduled_plan",
   "scheduled_cycle",
   "previous_subscription",
-  "cb_50",
+  "cb_51",
   "last_order",
   "renewal_count",
   "notes"
@@ -71,7 +71,7 @@
    "options": "Free\nMonthly\nQuarterly\nAnnual"
   },
   {
-   "fieldname": "cb_48",
+   "fieldname": "cb_49",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -129,7 +129,7 @@
    "search_index": 1
   },
   {
-   "fieldname": "cb_49",
+   "fieldname": "cb_50",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -174,7 +174,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_50",
+   "fieldname": "cb_51",
    "fieldtype": "Column Break",
    "label": ""
   },

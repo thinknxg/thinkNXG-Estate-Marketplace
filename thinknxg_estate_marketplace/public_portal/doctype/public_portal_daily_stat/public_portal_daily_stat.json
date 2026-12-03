@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "website",
+  "stat_date",
+  "cb_89",
+  "visits",
+  "property_views",
+  "project_views",
+  "searches",
+  "enquiries",
+  "contact_clicks"
+ ],
+ "fields": [
+  {
+   "fieldname": "website",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Website",
+   "options": "Participant Website",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "stat_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Stat Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_89",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "visits",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Visits"
+  },
+  {
+   "fieldname": "property_views",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Property Views"
+  },
+  {
+   "fieldname": "project_views",
+   "fieldtype": "Int",
+   "label": "Project Views"
+  },
+  {
+   "fieldname": "searches",
+   "fieldtype": "Int",
+   "label": "Searches"
+  },
+  {
+   "fieldname": "enquiries",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Enquiries"
+  },
+  {
+   "fieldname": "contact_clicks",
+   "fieldtype": "Int",
+   "label": "Contact Clicks"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Public Portal",
+ "name": "Public Portal Daily Stat",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

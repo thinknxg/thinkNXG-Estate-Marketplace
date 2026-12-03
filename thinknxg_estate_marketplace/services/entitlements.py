@@ -20,7 +20,8 @@ PLAN_FIELDS = (
 	"max_media_per_listing", "featured_credits_per_cycle", "priority_boost", "lead_visibility", "analytics_level",
 	"max_agents", "max_branches", "team_management", "lead_distribution", "agent_profile_promotion",
 	"erp_integration", "api_access", "bulk_publish", "max_erp_installations", "api_requests_per_day",
-	"sync_interval_minutes", "max_connected_agencies",
+	"sync_interval_minutes", "max_connected_agencies", "portal_website", "portal_customization",
+	"portal_premium_themes", "portal_analytics", "portal_max_domains",
 )
 
 NO_PLAN = frappe._dict(
@@ -28,7 +29,8 @@ NO_PLAN = frappe._dict(
 	max_media_per_listing=5, featured_credits_per_cycle=0, priority_boost=0, lead_visibility="Limited",
 	analytics_level="Basic", max_agents=1, max_branches=0, team_management=0, lead_distribution=0,
 	agent_profile_promotion=0, erp_integration=0, api_access=0, bulk_publish=0, max_erp_installations=0,
-	api_requests_per_day=0, sync_interval_minutes=60, max_connected_agencies=0,
+	api_requests_per_day=0, sync_interval_minutes=60, max_connected_agencies=0, portal_website=0, portal_customization=0,
+	portal_premium_themes=0, portal_analytics=0, portal_max_domains=0,
 )
 
 

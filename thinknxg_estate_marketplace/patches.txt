@@ -2,3 +2,4 @@
 
 [post_model_sync]
 thinknxg_estate_marketplace.patches.v1_1.set_tax_and_renewal_defaults
+thinknxg_estate_marketplace.patches.v1_1.enable_public_portal

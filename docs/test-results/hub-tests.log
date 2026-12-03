@@ -1,131 +1,229 @@
 Starting test run with parameters: site=hub.test, app=thinknxg_estate_marketplace, verbose=False, tests=(), force=False, profile=False, failfast=False, skip_before_tests=False, debug=False, selected_categories=[]
 View detailed logs (using --verbose): /home/frappe/work/frappe-bench/logs/frappe.testing.log
 
-Running 72 integration tests for thinknxg_estate_marketplace
+Running 146 integration tests for thinknxg_estate_marketplace
 
 thinknxg_estate_marketplace.tests.test_monetisation.TestCredits
-    ✔  test_cannot_promote_others_or_unpublished  (2.1s)
-    ✔  test_promotion_expiry_clears_featured_level
-    ✔  test_spend_and_insufficient
-    ✔  test_unspent_plan_credits_expire_fifo
+   [32m ✔ [0m test_cannot_promote_others_or_unpublished [31m (2.36s)[0m
+   [32m ✔ [0m test_promotion_expiry_clears_featured_level
+   [32m ✔ [0m test_spend_and_insufficient
+   [32m ✔ [0m test_unspent_plan_credits_expire_fifo
 
 thinknxg_estate_marketplace.tests.test_monetisation.TestLifecycle
-    ✔  test_cancel_at_period_end
-    ✔  test_paying_renewal_extends_period
-    ✔  test_trial_is_granted_once
-    ✔  test_unpaid_renewal_goes_to_grace_then_free
+   [32m ✔ [0m test_cancel_at_period_end
+   [32m ✔ [0m test_paying_renewal_extends_period
+   [32m ✔ [0m test_trial_is_granted_once
+   [32m ✔ [0m test_unpaid_renewal_goes_to_grace_then_free
+
+thinknxg_estate_marketplace.tests.test_monetisation.TestListingRenewalPayment
+   [32m ✔ [0m test_cannot_pay_to_renew_someone_elses_listing
+   [32m ✔ [0m test_direct_renewal_is_refused_when_a_fee_applies
+   [32m ✔ [0m test_free_renewal_when_fee_is_zero
+   [32m ✔ [0m test_paid_renewal_extends_once_with_company_tax
+   [32m ✔ [0m test_portal_renew_returns_checkout_item_and_does_not_extend
 
 thinknxg_estate_marketplace.tests.test_monetisation.TestOrders
-    ✔  test_audience_restriction
-    ✔  test_country_price_takes_precedence
-    ✔  test_credit_pack_order
-    ✔  test_mark_paid_activates_once_and_invoices
-    ✔  test_plan_order_tax_and_coupon
+   [32m ✔ [0m test_audience_restriction
+   [32m ✔ [0m test_country_price_takes_precedence
+   [32m ✔ [0m test_credit_pack_order
+   [32m ✔ [0m test_mark_paid_activates_once_and_invoices
+   [32m ✔ [0m test_plan_order_tax_and_coupon
 
 thinknxg_estate_marketplace.tests.test_monetisation.TestPaymentProviders
-    ✔  test_manual_confirmation_by_finance
-    ✔  test_minor_units
-    ✔  test_razorpay_confirm_checks_signature
-    ✔  test_stripe_checkout_and_webhook_fulfil
-    ✔  test_stripe_signature
-    ✔  test_stripe_webhook_bad_signature
-    ✔  test_zero_total_order_is_paid_immediately
+   [32m ✔ [0m test_manual_confirmation_by_finance
+   [32m ✔ [0m test_minor_units
+   [32m ✔ [0m test_razorpay_confirm_checks_signature
+   [32m ✔ [0m test_stripe_checkout_and_webhook_fulfil
+   [32m ✔ [0m test_stripe_signature
+   [32m ✔ [0m test_stripe_webhook_bad_signature
+   [32m ✔ [0m test_zero_total_order_is_paid_immediately
+
+thinknxg_estate_marketplace.tests.test_monetisation.TestTaxBasis
+   [32m ✔ [0m test_buyer_country_basis_still_available
+   [32m ✔ [0m test_company_country_tax_applies_to_foreign_buyer
+   [32m ✔ [0m test_default_country_is_used_when_tax_country_is_empty
+   [32m ✔ [0m test_no_company_country_falls_back_to_buyer
+   [32m ✔ [0m test_reverse_charge_only_for_foreign_business
 
 thinknxg_estate_marketplace.tests.test_integration_api.TestERPAuth
-    ✔  test_bad_signature_and_stale_timestamp_rejected
-    ✔  test_free_plan_cannot_connect_or_publish
-    ✔  test_handshake_activates_and_reports_entitlements
-    ✔  test_revoked_installation_refused
-    ✔  test_secrets_are_encrypted_and_not_listed
+   [32m ✔ [0m test_bad_signature_and_stale_timestamp_rejected
+   [32m ✔ [0m test_free_plan_cannot_connect_or_publish
+   [32m ✔ [0m test_handshake_activates_and_reports_entitlements
+   [32m ✔ [0m test_revoked_installation_refused
+   [32m ✔ [0m test_secrets_are_encrypted_and_not_listed
 
 thinknxg_estate_marketplace.tests.test_integration_api.TestERPPublishing
-    ✔  test_bulk_upsert_needs_plan_feature_and_isolates_failures
-    ✔  test_cannot_touch_another_installations_listing
-    ✔  test_feature_with_credits
-    ✔  test_invalid_payload_returns_422
-    ✔  test_nonce_replay_returns_first_response
-    ✔  test_quota_exceeded_returns_402_and_keeps_draft
-    ✔  test_status_endpoint
-    ✔  test_sync_log_and_usage_recorded
-    ✔  test_unavailable_property_comes_off_the_website
-    ✔  test_unpublish_endpoint_and_missing_source
-    ✔  test_upsert_is_idempotent_and_updates_in_place
+   [32m ✔ [0m test_bulk_upsert_needs_plan_feature_and_isolates_failures
+   [32m ✔ [0m test_cannot_touch_another_installations_listing
+   [32m ✔ [0m test_feature_with_credits
+   [32m ✔ [0m test_invalid_payload_returns_422
+   [32m ✔ [0m test_nonce_replay_returns_first_response
+   [32m ✔ [0m test_quota_exceeded_returns_402_and_keeps_draft
+   [32m ✔ [0m test_status_endpoint
+   [32m ✔ [0m test_sync_log_and_usage_recorded
+   [32m ✔ [0m test_unavailable_property_comes_off_the_website
+   [32m ✔ [0m test_unpublish_endpoint_and_missing_source
+   [32m ✔ [0m test_upsert_is_idempotent_and_updates_in_place
 
 thinknxg_estate_marketplace.tests.test_integration_api.TestLeadDelivery
-    ✔  test_failed_delivery_backs_off_then_dies
-    ✔  test_pull_and_ack
-    ✔  test_webhook_is_signed_and_marks_lead_synced
+   [32m ✔ [0m test_failed_delivery_backs_off_then_dies
+   [32m ✔ [0m test_pull_and_ack
+   [32m ✔ [0m test_webhook_is_signed_and_marks_lead_synced
 
 thinknxg_estate_marketplace.tests.test_integration_api.TestRepublication
-    ✔  test_identical_content_after_explicit_rented_unpublish_still_gets_a_new_listing
-    ✔  test_rented_then_new_rental_creates_new_published_listing
-    ✔  test_repeated_publish_does_not_duplicate
-    ✔  test_second_cycle_archives_again_and_history_stays
-    ✔  test_sold_then_new_sale_creates_new_published_listing
-    ✔  test_status_endpoint_lists_every_cycle_with_the_current_one_marked
-    ✔  test_unavailable_property_does_not_create_a_listing_when_archived
+   [32m ✔ [0m test_identical_content_after_explicit_rented_unpublish_still_gets_a_new_listing
+   [32m ✔ [0m test_rented_then_new_rental_creates_new_published_listing
+   [32m ✔ [0m test_repeated_publish_does_not_duplicate
+   [32m ✔ [0m test_second_cycle_archives_again_and_history_stays
+   [32m ✔ [0m test_sold_then_new_sale_creates_new_published_listing
+   [32m ✔ [0m test_status_endpoint_lists_every_cycle_with_the_current_one_marked
+   [32m ✔ [0m test_unavailable_property_does_not_create_a_listing_when_archived
+
+thinknxg_estate_marketplace.tests.test_public_portal.TestAdministration
+   [32m ✔ [0m test_account_suspension_takes_the_website_offline
+   [32m ✔ [0m test_business_users_have_no_doctype_access
+       ▸  /home/frappe/work/frappe-bench/apps/frappe/frappe/model/qb_query.py:163: V17FrappeDeprecationWarning: This codepath was marked (DATE: 2024-01-01) deprecated for removal (from v17 onwards); note:
+       ▸   The 'limit_page_length' parameter is deprecated. Use 'limit' instead.
+       ▸  
+       ▸    deprecation_warning(
+   [32m ✔ [0m test_deleting_website_removes_domains_and_pages
+   [32m ✔ [0m test_non_staff_cannot_use_admin_actions
+   [32m ✔ [0m test_staff_can_suspend_and_reactivate_without_touching_listings
+
+thinknxg_estate_marketplace.tests.test_public_portal.TestDomainRouting
+   [32m ✔ [0m test_custom_domain_claim_rules
+   [32m ✔ [0m test_custom_domains_need_plan
+   [32m ✔ [0m test_host_resolution_and_isolation
+   [32m ✔ [0m test_instructions_list_dns_records
+   [32m ✔ [0m test_owner_cannot_touch_another_websites_domain
+   [32m ✔ [0m test_primary_domain_redirects_and_www
+   [32m ✔ [0m test_remove_domain_and_platform_subdomain_protected
+   [32m ✔ [0m test_ssl_check_records_status
+   [32m ✔ [0m test_txt_record_also_proves_control
+   [32m ✔ [0m test_unverified_domain_does_not_serve_site
+   [32m ✔ [0m test_verification_needs_proof_of_control
+
+thinknxg_estate_marketplace.tests.test_public_portal.TestEnquiries
+   [32m ✔ [0m test_analytics_counters_flush_to_daily_stat
+   [32m ✔ [0m test_cannot_enquire_about_other_tenants_listing
+   [32m ✔ [0m test_consent_is_required
+   [32m ✔ [0m test_contact_and_project_enquiries
+   [32m ✔ [0m test_duplicate_enquiry_updates_existing_lead
+   [32m ✔ [0m test_inactive_site_rejects_enquiries
+   [32m ✔ [0m test_listing_enquiry_becomes_tracked_marketplace_lead
+   [32m ✔ [0m test_public_endpoint_resolves_site_from_host_and_ignores_client_hint
+
+thinknxg_estate_marketplace.tests.test_public_portal.TestListingAggregation
+   [32m ✔ [0m test_agency_site_shows_all_agents_but_agent_site_only_own
+   [32m ✔ [0m test_cache_invalidates_on_listing_change
+   [32m ✔ [0m test_cannot_manage_other_accounts_listing
+   [32m ✔ [0m test_developer_projects
+   [32m ✔ [0m test_filters_apply_inside_scope
+   [32m ✔ [0m test_only_own_public_listings_appear
+   [32m ✔ [0m test_presentation_overrides_hide_feature_and_order
+   [32m ✔ [0m test_unpublish_expire_and_republish_flow_through
+
+thinknxg_estate_marketplace.tests.test_public_portal.TestParticipantPortal
+   [32m ✔ [0m test_activation_and_suspension
+   [32m ✔ [0m test_admin_override_grants_feature_over_plan
+   [32m ✔ [0m test_changing_theme_applies_its_palette
+   [32m ✔ [0m test_colours_validated_and_never_rendered_unsafe
+   [32m ✔ [0m test_content_pages
+   [32m ✔ [0m test_one_website_per_account_and_idempotent_create
+   [32m ✔ [0m test_owner_api_branding_gated_by_plan
+   [32m ✔ [0m test_premium_theme_requires_entitlement
+   [32m ✔ [0m test_subdomain_is_unique_valid_and_creates_platform_domain
+   [32m ✔ [0m test_suspended_account_cannot_have_website
+   [32m ✔ [0m test_website_types_follow_account_type
+
+thinknxg_estate_marketplace.tests.test_public_portal.TestPermissions
+   [32m ✔ [0m test_agent_member_manages_only_own_website
+   [32m ✔ [0m test_domain_management_requires_admin_and_plan
+   [32m ✔ [0m test_guest_cannot_use_owner_endpoints
+   [32m ✔ [0m test_listing_ownership_is_independent_of_website_entitlements
+   [32m ✔ [0m test_member_of_other_account_cannot_manage_website
+   [32m ✔ [0m test_overview_reports_eligibility
+   [32m ✔ [0m test_website_feature_off_blocks_activation
+
+thinknxg_estate_marketplace.tests.test_public_portal.TestRendering
+   [32m ✔ [0m test_content_page_and_custom_slug
+   [32m ✔ [0m test_home_properties_and_detail_pages
+   [32m ✔ [0m test_html_is_escaped
+   [32m ✔ [0m test_inactive_site_is_not_served
+   [32m ✔ [0m test_marketplace_host_is_untouched
+   [32m ✔ [0m test_other_tenants_listing_is_404_on_this_site
+   [32m ✔ [0m test_pagination_links_keep_filters
+   [32m ✔ [0m test_path_access_is_noindex_and_off_switch_works
+   [32m ✔ [0m test_plan_without_website_not_served
+   [32m ✔ [0m test_secondary_host_redirects_to_primary_with_query
+   [32m ✔ [0m test_sitemap_and_robots
+   [32m ✔ [0m test_theme_colours_only_with_customisation
+   [32m ✔ [0m test_type_specific_pages
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestAccounts
-    ✔  test_admin_override_and_block
-    ✔  test_new_account_starts_on_free_plan
-    ✔  test_require_member_rejects_other_accounts
+   [32m ✔ [0m test_admin_override_and_block
+   [32m ✔ [0m test_new_account_starts_on_free_plan
+   [32m ✔ [0m test_require_member_rejects_other_accounts
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestInstall
-    ✔  test_location_paths_skip_states
-    ✔  test_seed_data
+   [32m ✔ [0m test_location_paths_skip_states
+   [32m ✔ [0m test_seed_data
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestLeads
-    ✔  test_enquiry_and_viewing_request
-    ✔  test_free_plan_masks_contact_details
-    ✔  test_honeypot_and_closed_listing
+   [32m ✔ [0m test_enquiry_and_viewing_request
+   [32m ✔ [0m test_free_plan_masks_contact_details
+   [32m ✔ [0m test_honeypot_and_closed_listing
+
+thinknxg_estate_marketplace.tests.test_marketplace.TestListingPage
+   [32m ✔ [0m test_listing_with_similar_properties_renders
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestListings
-    ✔  test_downgrade_unpublishes_over_quota
-    ✔  test_expiry_and_renewal
-    ✔  test_free_plan_quota_enforced
-    ✔  test_moderation_flow
-    ✔  test_normalisation_and_route
-    ✔  test_status_cannot_be_edited_directly
-    ✔  test_suspending_account_hides_listings
-    ✔  test_trusted_accounts_skip_moderation
+   [32m ✔ [0m test_downgrade_unpublishes_over_quota
+   [32m ✔ [0m test_expiry_and_renewal
+   [32m ✔ [0m test_free_plan_quota_enforced
+   [32m ✔ [0m test_moderation_flow
+   [32m ✔ [0m test_normalisation_and_route
+   [32m ✔ [0m test_status_cannot_be_edited_directly
+   [32m ✔ [0m test_suspending_account_hides_listings
+   [32m ✔ [0m test_trusted_accounts_skip_moderation
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestPortalIsolation
-    ✔  test_portal_apis_never_cross_accounts
-    ✔  test_portal_writes_only_whitelisted_fields
+   [32m ✔ [0m test_portal_apis_never_cross_accounts
+   [32m ✔ [0m test_portal_writes_only_whitelisted_fields
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestSearch
-    ✔  test_autocomplete
-    ✔  test_featured_listing_ranks_first
-    ✔  test_filters_location_subtree_price_and_privacy
+   [32m ✔ [0m test_autocomplete
+   [32m ✔ [0m test_featured_listing_ranks_first
+   [32m ✔ [0m test_filters_location_subtree_price_and_privacy
 
 thinknxg_estate_marketplace.tests.test_marketplace.TestTrust
-    ✔  test_duplicate_detection_across_publishers
-    ✔  test_quality_fingerprint_stable
-    ✔  test_reports_auto_suspend
-    ✔  test_scam_phrase_flags_listing
-    ✔  test_verification_badge_only_after_approval
+   [32m ✔ [0m test_duplicate_detection_across_publishers
+   [32m ✔ [0m test_quality_fingerprint_stable
+   [32m ✔ [0m test_reports_auto_suspend
+   [32m ✔ [0m test_scam_phrase_flags_listing
+   [32m ✔ [0m test_verification_badge_only_after_approval
 
 
 ----------------------------------------------------------------------
-Ran 72 tests in 27.014s
+Ran 146 tests in 59.589s
 
 OK
 
 Running 5 unspecified-category tests for thinknxg_estate_marketplace
 
 thinknxg_estate_marketplace.tests.unit.test_pure.TestMinorUnits
-    ✔  test_rounding
+   [32m ✔ [0m test_rounding
 
 thinknxg_estate_marketplace.tests.unit.test_pure.TestSchemaDrift
-    ✔  test_marketplace
+   [32m ✔ [0m test_marketplace
 
 thinknxg_estate_marketplace.tests.unit.test_pure.TestSigning
-    ✔  test_shared_vector
-    ✔  test_sign_and_verify
-    ✔  test_signed_headers_round_trip
+   [32m ✔ [0m test_shared_vector
+   [32m ✔ [0m test_sign_and_verify
+   [32m ✔ [0m test_signed_headers_round_trip
 
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.011s
+Ran 5 tests in 0.026s
 
 OK

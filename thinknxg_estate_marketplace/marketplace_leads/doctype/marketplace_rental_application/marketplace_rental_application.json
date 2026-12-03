@@ -11,7 +11,7 @@
   "lead",
   "applicant_user",
   "status",
-  "cb_72",
+  "cb_73",
   "full_name",
   "email",
   "phone",
@@ -21,7 +21,7 @@
   "move_in_date",
   "lease_term_months",
   "occupants",
-  "cb_73",
+  "cb_74",
   "has_pets",
   "message",
   "sb_documents",
@@ -70,7 +70,7 @@
    "options": "Submitted\nUnder Review\nApproved\nRejected\nWithdrawn"
   },
   {
-   "fieldname": "cb_72",
+   "fieldname": "cb_73",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -126,7 +126,7 @@
    "label": "Occupants"
   },
   {
-   "fieldname": "cb_73",
+   "fieldname": "cb_74",
    "fieldtype": "Column Break",
    "label": ""
   },

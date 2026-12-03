@@ -80,6 +80,7 @@ On the thinkNXG Estate ERP site there is nothing extra to install: open **Market
 | [Deployment](docs/DEPLOYMENT.md) | Production setup, workers, scheduler, CDN, scaling |
 | [API](docs/API.md) | ERP API v1, public, visitor, portal and billing endpoints |
 | [Integration](docs/INTEGRATION.md) | Connecting thinkNXG Estate ERP, payload mapping, lead sync |
+| [My Public Portal](docs/PUBLIC_PORTAL.md) | Participant websites, custom domains, enquiries, deployment (wildcard DNS, proxy, SSL) |
 | [Subscriptions](docs/SUBSCRIPTIONS.md) | Plans, entitlements, credits, promotions, payments, tax |
 | [Administration](docs/ADMINISTRATION.md) | Moderation, verification, fraud, accounts, reports |
 | [Security](docs/SECURITY.md) | Isolation model, signing, secrets, files, payments |

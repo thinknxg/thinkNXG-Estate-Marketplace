@@ -4,3 +4,4 @@ Marketplace Accounts
 Marketplace Subscriptions
 Marketplace Leads
 Marketplace Integrations
+Public Portal

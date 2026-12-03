@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.1.0 — My Public Portal
+
+* **My Public Portal**: every eligible participant (agent, agency, developer, ERP customer) gets a dedicated website on a
+  platform subdomain or a verified custom domain, fed automatically from their marketplace listings (no second listing
+  database), with themes, branding, content pages, SEO (canonical, Open Graph, JSON-LD, sitemap, robots), tracked
+  enquiries into the existing lead pipeline, analytics and an admin console. See [PUBLIC_PORTAL.md](PUBLIC_PORTAL.md).
+* New plan entitlements: website, branding, premium themes, analytics, number of custom domains.
+* Fix: the listing/analytics Redis counter flush failed on frameworks whose `make_key` returns bytes.
+
 ## 1.0.0 — first release (branch version-16)
 
 ### Marketplace

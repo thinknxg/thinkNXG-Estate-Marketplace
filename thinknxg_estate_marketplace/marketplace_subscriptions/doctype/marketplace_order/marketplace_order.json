@@ -10,7 +10,7 @@
   "order_type",
   "status",
   "country",
-  "cb_59",
+  "cb_60",
   "currency",
   "gateway",
   "payment",
@@ -23,7 +23,7 @@
   "subtotal",
   "coupon",
   "discount_amount",
-  "cb_60",
+  "cb_61",
   "tax_label",
   "tax_rate",
   "tax_amount",
@@ -70,7 +70,7 @@
    "options": "Country"
   },
   {
-   "fieldname": "cb_59",
+   "fieldname": "cb_60",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -154,7 +154,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_60",
+   "fieldname": "cb_61",
    "fieldtype": "Column Break",
    "label": ""
   },

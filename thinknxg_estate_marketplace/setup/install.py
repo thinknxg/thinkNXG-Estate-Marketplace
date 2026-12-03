@@ -74,6 +74,7 @@ def seed():
 	seed_plans()
 	seed_packages()
 	seed_settings()
+	seed_portal()
 
 
 def seed_catalog():
@@ -116,6 +117,21 @@ def seed_locations():
 		add(root, children)
 
 
+def seed_portal():
+	"""Themes and defaults of the Public Portal. Fills gaps only; never recreates what an administrator removed."""
+	for name, wtype, layout, premium, primary, secondary, font, desc in seeds.PORTAL_THEMES:
+		if frappe.db.exists("Public Portal Theme", name):
+			continue
+		frappe.get_doc({"doctype": "Public Portal Theme", "theme_name": name, "website_type": wtype, "layout": layout,
+		                "is_premium": premium, "is_active": 1, "default_primary": primary,
+		                "default_secondary": secondary, "default_font": font, "description": desc}
+		               ).insert(ignore_permissions=True)
+	s = frappe.get_single("Public Portal Settings")
+	if not s.default_theme and frappe.db.exists("Public Portal Theme", "Minimal"):
+		s.default_theme = "Minimal"
+		s.save(ignore_permissions=True)
+
+
 def seed_plans():
 	for code, name, audience, sort, monthly, quarterly, annual, trial, highlight, ent, features in seeds.PLANS:
 		if frappe.db.exists("Marketplace Subscription Plan", code):
@@ -124,7 +140,7 @@ def seed_plans():
 			"doctype": "Marketplace Subscription Plan", "plan_code": code, "plan_name": name, "audience": audience,
 			"sort_order": sort, "currency": "USD", "price_monthly": monthly, "price_quarterly": quarterly,
 			"price_annual": annual, "trial_days": trial, "highlight_label": highlight, "is_active": 1, "is_public": 1,
-			"features": [{"feature": f} for f in features], **ent,
+			"features": [{"feature": f} for f in features], **ent, **seeds.PORTAL_PLAN.get(code, {}),
 		})
 		doc.insert(ignore_permissions=True)
 
@@ -180,6 +196,9 @@ NUMBER_CARDS = [
 	("MP Pending Verifications", "Marketplace Verification Request", [["status", "=", "Pending"]], "Count"),
 	("MP ERP Installations", "Marketplace ERP Installation", [["status", "=", "Active"]], "Count"),
 	("MP Failed Lead Deliveries", "Marketplace Webhook Delivery", [["status", "in", ["Failed", "Dead"]]], "Count"),
+	("MP Live Websites", "Participant Website", [["status", "=", "Active"]], "Count"),
+	("MP Domains Needing Attention", "Public Portal Domain", [["status", "in", ["Pending Verification", "Failed"]]],
+	 "Count"),
 ]
 
 LINK_GROUPS = [
@@ -194,6 +213,8 @@ LINK_GROUPS = [
 	                 "Marketplace Featured Credit Entry", "Marketplace Campaign", "Marketplace Advertisement"]),
 	("ERP Integrations", ["Marketplace ERP Installation", "Marketplace Sync Log", "Marketplace Webhook Delivery",
 	                      "Marketplace API Usage"]),
+	("Public Portal", ["Participant Website", "Public Portal Domain", "Public Portal Theme", "Public Portal Page",
+	                   "Public Portal Publish Log", "Public Portal Daily Stat", "Public Portal Settings"]),
 	("Catalogue", ["Marketplace Location", "Marketplace Property Category", "Marketplace Amenity",
 	               "Marketplace Listing Attribute", "Marketplace Settings"]),
 ]

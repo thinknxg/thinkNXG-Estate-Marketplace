@@ -8,13 +8,24 @@ MariaDB 10.11) with three sites: `hub.test` (tests), `market.test` (marketplace 
 
 | Suite | Command | Result |
 |---|---|---|
-| Marketplace integration tests (65) | `bench --site hub.test run-tests --app thinknxg_estate_marketplace` | **65 passed** — [hub-tests.log](test-results/hub-tests.log) |
+| Marketplace integration tests (146, of which 63 for My Public Portal in `tests/test_public_portal.py`) | `bench --site hub.test run-tests --app thinknxg_estate_marketplace` | **146 passed** — [hub-tests.log](test-results/hub-tests.log) |
 | Unit tests, no DB (5): shared signing vector, schema drift, minor units | same command (or `python -m unittest discover -s thinknxg_estate_marketplace/tests/unit -t .`) | **5 passed** |
 | ERP side, in thinkNXG Estate (8): signature vector, webhook auth, idempotent lead intake, contact matching | `bench --site erp.test run-tests --app thinknxg_estate` (full Estate suite) | **139 passed, 9 skipped** — [estate-tests.log](test-results/estate-tests.log) |
 | Cross-site E2E (18 steps, real HTTP between two sites) | `scripts/e2e/run.sh market.test erp.test http://market.test:8000 http://erp.test:8000` | **all steps completed** — [e2e-cross-site.log](test-results/e2e-cross-site.log) |
 | Browser walkthrough (Playwright, Chromium) | `python3 scripts/browser/walkthrough.py http://market.test:8000 out/ USER PASS` | **12/12 steps passed, 0 JavaScript errors** — [browser-walkthrough.json](test-results/browser-walkthrough.json) |
 
 ## What the integration tests cover
+
+* **My Public Portal** (`tests/test_public_portal.py`): website type per account type; subdomain uniqueness, reserved
+  words and managed platform domain; plan gating of branding, premium themes, domains and analytics, and admin
+  overrides; only the participant's own public listings aggregate (draft, unpublished and other tenants' listings never
+  appear); publish/unpublish and cache invalidation; agency vs agent scope; hide/feature/order overrides without
+  touching the marketplace; custom-domain claim rules (plan limit, no platform domains, no takeover of active
+  domains), proof-of-control verification (HTTP token, TXT), primary/www redirects, SSL status; host routing,
+  404 for other tenants' listings, inactive/suspended/plan-less sites, sitemap and robots, noindex path access,
+  HTML escaping and CSS injection guard; enquiries become tracked leads (website, domain, source, UTM, consent),
+  duplicate handling, cross-tenant enquiry refusal, host-resolved endpoint and honeypot; analytics flush; permission
+  isolation for members, agents and guests; staff suspend/reactivate.
 
 * **Install**: seed data, location paths.
 * **Accounts & isolation**: free plan on signup, admin overrides and blocking, `require_member` rejects other

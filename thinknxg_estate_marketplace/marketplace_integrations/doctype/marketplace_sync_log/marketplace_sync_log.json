@@ -11,7 +11,7 @@
   "operation",
   "status",
   "idempotency_key",
-  "cb_76",
+  "cb_77",
   "source_doctype",
   "source_name",
   "listing",
@@ -65,7 +65,7 @@
    "unique": 1
   },
   {
-   "fieldname": "cb_76",
+   "fieldname": "cb_77",
    "fieldtype": "Column Break",
    "label": ""
   },

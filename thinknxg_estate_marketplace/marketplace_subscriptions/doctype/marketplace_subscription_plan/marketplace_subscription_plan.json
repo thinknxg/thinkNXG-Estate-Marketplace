@@ -51,6 +51,13 @@
   "api_requests_per_day",
   "sync_interval_minutes",
   "max_connected_agencies",
+  "sb_public_portal",
+  "portal_website",
+  "portal_customization",
+  "portal_premium_themes",
+  "portal_analytics",
+  "cb_48",
+  "portal_max_domains",
   "tab_marketing",
   "features"
  ],
@@ -325,6 +332,50 @@
    "fieldname": "max_connected_agencies",
    "fieldtype": "Int",
    "label": "Max Connected Agencies"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_public_portal",
+   "fieldtype": "Section Break",
+   "label": "Public Portal"
+  },
+  {
+   "default": "0",
+   "description": "The participant can activate a branded public website on a thinkNXG subdomain.",
+   "fieldname": "portal_website",
+   "fieldtype": "Check",
+   "label": "Public Portal Website"
+  },
+  {
+   "default": "0",
+   "description": "Colours, fonts, hero text, social links and custom pages.",
+   "fieldname": "portal_customization",
+   "fieldtype": "Check",
+   "label": "Website Branding and Pages"
+  },
+  {
+   "default": "0",
+   "fieldname": "portal_premium_themes",
+   "fieldtype": "Check",
+   "label": "Premium Themes"
+  },
+  {
+   "default": "0",
+   "fieldname": "portal_analytics",
+   "fieldtype": "Check",
+   "label": "Website Analytics"
+  },
+  {
+   "fieldname": "cb_48",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "0",
+   "description": "Own domains that can point at the website. 0 = subdomain only.",
+   "fieldname": "portal_max_domains",
+   "fieldtype": "Int",
+   "label": "Custom Domains"
   },
   {
    "fieldname": "tab_marketing",

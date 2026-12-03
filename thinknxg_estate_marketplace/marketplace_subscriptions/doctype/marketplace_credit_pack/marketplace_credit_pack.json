@@ -8,7 +8,7 @@
  "field_order": [
   "pack_name",
   "credits",
-  "cb_53",
+  "cb_54",
   "currency",
   "price",
   "is_active"
@@ -30,7 +30,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "cb_53",
+   "fieldname": "cb_54",
    "fieldtype": "Column Break",
    "label": ""
   },

@@ -100,7 +100,7 @@ msgstr ""
 msgid "Action Taken"
 msgstr ""
 
-#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
 msgid "Activate"
 msgstr "تفعيل"
 
@@ -111,6 +111,10 @@ msgstr "نشط"
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "Add a description of at least 30 characters before publishing."
 msgstr "أضف وصفًا من 30 حرفًا على الأقل قبل النشر."
+
+#: thinknxg_estate_marketplace/public_portal/services/participant_resolver.py
+msgid "Add an agent profile before creating an agent website."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "Add at least one photo before publishing."
@@ -159,6 +163,10 @@ msgstr "وكالة"
 #: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account_member/marketplace_account_member.json
 msgid "Agent"
 msgstr "وكيل"
+
+#: thinknxg_estate_marketplace/public_portal/services/participant_resolver.py
+msgid "Agent not found."
+msgstr ""
 
 #: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.py
 msgid "Agent {0} belongs to another account."
@@ -224,13 +232,25 @@ msgstr "التحليلات"
 msgid "Annual"
 msgstr "سنوي"
 
+#: thinknxg_estate_marketplace/public_portal/doctype/public_portal_page/public_portal_page.py
+msgid "Another page already uses /{0}."
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/marketplace.html
 msgid "Any"
 msgstr "أي"
 
+#: thinknxg_estate_marketplace/templates/portal/properties.html
+msgid "Any beds"
+msgstr "أي عدد غرف"
+
 #: thinknxg_estate_marketplace/templates/mp/macros.html
 msgid "Any time"
 msgstr "أي وقت"
+
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "Any type"
+msgstr "أي نوع"
 
 #: thinknxg_estate_marketplace/www/marketplace.html
 msgid "Anything wrong with a listing? Report it and our team reviews it quickly."
@@ -256,7 +276,7 @@ msgstr "معتمد"
 msgid "Archived"
 msgstr "مؤرشف"
 
-#: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_location/marketplace_location.json
+#: thinknxg_estate_marketplace/templates/portal/property.html
 msgid "Area"
 msgstr "المنطقة"
 
@@ -308,6 +328,10 @@ msgstr "متاح من"
 msgid "Available units"
 msgstr "الوحدات المتاحة"
 
+#: thinknxg_estate_marketplace/templates/portal/notfound.html
+msgid "Back to home"
+msgstr "العودة إلى الرئيسية"
+
 #: thinknxg_estate_marketplace/www/mp/compare.html
 msgid "Balcony"
 msgstr "شرفة"
@@ -336,6 +360,10 @@ msgstr "الحمامات"
 msgid "baths"
 msgstr "حمامات"
 
+#: thinknxg_estate_marketplace/templates/portal/macros.html
+msgid "Baths"
+msgstr ""
+
 #: thinknxg_estate_marketplace/templates/mp/macros.html
 msgid "bed"
 msgstr "غرفة"
@@ -347,6 +375,10 @@ msgstr "غرف النوم"
 #: thinknxg_estate_marketplace/templates/mp/macros.html
 msgid "beds"
 msgstr "غرف"
+
+#: thinknxg_estate_marketplace/templates/portal/project.html
+msgid "Beds"
+msgstr ""
 
 #: thinknxg_estate_marketplace/templates/mp/invoice.html
 msgid "Bill to"
@@ -371,6 +403,10 @@ msgstr ""
 #: thinknxg_estate_marketplace/www/mp/listing.html
 msgid "Book a viewing"
 msgstr "احجز معاينة"
+
+#: thinknxg_estate_marketplace/public_portal/api/portal.py
+msgid "Branding and appearance controls are not included in your subscription."
+msgstr ""
 
 #: thinknxg_estate_marketplace/www/mp/listing.html
 msgid "Breadcrumb"
@@ -428,6 +464,10 @@ msgstr "ملف النشاط"
 msgid "Buy"
 msgstr "شراء"
 
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "Buy or rent"
+msgstr "شراء أو إيجار"
+
 #: thinknxg_estate_marketplace/www/mp/register.html
 msgid "Buy or rent a property"
 msgstr "شراء أو استئجار عقار"
@@ -438,6 +478,10 @@ msgstr "شراء العقارات واستئجارها وتأجيرها"
 
 #: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_settings/marketplace_settings.json
 msgid "Buyer account country"
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
+msgid "Cache cleared"
 msgstr ""
 
 #: thinknxg_estate_marketplace/www/mp/profile.html
@@ -484,6 +528,10 @@ msgstr ""
 msgid "Check"
 msgstr "تحقق"
 
+#: thinknxg_estate_marketplace/public_portal/doctype/public_portal_domain/public_portal_domain.js
+msgid "Check SSL"
+msgstr ""
+
 #: thinknxg_estate_marketplace/api/portal.py
 msgid "Choose a file."
 msgstr "اختر ملفًا."
@@ -508,6 +556,14 @@ msgstr "اختر نوع حساب صالحًا."
 msgid "Choose a valid location."
 msgstr "اختر موقعًا صالحًا."
 
+#: thinknxg_estate_marketplace/public_portal/api/portal_domains.py
+msgid "Choose a valid redirect option."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "Choose a valid status."
+msgstr ""
+
 #: thinknxg_estate_marketplace/services/accounts.py
 msgid "Choose a valid team role."
 msgstr "اختر دورًا صالحًا في الفريق."
@@ -520,7 +576,7 @@ msgstr "اختر موعد معاينة من اليوم فصاعدًا."
 msgid "Choose an active property category."
 msgstr "اختر فئة عقار نشطة."
 
-#: thinknxg_estate_marketplace/api/portal.py
+#: thinknxg_estate_marketplace/public_portal/api/portal.py
 msgid "Choose an image."
 msgstr "اختر صورة."
 
@@ -571,6 +627,10 @@ msgstr "مسح"
 #: thinknxg_estate_marketplace/www/mp/search.html
 msgid "Clear all filters"
 msgstr "مسح كل عوامل التصفية"
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
+msgid "Clear cache"
+msgstr ""
 
 #: thinknxg_estate_marketplace/www/mp/compare.html
 msgid "Clear comparison"
@@ -676,6 +736,10 @@ msgstr "تواصل"
 msgid "Contact details are being set up."
 msgstr "يجري إعداد بيانات التواصل."
 
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Contact Form"
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/mp/contact.html
 msgid "Contact us"
 msgstr "اتصل بنا"
@@ -686,6 +750,10 @@ msgstr "تم التواصل"
 
 #: thinknxg_estate_marketplace/services/quality.py
 msgid "Contains a phrase often used in scams: \"{0}\"."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/api/portal.py
+msgid "Content pages"
 msgstr ""
 
 #: thinknxg_estate_marketplace/www/marketplace.html
@@ -720,6 +788,10 @@ msgstr "أنشئ عملية ربط من بوابتك والصق المفاتيح
 msgid "Create ERP installations from the account's portal (or the integration API), so that credentials are generated securely."
 msgstr ""
 
+#: thinknxg_estate_marketplace/public_portal/services/domain_router.py
+msgid "Create the DNS record above. Verification succeeds once {0} serves the token or the TXT record is published."
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/mp/register.py
 msgid "Create your account"
 msgstr "أنشئ حسابك"
@@ -747,6 +819,14 @@ msgstr ""
 #: thinknxg_estate_marketplace/www/mp/search.html
 msgid "Currency"
 msgstr "العملة"
+
+#: thinknxg_estate_marketplace/public_portal/api/portal.py
+msgid "Custom branding"
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/services/domain_router.py
+msgid "Custom domains are not included in the current plan."
+msgstr ""
 
 #: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_saved_search/marketplace_saved_search.json
 msgid "Daily"
@@ -792,6 +872,10 @@ msgstr "المطورون"
 msgid "Developers can publish projects from their portal."
 msgstr "يمكن للمطورين نشر مشاريعهم من بوابتهم."
 
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
+msgid "Disable"
+msgstr ""
+
 #: thinknxg_estate_marketplace/templates/mp/invoice.html
 msgid "Discount"
 msgstr "الخصم"
@@ -804,6 +888,10 @@ msgstr "اكتشف"
 msgid "Dismissed"
 msgstr "مستبعد"
 
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
+msgid "Domains"
+msgstr ""
+
 #: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_listing_image/marketplace_listing_image.json
 msgid "Done"
 msgstr "تم"
@@ -811,6 +899,10 @@ msgstr "تم"
 #: thinknxg_estate_marketplace/services/subscriptions.py
 msgid "Downgraded to {0}"
 msgstr ""
+
+#: thinknxg_estate_marketplace/templates/portal/project.html
+msgid "Download brochure"
+msgstr "تحميل الكتيّب"
 
 #: thinknxg_estate_marketplace/www/mp/project.html
 msgid "Download the brochure"
@@ -856,6 +948,14 @@ msgstr "منتهٍ"
 msgid "Enquire"
 msgstr "استفسر"
 
+#: thinknxg_estate_marketplace/templates/portal/property.html
+msgid "Enquire about this property"
+msgstr "استفسر عن هذا العقار"
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
+msgid "Enquiries"
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/mp/portal.py
 msgid "Enquiries and viewings"
 msgstr "الاستفسارات والمعاينات"
@@ -867,6 +967,10 @@ msgstr "استفسار"
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "Enter a price, or tick Price on Request."
 msgstr "أدخل السعر أو اختر السعر عند الطلب."
+
+#: thinknxg_estate_marketplace/public_portal/services/domain_router.py
+msgid "Enter a valid domain name such as www.example.com."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/integrations.py
 msgid "Enter the full address of the ERP site, starting with https://"
@@ -976,6 +1080,10 @@ msgstr "مطوّر مميز"
 msgid "Featured Developer is for developer accounts."
 msgstr "المطوّر المميز مخصص لحسابات المطورين."
 
+#: thinknxg_estate_marketplace/templates/portal/properties.html
+msgid "Featured first"
+msgstr "المميز أولًا"
+
 #: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
 msgid "Featured Listing"
 msgstr "إعلان مميز"
@@ -1007,6 +1115,10 @@ msgstr "المزايا"
 #: thinknxg_estate_marketplace/www/mp/listing.html
 msgid "Features and amenities"
 msgstr "المزايا والمرافق"
+
+#: thinknxg_estate_marketplace/templates/portal/properties.html
+msgid "Filter"
+msgstr "تصفية"
 
 #: thinknxg_estate_marketplace/www/mp/search.html
 msgid "Filters"
@@ -1124,6 +1236,10 @@ msgstr "كامل"
 msgid "Full name"
 msgstr "الاسم الكامل"
 
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "Full team"
+msgstr "الفريق كاملًا"
+
 #: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_property_listing/marketplace_property_listing.json
 msgid "Fully Furnished"
 msgstr "مفروش بالكامل"
@@ -1135,6 +1251,10 @@ msgstr "التأثيث"
 #: thinknxg_estate_marketplace/www/mp/compare.html
 msgid "Garden"
 msgstr "حديقة"
+
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "Get in touch"
+msgstr "تواصل معنا"
 
 #: thinknxg_estate_marketplace/www/marketplace.html
 msgid "Get started"
@@ -1232,6 +1352,10 @@ msgstr "ضيافة"
 msgid "I accept the terms of use and the privacy policy."
 msgstr "أوافق على شروط الاستخدام وسياسة الخصوصية."
 
+#: thinknxg_estate_marketplace/templates/portal/macros.html
+msgid "I agree to be contacted about this enquiry."
+msgstr "أوافق على التواصل معي بخصوص هذا الاستفسار."
+
 #: thinknxg_estate_marketplace/templates/mp/macros.html
 msgid "I agree to be contacted about this property and accept the privacy terms."
 msgstr "أوافق على التواصل معي بشأن هذا العقار وأقبل شروط الخصوصية."
@@ -1239,6 +1363,14 @@ msgstr "أوافق على التواصل معي بشأن هذا العقار و�
 #: thinknxg_estate_marketplace/www/mp/register.html
 msgid "I want to"
 msgstr "أريد أن"
+
+#: thinknxg_estate_marketplace/templates/portal/project.html
+msgid "I'd like more information about {0}."
+msgstr "أرغب في مزيد من المعلومات عن {0}."
+
+#: thinknxg_estate_marketplace/templates/portal/property.html
+msgid "I'm interested in {0} ({1})."
+msgstr "أنا مهتم بالعقار {0} ({1})."
 
 #: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
 msgid "ID Document"
@@ -1292,6 +1424,10 @@ msgstr ""
 msgid "Invoice"
 msgstr "فاتورة"
 
+#: thinknxg_estate_marketplace/templates/portal/unavailable.html
+msgid "It may be under construction or temporarily offline. Please check back soon."
+msgstr "قد يكون الموقع قيد الإنشاء أو متوقفًا مؤقتًا. يُرجى المحاولة لاحقًا."
+
 #: thinknxg_estate_marketplace/www/mp/listing.html
 msgid "It may have been sold, rented or withdrawn by the publisher. Here are similar properties nearby."
 msgstr "ربما تم بيعه أو تأجيره أو سحبه من قبل المعلن. إليك عقارات مشابهة قريبة."
@@ -1323,6 +1459,10 @@ msgstr "الأكبر مساحة"
 #: thinknxg_estate_marketplace/thinknxg_estate_marketplace/report/marketplace_erp_integration_health/marketplace_erp_integration_health.py
 msgid "Last seen"
 msgstr "آخر ظهور"
+
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "Latest properties"
+msgstr "أحدث العقارات"
 
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "Latitude or longitude is out of range."
@@ -1431,6 +1571,10 @@ msgstr ""
 #: thinknxg_estate_marketplace/services/erp_sync.py
 msgid "Listing was rejected; change it before publishing again."
 msgstr "رُفض الإعلان؛ عدّله قبل إعادة النشر."
+
+#: thinknxg_estate_marketplace/templates/portal/agents.html
+msgid "Listings"
+msgstr "الإعلانات"
 
 #: thinknxg_estate_marketplace/www/mp/about.html
 msgid "Listings in local currencies and languages, searchable together."
@@ -1556,9 +1700,17 @@ msgstr "أعلى سعر"
 msgid "Maximum price"
 msgstr "أعلى سعر"
 
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "Meet the team"
+msgstr "تعرّف على الفريق"
+
 #: thinknxg_estate_marketplace/templates/mp/base.html
 msgid "Menu"
 msgstr "القائمة"
+
+#: thinknxg_estate_marketplace/templates/portal/macros.html
+msgid "Message"
+msgstr "الرسالة"
 
 #: thinknxg_estate_marketplace/www/mp/search.html
 msgid "Min"
@@ -1600,6 +1752,10 @@ msgstr "شهري"
 msgid "monthly"
 msgstr "شهريًا"
 
+#: thinknxg_estate_marketplace/templates/portal/property.html
+msgid "More from"
+msgstr "المزيد من"
+
 #: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
 msgid "More Information"
 msgstr "مزيد من المعلومات"
@@ -1631,6 +1787,10 @@ msgstr "حسابي"
 #: thinknxg_estate_marketplace/www/mp/portal.py
 msgid "My listings"
 msgstr "إعلاناتي"
+
+#: thinknxg_estate_marketplace/www/mp/portal.py
+msgid "My Public Portal"
+msgstr "بوابتي العامة"
 
 #: thinknxg_estate_marketplace/www/mp/portal.html
 msgid "My search"
@@ -1684,6 +1844,10 @@ msgstr "مشاريع جديدة"
 msgid "New projects and off-plan properties"
 msgstr "مشاريع جديدة وعقارات على الخارطة"
 
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "New properties will appear here soon."
+msgstr "ستظهر عقارات جديدة هنا قريبًا."
+
 #: thinknxg_estate_marketplace/www/mp/search.py
 msgid "Newest"
 msgstr "الأحدث"
@@ -1732,9 +1896,17 @@ msgstr "لم يتم العثور على ملفات"
 msgid "No projects listed here yet"
 msgstr "لا توجد مشاريع هنا بعد"
 
+#: thinknxg_estate_marketplace/templates/portal/projects.html
+msgid "No projects to show yet."
+msgstr "لا توجد مشاريع حتى الآن."
+
 #: thinknxg_estate_marketplace/www/mp/search.html
 msgid "No properties match these filters yet"
 msgstr "لا توجد عقارات تطابق هذه التصفية بعد"
+
+#: thinknxg_estate_marketplace/templates/portal/properties.html
+msgid "No properties match your search."
+msgstr "لا توجد عقارات مطابقة لبحثك."
 
 #: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_viewing/marketplace_viewing.json
 msgid "No Show"
@@ -1748,7 +1920,7 @@ msgstr "غير منطبق"
 msgid "Not available in the ERP"
 msgstr "غير متاح في نظام ERP"
 
-#: thinknxg_estate_marketplace/api/billing.py
+#: thinknxg_estate_marketplace/public_portal/api/portal.py
 msgid "Not found"
 msgstr "غير موجود"
 
@@ -1791,6 +1963,10 @@ msgstr "عُرض مجددًا بإعلان جديد {0}"
 #: thinknxg_estate_marketplace/www/mp/profile.py
 msgid "Office"
 msgstr "المكتب"
+
+#: thinknxg_estate_marketplace/public_portal/doctype/public_portal_domain/public_portal_domain.py
+msgid "Only a verified domain can be the primary domain."
+msgstr ""
 
 #: thinknxg_estate_marketplace/api/portal.py
 msgid "Only drafts and rejected listings can be deleted."
@@ -1852,6 +2028,10 @@ msgstr "الطلبات"
 msgid "Other"
 msgstr "أخرى"
 
+#: thinknxg_estate_marketplace/templates/portal/agents.html
+msgid "Our team"
+msgstr "فريقنا"
+
 #: thinknxg_estate_marketplace/www/mp/list_property.html
 msgid "Our team reviews new listings quickly. Verified publishers go live instantly."
 msgstr "يراجع فريقنا الإعلانات الجديدة بسرعة، وتُنشر إعلانات المعلنين الموثقين فورًا."
@@ -1879,6 +2059,10 @@ msgstr "نوع الملكية"
 #: thinknxg_estate_marketplace/api/v1/erp.py
 msgid "package is required"
 msgstr ""
+
+#: thinknxg_estate_marketplace/templates/portal/notfound.html
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
 
 #: thinknxg_estate_marketplace/templates/mp/macros.html
 msgid "Pages"
@@ -2056,6 +2240,10 @@ msgstr "يرجى قبول الشروط للتسجيل."
 msgid "Please agree to be contacted about this property."
 msgstr "يرجى الموافقة على التواصل معك بشأن هذا العقار."
 
+#: thinknxg_estate_marketplace/public_portal/services/enquiry_handler.py
+msgid "Please agree to be contacted so the team can reply to you."
+msgstr "يرجى الموافقة على التواصل معك حتى يتمكن الفريق من الرد."
+
 #: thinknxg_estate_marketplace/services/accounts.py
 msgid "Please enter a valid email address."
 msgstr "يرجى إدخال بريد إلكتروني صحيح."
@@ -2112,6 +2300,10 @@ msgstr "التاريخ المفضل"
 msgid "Preferred time"
 msgstr "الوقت المفضل"
 
+#: thinknxg_estate_marketplace/templates/portal/macros.html
+msgid "Preferred viewing date"
+msgstr "تاريخ المعاينة المفضل"
+
 #: thinknxg_estate_marketplace/templates/mp/macros.html
 msgid "Premium"
 msgstr "بريميوم"
@@ -2123,6 +2315,10 @@ msgstr "مجموعة بريميوم"
 #: thinknxg_estate_marketplace/marketplace_subscriptions/doctype/marketplace_promotion_package/marketplace_promotion_package.json
 msgid "Premium Listing"
 msgstr "إعلان بريميوم"
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "Premium themes are not included in the current plan."
+msgstr ""
 
 #: thinknxg_estate_marketplace/www/mp/listing.html
 msgid "Preview — this listing is {0} and is not visible to the public."
@@ -2172,6 +2368,10 @@ msgstr "المحترفون"
 msgid "Project"
 msgstr "المشروع"
 
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Project Enquiry Form"
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/mp/project.html
 msgid "Project video"
 msgstr "فيديو المشروع"
@@ -2220,6 +2420,10 @@ msgstr "إثبات العنوان"
 msgid "Properties"
 msgstr "عقارات"
 
+#: thinknxg_estate_marketplace/templates/portal/properties.html
+msgid "properties"
+msgstr "عقارات"
+
 #: thinknxg_estate_marketplace/templates/mp/base.html
 msgid "Properties for rent"
 msgstr "عقارات للإيجار"
@@ -2240,6 +2444,10 @@ msgstr "تفاصيل العقار"
 msgid "Property developers"
 msgstr "مطورو العقارات"
 
+#: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_lead/marketplace_lead.json
+msgid "Property Enquiry Form"
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/mp/about.html
 msgid "Property managers publish from thinkNXG Estate and receive leads in their CRM."
 msgstr "ينشر مديرو العقارات من thinkNXG Estate ويستقبلون العملاء المحتملين في نظامهم."
@@ -2252,6 +2460,14 @@ msgstr "نوع العقار"
 msgid "Property video"
 msgstr "فيديو العقار"
 
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "Public website"
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/api/portal.py
+msgid "Public websites are not included in your subscription."
+msgstr ""
+
 #: thinknxg_estate_marketplace/www/mp/pricing.html
 msgid "Publish"
 msgstr "النشر"
@@ -2259,6 +2475,10 @@ msgstr "النشر"
 #: thinknxg_estate_marketplace/www/marketplace.html
 msgid "Publish in minutes, reach buyers and tenants, and manage every enquiry from one dashboard."
 msgstr "انشر خلال دقائق، وصِل إلى المشترين والمستأجرين، وأدِر كل استفسار من لوحة واحدة."
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
+msgid "Publish log"
+msgstr ""
 
 #: thinknxg_estate_marketplace/www/mp/pricing.html
 msgid "Publish straight from your ERP"
@@ -2344,6 +2564,10 @@ msgstr ""
 msgid "Ready"
 msgstr "جاهز"
 
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "Real estate"
+msgstr "عقارات"
+
 #: thinknxg_estate_marketplace/www/mp/directory.py
 msgid "Real estate {0}"
 msgstr "{0} العقارات"
@@ -2406,6 +2630,10 @@ msgstr "سجّل كمطور"
 
 #: thinknxg_estate_marketplace/www/mp/project.html
 msgid "Register interest"
+msgstr "سجّل اهتمامك"
+
+#: thinknxg_estate_marketplace/templates/portal/project.html
+msgid "Register your interest"
 msgstr "سجّل اهتمامك"
 
 #: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_account/marketplace_account.js
@@ -2496,6 +2724,10 @@ msgstr "الإبلاغ عن هذا الإعلان"
 msgid "Reprocess photos"
 msgstr ""
 
+#: thinknxg_estate_marketplace/templates/portal/project.html
+msgid "Request details"
+msgstr "اطلب التفاصيل"
+
 #: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_viewing/marketplace_viewing.json
 msgid "Requested"
 msgstr "مطلوب"
@@ -2523,6 +2755,14 @@ msgstr ""
 #: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
 msgid "Revoke"
 msgstr "إلغاء"
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "Row {0}: listing {1} appears twice."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "Row {0}: listing {1} does not belong to this account."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/integrations.py
 msgid "Run the connection test (handshake) from the ERP first."
@@ -2571,6 +2811,10 @@ msgstr "مجدول"
 #: thinknxg_estate_marketplace/www/marketplace.html
 msgid "Search"
 msgstr "بحث"
+
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "Search by location or title"
+msgstr "ابحث بالموقع أو العنوان"
 
 #: thinknxg_estate_marketplace/www/mp/directory.html
 msgid "Search by name"
@@ -2638,6 +2882,10 @@ msgstr "رسوم الخدمة"
 
 #: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
 msgid "Set this installation to {0}?"
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
+msgid "Set this website to {0}?"
 msgstr ""
 
 #: thinknxg_estate_marketplace/www/mp/listing.html
@@ -2780,6 +3028,10 @@ msgstr "استوديو"
 msgid "Study"
 msgstr "غرفة مكتب"
 
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "Subdomain must be 1-63 letters, numbers or hyphens and cannot be a reserved word."
+msgstr ""
+
 #: thinknxg_estate_marketplace/marketplace_leads/doctype/marketplace_rental_application/marketplace_rental_application.json
 msgid "Submitted"
 msgstr "مُرسل"
@@ -2812,7 +3064,7 @@ msgstr "مستبدل"
 msgid "Support"
 msgstr "الدعم"
 
-#: thinknxg_estate_marketplace/marketplace_integrations/doctype/marketplace_erp_installation/marketplace_erp_installation.js
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.js
 msgid "Suspend"
 msgstr "إيقاف"
 
@@ -2892,8 +3144,20 @@ msgstr "لا يمكن إزالة مالك الحساب."
 msgid "The account's plan does not include thinkNXG Estate ERP publishing. Upgrade to publish."
 msgstr "خطة الحساب لا تشمل النشر من thinkNXG Estate ERP. قم بالترقية للنشر."
 
+#: thinknxg_estate_marketplace/public_portal/doctype/public_portal_page/public_portal_page.py
+msgid "The address /{0} is reserved. Choose another slug."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "The address {0} is already in use."
+msgstr ""
+
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "The agent belongs to another account."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "The agent does not belong to this account."
 msgstr ""
 
 #: thinknxg_estate_marketplace/services/listings.py
@@ -2928,6 +3192,10 @@ msgstr "حساب السوق غير نشط."
 msgid "The order is empty."
 msgstr "الطلب فارغ."
 
+#: thinknxg_estate_marketplace/templates/portal/notfound.html
+msgid "The page you are looking for is not available."
+msgstr "الصفحة المطلوبة غير متاحة."
+
 #: thinknxg_estate_marketplace/www/mp/checkout_return.html
 msgid "The payment for order {0} did not go through. You can try again from your billing page."
 msgstr "لم تتم عملية الدفع للطلب {0}. يمكنك المحاولة مرة أخرى من صفحة الفوترة."
@@ -2935,6 +3203,10 @@ msgstr "لم تتم عملية الدفع للطلب {0}. يمكنك المحا�
 #: thinknxg_estate_marketplace/services/payments/stripe.py
 msgid "The payment provider refused the request. Please try again or use another method."
 msgstr "رفض مزود الدفع الطلب. يرجى المحاولة مرة أخرى أو استخدام وسيلة أخرى."
+
+#: thinknxg_estate_marketplace/public_portal/services/domain_router.py
+msgid "The platform address cannot be removed."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "The project belongs to another developer."
@@ -2946,6 +3218,10 @@ msgstr "يجب أن ينتهي الترويج بعد بدايته."
 
 #: thinknxg_estate_marketplace/services/erp_sync.py
 msgid "The property is not available, so nothing was published."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "The subdomain {0} is already taken."
 msgstr ""
 
 #: thinknxg_estate_marketplace/services/subscriptions.py
@@ -2960,6 +3236,10 @@ msgstr ""
 msgid "thinkNXG Estate ERP publishing"
 msgstr "النشر من thinkNXG Estate ERP"
 
+#: thinknxg_estate_marketplace/public_portal/services/participant_resolver.py
+msgid "This account cannot have a public website."
+msgstr ""
+
 #: thinknxg_estate_marketplace/services/entitlements.py
 msgid "This account is suspended, so its listings cannot be published."
 msgstr "هذا الحساب موقوف، لذا لا يمكن نشر إعلاناته."
@@ -2967,6 +3247,10 @@ msgstr "هذا الحساب موقوف، لذا لا يمكن نشر إعلان�
 #: thinknxg_estate_marketplace/services/accounts.py
 msgid "This account is suspended. Please contact marketplace support."
 msgstr "هذا الحساب موقوف. يرجى التواصل مع دعم السوق."
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "This account type cannot have a public website."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/leads.py
 msgid "This agent is not available."
@@ -2996,6 +3280,14 @@ msgstr "هذه القسيمة مخصصة لطلبات {0}."
 msgid "This credit pack is no longer offered."
 msgstr "باقة الرصيد هذه لم تعد متاحة."
 
+#: thinknxg_estate_marketplace/public_portal/services/domain_router.py
+msgid "This domain is already connected to another website."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/services/enquiry_handler.py
+msgid "This enquiry cannot be accepted."
+msgstr ""
+
 #: thinknxg_estate_marketplace/services/integrations.py
 msgid "This installation is {0}."
 msgstr "حالة هذا التثبيت {0}."
@@ -3015,6 +3307,10 @@ msgstr "هذا الإعلان مسند إلى وكيل آخر."
 #: thinknxg_estate_marketplace/api/portal.py
 msgid "This listing is managed from your thinkNXG Estate ERP. Edit the property there."
 msgstr "يُدار هذا الإعلان من نظام thinkNXG Estate ERP الخاص بك. عدّل العقار هناك."
+
+#: thinknxg_estate_marketplace/public_portal/api/portal_listings.py
+msgid "This listing is not part of your website."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/entitlements.py
 msgid "This needs {0} featured credits and you have {1}."
@@ -3044,6 +3340,10 @@ msgstr "هذه الخطة غير متاحة."
 msgid "This project is no longer available."
 msgstr "هذا المشروع لم يعد متاحًا."
 
+#: thinknxg_estate_marketplace/public_portal/services/enquiry_handler.py
+msgid "This project is not available."
+msgstr "هذا المشروع غير متاح."
+
 #: thinknxg_estate_marketplace/services/promotions.py
 msgid "This promotion package is no longer offered."
 msgstr "باقة الترويج هذه لم تعد متاحة."
@@ -3056,6 +3356,10 @@ msgstr "هذا العقار لم يعد متاحًا"
 msgid "This property is no longer available."
 msgstr "هذا العقار لم يعد متاحًا."
 
+#: thinknxg_estate_marketplace/public_portal/services/enquiry_handler.py
+msgid "This property is not available."
+msgstr "هذا العقار غير متاح."
+
 #: thinknxg_estate_marketplace/services/leads.py
 msgid "This publisher is not available."
 msgstr "هذا الناشر غير متاح."
@@ -3063,6 +3367,26 @@ msgstr "هذا الناشر غير متاح."
 #: thinknxg_estate_marketplace/services/verification.py
 msgid "This request was already decided."
 msgstr "تم البت في هذا الطلب مسبقًا."
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "This theme is not available."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "This theme is not designed for {0} websites."
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/api/portal.py
+msgid "This website has been suspended. Please contact marketplace support."
+msgstr ""
+
+#: thinknxg_estate_marketplace/templates/portal/unavailable.html
+msgid "This website is not available"
+msgstr "هذا الموقع غير متاح"
+
+#: thinknxg_estate_marketplace/public_portal/services/enquiry_handler.py
+msgid "This website is not available."
+msgstr "هذا الموقع غير متاح."
 
 #: thinknxg_estate_marketplace/marketplace_accounts/doctype/marketplace_verification_document/marketplace_verification_document.json
 msgid "Title Deed"
@@ -3131,6 +3455,10 @@ msgstr "غير مفروش"
 #: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_amenity/marketplace_amenity.json
 msgid "Unit"
 msgstr "وحدة"
+
+#: thinknxg_estate_marketplace/templates/portal/project.html
+msgid "Unit types"
+msgstr "أنواع الوحدات"
 
 #: thinknxg_estate_marketplace/www/mp/project.html
 msgid "Unit types and prices"
@@ -3288,6 +3616,14 @@ msgstr "معلن موثّق"
 msgid "Verified publishers"
 msgstr "معلنون موثقون"
 
+#: thinknxg_estate_marketplace/public_portal/doctype/public_portal_domain/public_portal_domain.js
+msgid "Verify now"
+msgstr ""
+
+#: thinknxg_estate_marketplace/public_portal/services/domain_router.py
+msgid "Verify or remove your pending domains before adding more."
+msgstr ""
+
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "Video and virtual tour links must start with https://"
 msgstr "يجب أن تبدأ روابط الفيديو والجولات الافتراضية بـ https://"
@@ -3303,6 +3639,10 @@ msgstr "الفيديو والجولة الافتراضية"
 #: thinknxg_estate_marketplace/www/mp/listing.html
 msgid "View"
 msgstr "الإطلالة"
+
+#: thinknxg_estate_marketplace/templates/portal/home.html
+msgid "View all"
+msgstr "عرض الكل"
 
 #: thinknxg_estate_marketplace/services/site.py
 msgid "View details"
@@ -3351,6 +3691,10 @@ msgstr "سنرسل لك رابطًا عبر البريد لتعيين كلمة �
 #: thinknxg_estate_marketplace/www/mp/profile.py
 msgid "Website"
 msgstr "الموقع الإلكتروني"
+
+#: thinknxg_estate_marketplace/templates/portal/unavailable.html
+msgid "Website not available"
+msgstr "الموقع غير متاح"
 
 #: thinknxg_estate_marketplace/marketplace_core/doctype/marketplace_saved_search/marketplace_saved_search.json
 msgid "Weekly"
@@ -3448,9 +3792,17 @@ msgstr "يمكنك مقارنة حتى أربعة عقارات."
 msgid "You can edit only your own profile."
 msgstr "يمكنك تعديل ملفك الشخصي فقط."
 
+#: thinknxg_estate_marketplace/public_portal/api/portal.py
+msgid "You can have up to 25 content pages."
+msgstr ""
+
 #: thinknxg_estate_marketplace/services/saved_searches.py
 msgid "You can keep up to {0} saved searches."
 msgstr "يمكنك حفظ حتى {0} عمليات بحث."
+
+#: thinknxg_estate_marketplace/public_portal/api/_common.py
+msgid "You can only manage your own website."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/promotions.py
 msgid "You can only promote your own records."
@@ -3496,6 +3848,10 @@ msgstr "تسمح خطتك بـ {0} فروع."
 msgid "Your plan allows {0} connected ERP installations."
 msgstr "تسمح خطتك بـ {0} تثبيتات ERP متصلة."
 
+#: thinknxg_estate_marketplace/public_portal/services/domain_router.py
+msgid "Your plan allows {0} custom domain(s)."
+msgstr ""
+
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "Your plan allows {0} photos per listing."
 msgstr "تسمح خطتك بـ {0} صور لكل إعلان."
@@ -3519,6 +3875,10 @@ msgstr ""
 #: thinknxg_estate_marketplace/services/saved_searches.py
 msgid "{0} beds"
 msgstr "{0} غرف نوم"
+
+#: thinknxg_estate_marketplace/public_portal/services/domain_router.py
+msgid "{0} belongs to the platform and cannot be added as a custom domain."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/listings.py
 msgid "{0} cannot be negative."
@@ -3552,6 +3912,10 @@ msgstr ""
 msgid "{0} is not included in your current plan."
 msgstr "{0} غير مشمول في خطتك الحالية."
 
+#: thinknxg_estate_marketplace/public_portal/services/features.py
+msgid "{0} is not included in your subscription."
+msgstr ""
+
 #: thinknxg_estate_marketplace/services/subscriptions.py
 msgid "{0} is not offered with {1} billing."
 msgstr "{0} غير متاح مع الفوترة {1}."
@@ -3567,6 +3931,10 @@ msgstr "{0} إعلان · {1} وكيل"
 #: thinknxg_estate_marketplace/www/mp/search.py
 msgid "{0} listings. Compare prices, photos and locations, and contact verified agents and owners."
 msgstr "{0} إعلان. قارن الأسعار والصور والمواقع وتواصل مع وكلاء وملاك موثقين."
+
+#: thinknxg_estate_marketplace/public_portal/doctype/participant_website/participant_website.py
+msgid "{0} must be a hex colour such as #0F766E."
+msgstr ""
 
 #: thinknxg_estate_marketplace/services/orders.py
 msgid "{0} plan, {1} billing"

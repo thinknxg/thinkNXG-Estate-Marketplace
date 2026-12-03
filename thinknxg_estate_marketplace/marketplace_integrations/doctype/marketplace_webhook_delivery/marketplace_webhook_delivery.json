@@ -11,7 +11,7 @@
   "delivery_uid",
   "reference_doctype",
   "reference_name",
-  "cb_77",
+  "cb_78",
   "status",
   "attempts",
   "next_attempt_on",
@@ -60,7 +60,7 @@
    "options": "reference_doctype"
   },
   {
-   "fieldname": "cb_77",
+   "fieldname": "cb_78",
    "fieldtype": "Column Break",
    "label": ""
   },

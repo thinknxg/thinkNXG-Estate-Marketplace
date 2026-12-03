@@ -105,11 +105,19 @@ permission_query_conditions.update({
 })
 has_permission = {dt: f"{_PERM}.has_permission" for dt in permission_query_conditions}
 
+# Participant websites: hosts and /sites/<subdomain> are served before the regular website routing.
+page_renderer = ["thinknxg_estate_marketplace.public_portal.renderer.PortalPageRenderer"]
+
 # ----------------------------------------------------------------------------- events
+_PP = "thinknxg_estate_marketplace.public_portal.services.listing_aggregator"
 doc_events = {
 	"Marketplace Property Listing": {
-		"on_update": "thinknxg_estate_marketplace.services.search.invalidate_cache",
+		"on_update": ["thinknxg_estate_marketplace.services.search.invalidate_cache", f"{_PP}.on_listing_change"],
+		"on_trash": f"{_PP}.on_listing_change",
 	},
+	"Marketplace Project": {"on_update": f"{_PP}.on_listing_change", "on_trash": f"{_PP}.on_listing_change"},
+	"Marketplace Agent": {"on_update": f"{_PP}.on_listing_change", "on_trash": f"{_PP}.on_listing_change"},
+	"Marketplace Account": {"on_update": f"{_PP}.on_account_change"},
 }
 
 # ----------------------------------------------------------------------------- scheduler
@@ -119,8 +127,10 @@ scheduler_events = {
 		# deliver leads to ERP installations, with backoff
 		"*/2 * * * *": [f"{_S}.webhooks_out.process_due_deliveries"],
 		# push buffered impression / view / click counters into Marketplace Listing Stat
-		"*/10 * * * *": [f"{_S}.analytics.flush_counters"],
+		"*/10 * * * *": [f"{_S}.analytics.flush_counters",
+		                 "thinknxg_estate_marketplace.public_portal.services.portal_analytics.flush_counters"],
 		"*/15 * * * *": [f"{_S}.promotions.activate_and_expire"],
+		"7 */3 * * *": ["thinknxg_estate_marketplace.public_portal.services.domain_router.monitor"],
 	},
 	"hourly": [
 		f"{_S}.media.process_pending_images",
@@ -137,6 +147,7 @@ scheduler_events = {
 	"weekly": [
 		f"{_S}.saved_searches.send_alerts_weekly",
 		f"{_S}.maintenance.purge_old_logs",
+		"thinknxg_estate_marketplace.public_portal.services.portal_analytics.purge_old",
 	],
 }
 

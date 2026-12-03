@@ -1,0 +1,49 @@
+{% extends "templates/portal/base.html" %}
+{% from "templates/portal/macros.html" import card, enquiry_form with context %}
+{% block content %}
+<section class="pp-hero" {% if site.banner_image %}style="background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55)),url('{{ site.banner_image }}')"{% endif %}>
+  <div class="pp-wrap">
+    <p class="pp-eyebrow">{% if verified %}✔ {{ _("Verified") }} · {% endif %}{{ _(site.website_type) if site.website_type != "ERP Customer" else _("Real estate") }}</p>
+    <h1>{{ hero_heading }}</h1>
+    {% if hero_subheading %}<p class="pp-lead">{{ hero_subheading }}</p>{% endif %}
+    {% if site.show_search %}
+    <form class="pp-search" action="{{ prefix }}/properties" method="get">
+      <input name="q" placeholder="{{ _('Search by location or title') }}" aria-label="{{ _('Search') }}">
+      {% if facets.transaction_types %}<select name="transaction_type" aria-label="{{ _('Type') }}"><option value="">{{ _("Buy or rent") }}</option>
+        {% for t in facets.transaction_types %}<option value="{{ t }}">{{ _(t) }}</option>{% endfor %}</select>{% endif %}
+      {% if facets.categories %}<select name="category" aria-label="{{ _('Property type') }}"><option value="">{{ _("Any type") }}</option>
+        {% for c in facets.categories %}<option value="{{ c.slug }}">{{ c.category_name }}</option>{% endfor %}</select>{% endif %}
+      <button class="pp-btn" type="submit">{{ _("Search") }}</button>
+    </form>{% endif %}
+  </div>
+</section>
+{% set shown = featured or latest %}
+{% if shown %}
+<section class="pp-section"><div class="pp-wrap">
+  <div class="pp-head"><h2>{{ _("Featured properties") if featured else _("Latest properties") }}</h2>
+    <a href="{{ prefix }}/properties">{{ _("View all") }} ({{ total }})</a></div>
+  <div class="pp-grid">{% for r in shown %}{{ card(r, prefix) }}{% endfor %}</div>
+</div></section>
+{% else %}
+<section class="pp-section"><div class="pp-wrap"><p class="pp-empty">{{ _("New properties will appear here soon.") }}</p></div></section>
+{% endif %}
+{% if projects %}
+<section class="pp-section pp-alt"><div class="pp-wrap">
+  <div class="pp-head"><h2>{{ _("Projects") }}</h2><a href="{{ prefix }}/projects">{{ _("All projects") }}</a></div>
+  <div class="pp-grid">{% for p in projects %}
+    <article class="pp-card"><a class="pp-card-media" href="{{ prefix }}/projects/{{ p.route }}"><img src="{{ thumb(p.cover_image) }}" alt="{{ p.project_name }}" loading="lazy" width="640" height="440"></a>
+      <div class="pp-card-body"><h3 class="pp-card-title"><a href="{{ prefix }}/projects/{{ p.route }}">{{ p.project_name }}</a></h3>
+        <p class="pp-muted">{{ p.location_label }}</p>
+        {% if p.starting_price %}<p class="pp-price">{{ _("From") }} {{ format_price(p.starting_price, p.currency) }}</p>{% endif %}</div></article>{% endfor %}</div>
+</div></section>{% endif %}
+{% if agents %}
+<section class="pp-section"><div class="pp-wrap">
+  <div class="pp-head"><h2>{{ _("Meet the team") }}</h2><a href="{{ prefix }}/agents">{{ _("Full team") }}</a></div>
+  <div class="pp-people">{% for a in agents %}<a class="pp-person" href="{{ prefix }}/agents/{{ a.slug }}">
+    <img src="{{ a.photo or '/assets/thinknxg_estate_marketplace/images/placeholder.svg' }}" alt="" width="96" height="96" loading="lazy">
+    <strong>{{ a.full_name }}</strong><span class="pp-muted">{{ a.designation or "" }}</span></a>{% endfor %}</div>
+</div></section>{% endif %}
+{% if about_html %}<section class="pp-section pp-alt"><div class="pp-wrap pp-narrow"><h2>{{ _("About us") }}</h2><div class="pp-prose">{{ about_html | safe }}</div></div></section>{% endif %}
+<section class="pp-section"><div class="pp-wrap pp-narrow"><h2>{{ _("Get in touch") }}</h2>
+  {{ enquiry_form("contact", agent=(agent.name if agent else None)) }}</div></section>
+{% endblock %}

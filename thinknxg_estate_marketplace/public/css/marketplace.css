@@ -463,3 +463,8 @@ html[dir="rtl"] .mp-toast.is-on { transform: translateX(50%) translateY(0); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print { .mp-header, .mp-footer, .mp-contact, .mp-mobilebar, .mp-tray { display: none !important; } }
+
+/* My Public Portal tabs (dashboard) */
+.mp-subtabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--mp-line); margin-top: 6px; }
+.mp-subtabs a { padding: 9px 14px; font: 650 14px var(--mp-font); color: var(--mp-muted); border-bottom: 3px solid transparent; text-decoration: none; }
+.mp-subtabs a.is-on { color: var(--mp-navy); border-bottom-color: var(--mp-teal); }

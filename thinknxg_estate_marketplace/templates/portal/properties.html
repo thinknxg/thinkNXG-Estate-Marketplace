@@ -1,0 +1,29 @@
+{% extends "templates/portal/base.html" %}
+{% from "templates/portal/macros.html" import card, enquiry_form with context %}
+{% block content %}
+<section class="pp-section"><div class="pp-wrap">
+  <h1>{{ _("Properties") }}</h1>
+  <form class="pp-filter" method="get" action="{{ prefix }}/properties">
+    <input name="q" value="{{ filters.q or '' }}" placeholder="{{ _('Search') }}" aria-label="{{ _('Search') }}">
+    {% if facets.transaction_types %}<select name="transaction_type" aria-label="{{ _('Type') }}"><option value="">{{ _("Buy or rent") }}</option>
+      {% for t in facets.transaction_types %}<option value="{{ t }}" {{ 'selected' if filters.transaction_type == t }}>{{ _(t) }}</option>{% endfor %}</select>{% endif %}
+    {% if facets.categories %}<select name="category" aria-label="{{ _('Property type') }}"><option value="">{{ _("Any type") }}</option>
+      {% for c in facets.categories %}<option value="{{ c.slug }}" {{ 'selected' if filters.category == c.slug }}>{{ c.category_name }}</option>{% endfor %}</select>{% endif %}
+    <select name="bedrooms" aria-label="{{ _('Bedrooms') }}"><option value="">{{ _("Any beds") }}</option>
+      {% for b in ["studio","1","2","3","4+"] %}<option value="{{ b }}" {{ 'selected' if filters.bedrooms == b }}>{{ b|title }}</option>{% endfor %}</select>
+    <select name="sort" aria-label="{{ _('Sort') }}"><option value="">{{ _("Featured first") }}</option>
+      <option value="newest" {{ 'selected' if sort == 'newest' }}>{{ _("Newest") }}</option>
+      <option value="price_asc" {{ 'selected' if sort == 'price_asc' }}>{{ _("Price: low to high") }}</option>
+      <option value="price_desc" {{ 'selected' if sort == 'price_desc' }}>{{ _("Price: high to low") }}</option></select>
+    <button class="pp-btn" type="submit">{{ _("Filter") }}</button>
+  </form>
+  <p class="pp-muted">{{ result.total }} {{ _("properties") }}</p>
+  {% if result.rows %}<div class="{{ 'pp-list' if layout_list else 'pp-grid' }}">{% for r in result.rows %}{{ card(r, prefix, layout_list) }}{% endfor %}</div>
+  {% else %}<p class="pp-empty">{{ _("No properties match your search.") }}</p>{% endif %}
+  {% if pager.prev or pager.next %}<nav class="pp-pager" aria-label="{{ _('Pages') }}">
+    {% if pager.prev %}<a href="{{ pager.prev }}" rel="prev">{{ _("Previous") }}</a>{% endif %}
+    <span>{{ result.page }} / {{ result.pages }}</span>
+    {% if pager.next %}<a href="{{ pager.next }}" rel="next">{{ _("Next") }}</a>{% endif %}
+  </nav>{% endif %}
+</div></section>
+{% endblock %}

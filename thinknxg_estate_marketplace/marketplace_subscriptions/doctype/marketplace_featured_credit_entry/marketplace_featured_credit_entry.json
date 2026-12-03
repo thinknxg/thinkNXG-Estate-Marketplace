@@ -10,7 +10,7 @@
   "posting_date",
   "credits",
   "entry_type",
-  "cb_51",
+  "cb_52",
   "reference_doctype",
   "reference_name",
   "expires_on",
@@ -53,7 +53,7 @@
    "options": "Plan Grant\nPurchase\nAdmin Grant\nSpend\nRefund\nExpiry"
   },
   {
-   "fieldname": "cb_51",
+   "fieldname": "cb_52",
    "fieldtype": "Column Break",
    "label": ""
   },

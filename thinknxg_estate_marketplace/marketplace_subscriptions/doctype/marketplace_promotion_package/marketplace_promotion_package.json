@@ -9,7 +9,7 @@
   "package_name",
   "placement",
   "duration_days",
-  "cb_52",
+  "cb_53",
   "currency",
   "price",
   "credits_cost",
@@ -44,7 +44,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "cb_52",
+   "fieldname": "cb_53",
    "fieldtype": "Column Break",
    "label": ""
   },

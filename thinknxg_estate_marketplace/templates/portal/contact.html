@@ -1,0 +1,12 @@
+{% extends "templates/portal/base.html" %}
+{% from "templates/portal/macros.html" import card, enquiry_form with context %}
+{% block content %}
+<section class="pp-section"><div class="pp-wrap pp-two">
+  <div><h1>{{ _("Contact us") }}</h1>
+    {% if site.contact_address %}<p>{{ site.contact_address }}</p>{% endif %}
+    {% if site.contact_phone %}<p><a href="tel:{{ site.contact_phone }}" data-pp-click="phone">{{ site.contact_phone }}</a></p>{% endif %}
+    {% if site.contact_email %}<p><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>{% endif %}
+    {% if whatsapp %}<p><a class="pp-btn pp-btn--ghost" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener" data-pp-click="whatsapp">WhatsApp</a></p>{% endif %}</div>
+  <div>{{ enquiry_form("contact", agent=(agent.name if agent else None)) }}</div>
+</div></section>
+{% endblock %}

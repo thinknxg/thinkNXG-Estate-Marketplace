@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:domain",
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "domain",
+  "website",
+  "kind",
+  "status",
+  "is_primary",
+  "cb_87",
+  "redirect_mode",
+  "verification_token",
+  "verified_on",
+  "last_checked_on",
+  "last_error",
+  "sb_ssl",
+  "ssl_status",
+  "ssl_expires_on",
+  "ssl_checked_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "domain",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Domain",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Website",
+   "options": "Participant Website",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Subdomain",
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kind",
+   "options": "Subdomain\nCustom",
+   "read_only": 1
+  },
+  {
+   "default": "Pending Verification",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Pending Verification\nActive\nFailed\nDisabled",
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_primary",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Primary"
+  },
+  {
+   "fieldname": "cb_87",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "default": "None",
+   "fieldname": "redirect_mode",
+   "fieldtype": "Select",
+   "label": "Redirect Mode",
+   "options": "None\nRedirect www to apex\nRedirect apex to www"
+  },
+  {
+   "fieldname": "verification_token",
+   "fieldtype": "Data",
+   "label": "Verification Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Datetime",
+   "label": "Verified On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_checked_on",
+   "fieldtype": "Datetime",
+   "label": "Last Checked On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_ssl",
+   "fieldtype": "Section Break",
+   "label": "SSL"
+  },
+  {
+   "default": "Not Required",
+   "fieldname": "ssl_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Ssl Status",
+   "options": "Not Required\nPending\nIssued\nFailed\nExpired\nUnknown"
+  },
+  {
+   "fieldname": "ssl_expires_on",
+   "fieldtype": "Datetime",
+   "label": "Ssl Expires On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ssl_checked_on",
+   "fieldtype": "Datetime",
+   "label": "Ssl Checked On",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Public Portal",
+ "name": "Public Portal Domain",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Support"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketplace Moderator"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

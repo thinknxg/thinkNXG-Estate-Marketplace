@@ -11,7 +11,7 @@
   "account",
   "placement",
   "package",
-  "cb_54",
+  "cb_55",
   "status",
   "start_on",
   "end_on",
@@ -22,7 +22,7 @@
   "credits_used",
   "order",
   "campaign",
-  "cb_55",
+  "cb_56",
   "impressions",
   "clicks",
   "leads"
@@ -70,7 +70,7 @@
    "options": "Marketplace Promotion Package"
   },
   {
-   "fieldname": "cb_54",
+   "fieldname": "cb_55",
    "fieldtype": "Column Break",
    "label": ""
   },
@@ -143,7 +143,7 @@
    "options": "Marketplace Campaign"
   },
   {
-   "fieldname": "cb_55",
+   "fieldname": "cb_56",
    "fieldtype": "Column Break",
    "label": ""
   },

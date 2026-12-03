@@ -190,3 +190,40 @@ TAX_RULES = [("Oman", "VAT", 5), ("United Arab Emirates", "VAT", 5), ("Saudi Ara
 
 EXCHANGE_RATES = [("OMR", 2.6008), ("AED", 0.2723), ("SAR", 0.2666), ("BHD", 2.6596), ("QAR", 0.2747),
                   ("KWD", 3.2520), ("INR", 0.0118), ("GBP", 1.27), ("EUR", 1.08)]
+
+
+# Public Portal entitlements per plan: (website, customization, premium themes, analytics, custom domains)
+PORTAL_PLAN = {
+	"FREE": dict(portal_website=1, portal_customization=0, portal_premium_themes=0, portal_analytics=0,
+	             portal_max_domains=0),
+	"STARTER": dict(portal_website=1, portal_customization=1, portal_premium_themes=0, portal_analytics=1,
+	                portal_max_domains=0),
+	"PROFESSIONAL": dict(portal_website=1, portal_customization=1, portal_premium_themes=1, portal_analytics=1,
+	                     portal_max_domains=1),
+	"AGENCY": dict(portal_website=1, portal_customization=1, portal_premium_themes=1, portal_analytics=1,
+	               portal_max_domains=3),
+	"ENTERPRISE": dict(portal_website=1, portal_customization=1, portal_premium_themes=1, portal_analytics=1,
+	                   portal_max_domains=10),
+}
+
+PORTAL_THEMES = [
+	# name, type, layout, premium, primary, secondary, font, description
+	("Agent Classic", "Agent", "Classic", 0, "#0F766E", "#0B3B4A", "Modern Sans",
+	 "A clean personal site with a profile header, featured homes and a contact panel."),
+	("Agent Showcase", "Agent", "Showcase", 1, "#B45309", "#1F2937", "Classic Serif",
+	 "A full-width hero and large property cards for agents who lead with photography."),
+	("Agency Classic", "Agency", "Classic", 0, "#1D4ED8", "#0F172A", "Modern Sans",
+	 "Brand header, team directory and branch details for agencies."),
+	("Agency Showcase", "Agency", "Showcase", 1, "#7C3AED", "#1E1B4B", "Humanist Sans",
+	 "An editorial layout with a spotlight on featured listings and the team."),
+	("Developer Classic", "Developer", "Classic", 0, "#047857", "#022C22", "Modern Sans",
+	 "Projects first: launches, unit types, brochures and project enquiries."),
+	("Developer Showcase", "Developer", "Showcase", 1, "#BE123C", "#1C1917", "Classic Serif",
+	 "A cinematic project gallery with a prominent enquiry call to action."),
+	("Company Classic", "ERP Customer", "Classic", 0, "#0369A1", "#082F49", "Modern Sans",
+	 "A company website for estate businesses: portfolio, projects and agents."),
+	("Company Showcase", "ERP Customer", "Showcase", 1, "#9333EA", "#2E1065", "Humanist Sans",
+	 "A premium company layout for larger portfolios."),
+	("Minimal", "All", "Minimal", 0, "#111827", "#6B7280", "Modern Sans",
+	 "A quiet, content-first layout that works for every kind of website."),
+]
