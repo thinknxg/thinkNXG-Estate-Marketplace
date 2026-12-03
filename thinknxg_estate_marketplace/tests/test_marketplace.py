@@ -320,3 +320,30 @@ class TestTrust(MarketplaceTestCase):
 		acc, _ = make_account()
 		doc = make_listing(acc)
 		self.assertEqual(quality.fingerprint(doc), doc.fingerprint)
+
+
+class TestListingPage(MarketplaceTestCase):
+	"""The detail page renders the similar-properties cards through a macro that calls the Jinja
+	`category_label`; a page variable of the same name once shadowed it and every listing that had
+	similar properties answered 500."""
+
+	def render(self, route):
+		from frappe.website.serve import get_response
+		frappe.form_dict.slug = route
+		from werkzeug.test import EnvironBuilder
+		from werkzeug.wrappers import Request
+		frappe.local.request = Request(EnvironBuilder(path=f"/listing/{route}").get_environ())
+		response = get_response(f"listing/{route}")
+		return response.status_code, response.get_data(as_text=True)
+
+	def test_listing_with_similar_properties_renders(self):
+		acc, _ = make_account()
+		first = make_listing(acc, title="Two bedroom apartment near the park A", publish=True)
+		make_listing(acc, title="Two bedroom apartment near the park B", publish=True)
+		from thinknxg_estate_marketplace.services import search
+		self.assertTrue(search.similar(first.name, 6), "fixture must produce similar properties")
+		status, html = self.render(first.route)
+		self.assertEqual(status, 200)
+		self.assertIn("Similar properties", html)
+		self.assertIn('class="mp-card"', html)  # at least one similar-property card was built
+		self.assertIn(frappe.db.get_value("Marketplace Property Listing", first.name, "category"), html)

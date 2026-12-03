@@ -29,6 +29,11 @@
 * Moderation, verification with private documents, reports with auto-suspend, duplicate/photo/scam/price
   signals, account controls, logs, five reports, workspace.
 
+### Listing page
+* Fixed a 500 on `/listing/<slug>` for any listing that had similar properties: the page variable `category_label`
+  shadowed the Jinja function of the same name that the property-card macro calls. The page variable is now
+  `category_name`, and a test renders a listing with similar properties.
+
 ### Portal: Promote, Renew and tax
 * **Promote** on My listings opens the Promote page with that listing selected (the router no longer treats
   `promote?listing=…` as an unknown section).

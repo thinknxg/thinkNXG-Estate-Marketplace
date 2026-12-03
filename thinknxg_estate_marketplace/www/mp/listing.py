@@ -69,7 +69,7 @@ def get_context(context):
 	                                     "languages", "public_profile"], as_dict=True) if doc.agent else None
 	context.project = frappe.db.get_value("Marketplace Project", {"name": doc.project, "is_public": 1},
 	                                      ["project_name", "route"], as_dict=True) if doc.project else None
-	context.category_label = i18n.category_label(doc.category)
+	context.category_name = i18n.category_label(doc.category)  # not "category_label": that would shadow the Jinja function the card macro calls
 	context.similar = search.similar(doc.name, 6)
 	context.ad = promotions.active_ad("Listing Sidebar", doc.country)
 	context.saved = bool(frappe.session.user != "Guest" and frappe.db.exists(

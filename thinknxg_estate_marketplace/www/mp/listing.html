@@ -28,7 +28,7 @@
       <div class="mp-detail-head">
         <div>
           <div class="mp-row" style="margin-bottom:8px">
-            <span class="mp-badge soft">{{ category_label }}</span>
+            <span class="mp-badge soft">{{ category_name }}</span>
             <span class="mp-badge soft">{{ _("For sale") if doc.transaction_type == "Sale" else (_("To lease") if doc.transaction_type == "Lease" else _("For rent")) }}{% if doc.rental_term and doc.transaction_type != "Sale" %} · {{ _(doc.rental_term) }}{% endif %}</span>
             {% if doc.featured_level >= 3 %}<span class="mp-badge gold">{{ icon("star") }} {{ _("Spotlight") }}</span>{% elif doc.featured_level %}<span class="mp-badge navy">{{ _("Featured") }}</span>{% endif %}
             {% if doc.is_verified %}<span class="mp-badge teal">{{ icon("verified") }} {{ _("Verified") }}</span>{% endif %}
@@ -62,7 +62,7 @@
       <div class="mp-block"><h2>{{ _("Property details") }}</h2>
         <div class="mp-specs">
           <div><span>{{ _("Reference") }}</span><b>{{ doc.name }}</b></div>
-          <div><span>{{ _("Type") }}</span><b>{{ category_label }}</b></div>
+          <div><span>{{ _("Type") }}</span><b>{{ category_name }}</b></div>
           <div><span>{{ _("Purpose") }}</span><b>{{ _(doc.transaction_type) }}</b></div>
           {% if doc.price_period != "Total" %}<div><span>{{ _("Rent period") }}</span><b>{{ _(doc.price_period) }}</b></div>{% endif %}
           {% if doc.service_charge %}<div><span>{{ _("Service charge") }}</span><b>{{ format_price(doc.service_charge, doc.currency) }}</b></div>{% endif %}
